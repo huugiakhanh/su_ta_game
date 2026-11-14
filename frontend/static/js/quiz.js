@@ -38,6 +38,8 @@ const QUIZ_BANKS = {
     // Phùng Hưng: 50 câu, đối chiếu ở docs/RESEARCH_PH_QUESTIONS.md (người dùng duyệt 09/11).
     'phung-hung': { url: '/static/assets/question/phung-hung-question.json', excluded: [] },
     'ngo-quyen': { url: '/static/assets/question/ngo-quyen-question.json', excluded: [] },
+    // Đinh Bộ Lĩnh: 50 câu, đối chiếu ở docs/RESEARCH_DBL_QUESTIONS.md (người dùng duyệt 14/11).
+    'dinh-bo-linh': { url: '/static/assets/question/dinh-bo-linh-question.json', excluded: [] },
 };
 const DEFAULT_CHAPTER = 'trung-trac';
 let currentChapter = null;

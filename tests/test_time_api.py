@@ -87,6 +87,7 @@ def test_save_time_passes_stats(client):
     {"level_id": 504, "clear_time": 60},          # chương 5 chỉ có 501–503
     {"level_id": 604, "clear_time": 60},          # chương 6 chỉ có 601–603
     {"level_id": 704, "clear_time": 60},          # chương 7 chỉ có 701–703
+    {"level_id": 804, "clear_time": 60},          # chương 8 chỉ có 801–803
     {"level_id": "101", "clear_time": 60},        # sai kiểu
     {"level_id": 101, "clear_time": 0},
     {"level_id": 101, "clear_time": -5},
@@ -274,6 +275,52 @@ def test_ngo_quyen_achievement_rules():
     assert not rules["PH_SPEED"](ctx(fast))
 
 
+# DBL-SKELETON: 3 màn Đinh Bộ Lĩnh đi qua render_chapter_level().
+@pytest.mark.parametrize("url, level", [
+    ("/gameplay/levels/dinh-bo-linh", 1),
+    ("/gameplay/levels/dinh-bo-linh/2", 2),
+    ("/gameplay/levels/dinh-bo-linh/3", 3),
+])
+def test_dinh_bo_linh_level_routes(client, url, level):
+    response = client.get(url)
+    assert response.status_code == 200
+    page = response.get_data(as_text=True)
+    assert f'data-level="{level}"' in page
+    assert "js/levels/dinh-bo-linh/main.js" in page
+    assert "ngo-quyen/main.js" not in page
+
+
+@pytest.mark.parametrize("level_id", [801, 802, 803])
+def test_save_time_accepts_dinh_bo_linh_levels(client, level_id):
+    login(client)
+    response = client.post("/api/game/save-time", json={"level_id": level_id, "clear_time": 60})
+    assert response.status_code == 200
+    assert client.saved[-1][1] == level_id
+
+
+def test_progress_put_chapter_8(client, monkeypatch):
+    monkeypatch.setattr(api, "known_reward_ids", lambda chapter_id: {"SK_DBL_DANG_CHAU"} if chapter_id == 8 else set())
+    login(client)
+    data = {**GOOD_PROGRESS, "rewards": ["SK_DBL_DANG_CHAU"]}
+    assert client.put("/api/game/progress/8", json=data).status_code == 200
+    assert client.progress_saved == [(USER["id"], 8, data)]
+
+
+# DBL-SKELETON: luật thành tựu chương 8 (migration 014, DBL-00 mục 8).
+def test_dinh_bo_linh_achievement_rules():
+    from backend.services.game_service import ACHIEVEMENT_RULES as rules
+
+    def ctx(best_times):
+        return {"best_times": best_times, "stats": {}}
+
+    fast = {801: 200.0, 802: 300.0, 803: 399.0}
+    assert rules["DBL_CLEAR_1"](ctx({801: 90.0})) and not rules["DBL_CLEAR_2"](ctx({801: 90.0}))
+    assert rules["DBL_CHAPTER"](ctx({803: 300.0}))
+    assert rules["DBL_SPEED"](ctx(fast))                        # 899 s < 15 phút
+    assert not rules["DBL_SPEED"](ctx({**fast, 803: 400.0}))    # đúng 900 s -> chưa đạt
+    assert not rules["NQ_SPEED"](ctx(fast))
+
+
 # ---- Tiến trình chương (SUTA-DB-01) ----
 
 GOOD_PROGRESS = {"score": 2500, "books": 5, "rescued": 0, "stakes": 0, "level1Complete": True, "level2Complete": False,
@@ -310,7 +357,7 @@ def test_progress_put_chapter_2(client, monkeypatch):
     data = {**GOOD_PROGRESS, "rewards": ["BUFF_BT_CRIT"]}
     assert client.put("/api/game/progress/2", json=data).status_code == 200
     assert client.progress_saved == [(USER["id"], 2, data)]
-    assert client.get("/api/game/progress/8").status_code == 404
+    assert client.get("/api/game/progress/9").status_code == 404
 
 
 def test_progress_put_normalizes(client):
@@ -361,6 +408,8 @@ def test_progress_put_rejects_bad_payload(client, patch):
     ("level-603", (None, 603)),
     ("chapter-7", (7, None)),
     ("level-703", (None, 703)),
+    ("chapter-8", (8, None)),
+    ("level-803", (None, 803)),
 ])
 def test_leaderboard_scope(client, monkeypatch, scope, expected):
     calls = []
@@ -372,7 +421,7 @@ def test_leaderboard_scope(client, monkeypatch, scope, expected):
     assert calls == [(*expected, USER["id"])]
 
 
-@pytest.mark.parametrize("scope", ["chapter-8", "level-104", "level-204", "level-304", "level-404", "level-504", "level-604", "level-704", "level-", "level-abc", "foo", "chapter-1x"])
+@pytest.mark.parametrize("scope", ["chapter-9", "level-104", "level-204", "level-304", "level-404", "level-504", "level-604", "level-704", "level-804", "level-", "level-abc", "foo", "chapter-1x"])
 def test_leaderboard_bad_scope(client, scope):
     assert client.get(f"/api/game/leaderboard?scope={scope}").status_code == 400
 

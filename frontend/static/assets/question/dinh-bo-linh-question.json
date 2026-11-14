@@ -1,0 +1,602 @@
+[
+  {
+    "id": 1,
+    "question": "Đinh Bộ Lĩnh sinh ra và lớn lên ở vùng đất nào?",
+    "options": [
+      "Đường Lâm",
+      "Hoa Lư (Ninh Bình)",
+      "Mê Linh",
+      "Chu Diên"
+    ],
+    "correct": 1,
+    "explanation": "Hoa Lư, Ninh Bình là quê hương và cũng là căn cứ khởi nghiệp của ông."
+  },
+  {
+    "id": 2,
+    "question": "Trò chơi thuở nhỏ nổi tiếng gắn liền với Đinh Bộ Lĩnh là gì?",
+    "options": [
+      "Bắn cung",
+      "Cờ tướng",
+      "Tập trận cờ lau",
+      "Đua thuyền"
+    ],
+    "correct": 2,
+    "explanation": "Cậu bé Đinh Bộ Lĩnh thường dùng bông lau làm cờ, tập trận cùng đám trẻ chăn trâu."
+  },
+  {
+    "id": 3,
+    "question": "Cha của Đinh Bộ Lĩnh, ông Đinh Công Trứ, từng giữ chức vụ gì thời Dương Đình Nghệ và Ngô Quyền?",
+    "options": [
+      "Thứ sử Hoan Châu",
+      "Tiết độ sứ",
+      "Lạc tướng",
+      "Huyện lệnh"
+    ],
+    "correct": 0,
+    "explanation": "Đinh Công Trứ là một vị tướng tài, giữ chức Thứ sử Hoan Châu (Nghệ An - Hà Tĩnh)."
+  },
+  {
+    "id": 4,
+    "question": "Mẹ của Đinh Bộ Lĩnh là ai?",
+    "options": [
+      "Bà Man Thiện",
+      "Ỷ Lan",
+      "Bà họ Đàm (Đàm Thị, tương truyền tên Thiềm Nương)",
+      "Dương Vân Nga"
+    ],
+    "correct": 2,
+    "explanation": "Bà Đàm Thị (Thiềm Nương) đã đưa ông về quê ngoại ở Hoa Lư sau khi chồng mất."
+  },
+  {
+    "id": 5,
+    "question": "Bạn chiến đấu thân thiết từ thuở cờ lau của Đinh Bộ Lĩnh gồm những ai?",
+    "options": [
+      "Lê Hoàn, Phạm Cự Lượng",
+      "Đinh Điền, Nguyễn Bặc, Trịnh Tú, Lưu Cơ",
+      "Ngô Xương Ngập, Ngô Xương Văn",
+      "Kiều Công Hãn, Đỗ Cảnh Thạc"
+    ],
+    "correct": 1,
+    "explanation": "Bốn vị tướng này là bạn từ thuở nhỏ, là trụ cột của triều Đinh sau này."
+  },
+  {
+    "id": 6,
+    "question": "Thuở nhỏ, Đinh Bộ Lĩnh từng bị ai đem quân đánh đuổi?",
+    "options": [
+      "Quân Nam Hán",
+      "Người chú giữ sách Bông (tương truyền tên Đinh Thúc Dự)",
+      "Đỗ Cảnh Thạc",
+      "Ngô Quyền"
+    ],
+    "correct": 1,
+    "explanation": "Theo Toàn thư, người chú giữ sách Bông đánh nhau với ông; tên Đinh Thúc Dự theo truyền thuyết địa phương."
+  },
+  {
+    "id": 7,
+    "question": "Truyền thuyết kể rằng con vật nào đã nổi lên che chở cho Đinh Bộ Lĩnh khi ông chạy trốn dưới sông?",
+    "options": [
+      "Rùa vàng",
+      "Rồng vàng",
+      "Trâu nước",
+      "Giao long"
+    ],
+    "correct": 1,
+    "explanation": "Tương truyền một con rồng vàng nổi lên che chở khiến người chú sợ hãi bỏ đi."
+  },
+  {
+    "id": 8,
+    "question": "Sự kiện lịch sử nào dẫn đến loạn 12 sứ quân?",
+    "options": [
+      "Nhà Ngô suy yếu sau khi Ngô Quyền mất, Dương Tam Kha cướp ngôi",
+      "Nhà Tiền Lê sụp đổ",
+      "Quân Nam Hán xâm lược",
+      "Nhà Tống tấn công"
+    ],
+    "correct": 0,
+    "explanation": "Cái chết của Ngô Quyền và sự soán ngôi của Dương Tam Kha làm đất nước rối loạn."
+  },
+  {
+    "id": 9,
+    "question": "Đinh Bộ Lĩnh đã nhận ai làm cha nuôi để củng cố thế lực?",
+    "options": [
+      "Ngô Xương Văn",
+      "Trần Lãm (Trần Minh Công)",
+      "Phạm Bạch Hổ",
+      "Lê Hoàn"
+    ],
+    "correct": 1,
+    "explanation": "Ông cùng con trai Đinh Liễn đến nương tựa sứ quân Trần Lãm ở Bố Hải Khẩu."
+  },
+  {
+    "id": 10,
+    "question": "Căn cứ Bố Hải Khẩu của sứ quân Trần Lãm thuộc vùng đất nào?",
+    "options": [
+      "Thanh Hóa",
+      "Nam Định",
+      "Thái Bình (nay thuộc tỉnh Hưng Yên)",
+      "Hải Dương"
+    ],
+    "correct": 2,
+    "explanation": "Bố Hải Khẩu ở vùng Thái Bình; từ năm 2025 tỉnh Thái Bình nhập vào tỉnh Hưng Yên."
+  },
+  {
+    "id": 11,
+    "question": "Tại vùng Đằng Châu (Hưng Yên ngày nay), Đinh Bộ Lĩnh đã thu phục được sứ quân nào?",
+    "options": [
+      "Lã Đường",
+      "Phạm Bạch Hổ",
+      "Kiều Công Hãn",
+      "Nguyễn Khoan"
+    ],
+    "correct": 1,
+    "explanation": "Phạm Bạch Hổ quy thuận, được phong Thân vệ Đại tướng quân."
+  },
+  {
+    "id": 12,
+    "question": "Ở vùng Tế Giang (Văn Giang, Hưng Yên), sứ quân nào đã bị Đinh Bộ Lĩnh tiêu diệt?",
+    "options": [
+      "Lã Đường",
+      "Trần Lãm",
+      "Đỗ Cảnh Thạc",
+      "Kiều Thuận"
+    ],
+    "correct": 0,
+    "explanation": "Sứ quân Lã Đường chiếm giữ vùng Tế Giang đã bị lực lượng Hoa Lư đánh bại."
+  },
+  {
+    "id": 13,
+    "question": "Chiến lược quân sự nổi bật của Đinh Bộ Lĩnh trong quá trình dẹp loạn là gì?",
+    "options": [
+      "Đầu hàng tất cả",
+      "Đánh trực diện giáp lá cà",
+      "Liên kết sứ quân mạnh, đánh úp sứ quân yếu",
+      "Đóng cọc trên sông"
+    ],
+    "correct": 2,
+    "explanation": "Ông dùng mưu bẻ gãy từng bộ phận, mềm nắn rắn buông, thu phục nhân tâm."
+  },
+  {
+    "id": 14,
+    "question": "Sứ quân Đỗ Cảnh Thạc - một trong những đối thủ mạnh nhất của Đinh Bộ Lĩnh - đóng quân ở đâu?",
+    "options": [
+      "Đỗ Động Giang (Thanh Oai, Hà Nội)",
+      "Phong Châu (Phú Thọ)",
+      "Tiên Du (Bắc Ninh)",
+      "Siêu Loại (Thuận Thành)"
+    ],
+    "correct": 0,
+    "explanation": "Đỗ Cảnh Thạc xây thành kiên cố ở Đỗ Động Giang nhưng cuối cùng vẫn bị hạ."
+  },
+  {
+    "id": 15,
+    "question": "Sứ quân thuộc dòng dõi nhà Ngô là ai?",
+    "options": [
+      "Ngô Nhật Khánh, Ngô Xương Xí",
+      "Kiều Công Hãn, Kiều Thuận",
+      "Nguyễn Khoan, Nguyễn Thủ Tiệp",
+      "Lý Khuê, Lã Đường"
+    ],
+    "correct": 0,
+    "explanation": "Ngô Nhật Khánh và Ngô Xương Xí là hai sứ quân mang dòng máu vương triều Ngô."
+  },
+  {
+    "id": 16,
+    "question": "Nhân dân đương thời suy tôn Đinh Bộ Lĩnh với danh hiệu gì vì tài cầm quân bách chiến bách thắng?",
+    "options": [
+      "Dạ Trạch Vương",
+      "Vạn Thắng Vương",
+      "Bố Cái Đại Vương",
+      "Nam Việt Vương"
+    ],
+    "correct": 1,
+    "explanation": "Tài năng quân sự kiệt xuất khiến ông được gọi là \"Vạn Thắng Vương\"."
+  },
+  {
+    "id": 17,
+    "question": "Công cuộc dẹp loạn 12 sứ quân của Đinh Bộ Lĩnh hoàn thành vào năm nào?",
+    "options": [
+      "938",
+      "968",
+      "981",
+      "1010"
+    ],
+    "correct": 1,
+    "explanation": "Cuối năm 967, đầu năm 968, đất nước hoàn toàn được thống nhất."
+  },
+  {
+    "id": 18,
+    "question": "Sau khi thống nhất đất nước, Đinh Bộ Lĩnh lên ngôi xưng là gì?",
+    "options": [
+      "Đại Thắng Minh Hoàng Đế",
+      "Đinh Nam Vương",
+      "Đinh Thái Tổ",
+      "Tiền Ngô Vương"
+    ],
+    "correct": 0,
+    "explanation": "Năm 968 ông xưng Đại Thắng Minh Hoàng Đế, lập ra nhà Đinh; đời sau gọi là Đinh Tiên Hoàng."
+  },
+  {
+    "id": 19,
+    "question": "Quốc hiệu nước ta dưới thời Đinh Tiên Hoàng là gì?",
+    "options": [
+      "Vạn Xuân",
+      "Đại Cồ Việt",
+      "Đại Việt",
+      "Đại Ngu"
+    ],
+    "correct": 1,
+    "explanation": "Ông đặt tên nước là Đại Cồ Việt (Nước Việt lớn)."
+  },
+  {
+    "id": 20,
+    "question": "Đinh Tiên Hoàng chọn nơi nào làm kinh đô cho nước Đại Cồ Việt?",
+    "options": [
+      "Cổ Loa",
+      "Hoa Lư",
+      "Thăng Long",
+      "Tây Đô"
+    ],
+    "correct": 1,
+    "explanation": "Ông định đô tại Hoa Lư (Ninh Bình) nhờ địa thế núi non hiểm trở dễ phòng thủ."
+  },
+  {
+    "id": 21,
+    "question": "Việc Đinh Tiên Hoàng xưng \"Hoàng Đế\" mang ý nghĩa chính trị gì lớn lao nhất?",
+    "options": [
+      "Tuyên chiến với nhà Tống",
+      "Khẳng định vị thế độc lập, ngang hàng với Hoàng đế phương Bắc",
+      "Từ bỏ họ Đinh",
+      "Bắt chước các triều đại cũ"
+    ],
+    "correct": 1,
+    "explanation": "Lần đầu tiên từ sau Lý Nam Đế, nước ta có một vị Hoàng đế được chính thức công nhận uy quyền tuyệt đối."
+  },
+  {
+    "id": 22,
+    "question": "Niên hiệu đầu tiên Đinh Tiên Hoàng đặt là gì?",
+    "options": [
+      "Thiên Phúc",
+      "Thuận Thiên",
+      "Thái Bình",
+      "Thái Đức"
+    ],
+    "correct": 2,
+    "explanation": "Năm 970, ông đặt niên hiệu là Thái Bình, nguyện cầu quốc thái dân an."
+  },
+  {
+    "id": 23,
+    "question": "Đây là đồng tiền đầu tiên do người Việt tự đúc dưới triều Đinh Tiên Hoàng. Tên nó là gì?",
+    "options": [
+      "Thái Bình Hưng Bảo",
+      "Nguyên Phong Thông Bảo",
+      "Cảnh Thịnh Thông Bảo",
+      "Hồng Đức Thông Bảo"
+    ],
+    "correct": 0,
+    "explanation": "\"Thái Bình Hưng Bảo\" khẳng định nền kinh tế độc lập không phụ thuộc ngoại bang."
+  },
+  {
+    "id": 24,
+    "question": "Để cai trị đất nước, Đinh Tiên Hoàng đã thiết lập tổ chức quân đội theo hình thức nào?",
+    "options": [
+      "Chỉ dùng quân của các sứ quân cũ",
+      "Chia quân thành 10 đạo; dưới đạo có quân, lữ, tốt, ngũ",
+      "Chỉ dùng lính đánh thuê",
+      "Quân đội cờ lau"
+    ],
+    "correct": 1,
+    "explanation": "Năm 974, vua Đinh định quân 10 đạo."
+  },
+  {
+    "id": 25,
+    "question": "Vị tướng nào được phong làm Thập đạo tướng quân (Tổng chỉ huy quân đội) triều Đinh?",
+    "options": [
+      "Đinh Điền",
+      "Nguyễn Bặc",
+      "Lê Hoàn",
+      "Phạm Cự Lượng"
+    ],
+    "correct": 2,
+    "explanation": "Lê Hoàn được vua Đinh tin tưởng giao chức vụ chỉ huy quân sự tối cao."
+  },
+  {
+    "id": 26,
+    "question": "Tước Định quốc công dưới triều Đinh được ban cho ai?",
+    "options": [
+      "Nguyễn Bặc",
+      "Đinh Điền",
+      "Lưu Cơ",
+      "Lê Hoàn"
+    ],
+    "correct": 0,
+    "explanation": "Nguyễn Bặc, người bạn nối khố trung thành được phong chức vị quan văn cao nhất."
+  },
+  {
+    "id": 27,
+    "question": "Đinh Tiên Hoàng đã áp dụng hình phạt vô cùng nghiêm khắc nào để răn đe tội phạm?",
+    "options": [
+      "Lưu đày biệt xứ",
+      "Đặt vạc lớn ở sân triều, nuôi hổ dữ trong cũi",
+      "Chặt tay",
+      "Bắt đi lao dịch"
+    ],
+    "correct": 1,
+    "explanation": "Do đất nước mới thống nhất còn nhiều tàn dư phản loạn, ông dùng luật nghiêm để lập lại trật tự."
+  },
+  {
+    "id": 28,
+    "question": "Trong ngoại giao, Đinh Tiên Hoàng có thái độ thế nào với nhà Tống?",
+    "options": [
+      "Gây hấn liên tục",
+      "Đóng cửa biên giới",
+      "Độc lập về chính trị nhưng mềm dẻo sai sứ sang giao hảo",
+      "Xin sát nhập"
+    ],
+    "correct": 2,
+    "explanation": "Đinh Tiên Hoàng thực hiện chính sách ngoại giao mềm mỏng để tránh chiến tranh lớn."
+  },
+  {
+    "id": 29,
+    "question": "Năm 972, người con trai cả của Đinh Tiên Hoàng được cử đi sứ sang nhà Tống là ai?",
+    "options": [
+      "Đinh Hạng Lang",
+      "Đinh Toàn",
+      "Đinh Liễn",
+      "Đinh Khuê"
+    ],
+    "correct": 2,
+    "explanation": "Nam Việt Vương Đinh Liễn sang sứ nhà Tống năm 972."
+  },
+  {
+    "id": 30,
+    "question": "Thái hậu Dương Vân Nga có vai trò gì trong cung đình Hoa Lư?",
+    "options": [
+      "Là vợ của Lê Hoàn ngay từ đầu",
+      "Là một trong 5 hoàng hậu của vua Đinh, mẹ của Đinh Toàn",
+      "Là nữ tướng dẹp loạn",
+      "Là công chúa nhà Ngô"
+    ],
+    "correct": 1,
+    "explanation": "Đinh Tiên Hoàng lập 5 hoàng hậu, bà Dương Vân Nga là mẹ của hoàng tử Đinh Toàn."
+  },
+  {
+    "id": 31,
+    "question": "Nguyên nhân nào trực tiếp dẫn đến bi kịch cuối đời của Đinh Tiên Hoàng?",
+    "options": [
+      "Bị bệnh nặng",
+      "Trúng tên độc ngoài chiến trường",
+      "Bị ám sát",
+      "Chết đuối"
+    ],
+    "correct": 2,
+    "explanation": "Ông và con trưởng Đinh Liễn bị viên hoạn quan Đỗ Thích ám sát."
+  },
+  {
+    "id": 32,
+    "question": "Bi kịch ám sát Đinh Tiên Hoàng và Đinh Liễn xảy ra vào năm nào?",
+    "options": [
+      "979",
+      "968",
+      "981",
+      "1009"
+    ],
+    "correct": 0,
+    "explanation": "Năm 979, Đỗ Thích nhân lúc nhà vua say rượu đã ra tay sát hại cả hai cha con."
+  },
+  {
+    "id": 33,
+    "question": "Đỗ Thích khai nhận lý do ám sát vua Đinh là gì (theo sử cũ)?",
+    "options": [
+      "Được nhà Tống mua chuộc",
+      "Trả thù cho 12 sứ quân",
+      "Mơ thấy sao sa vào miệng báo điềm được làm vua",
+      "Do mâu thuẫn tranh giành ruộng đất"
+    ],
+    "correct": 2,
+    "explanation": "Đỗ Thích khai vì mơ thấy điềm báo mộng hoang đường nên nảy sinh tham vọng cướp ngôi."
+  },
+  {
+    "id": 34,
+    "question": "Sự kiện Đinh Liễn sai người giết hại hoàng tử Đinh Hạng Lang xuất phát từ lý do gì?",
+    "options": [
+      "Do Đinh Hạng Lang làm phản",
+      "Do tranh giành quyền kế vị ngai vàng",
+      "Do mâu thuẫn cá nhân nhỏ",
+      "Do sai lầm của quân lính"
+    ],
+    "correct": 1,
+    "explanation": "Việc vua Đinh lập con út Hạng Lang làm Thái tử khiến Đinh Liễn phẫn uất và sát hại em."
+  },
+  {
+    "id": 35,
+    "question": "Sau khi Đinh Tiên Hoàng mất, ai là người được đưa lên ngôi hoàng đế?",
+    "options": [
+      "Lê Hoàn",
+      "Nguyễn Bặc",
+      "Đinh Toàn (Đinh Phế Đế)",
+      "Đinh Điền"
+    ],
+    "correct": 2,
+    "explanation": "Vị vua nhỏ tuổi Đinh Toàn (con của Dương Vân Nga) được lập lên ngôi lúc mới 6 tuổi."
+  },
+  {
+    "id": 36,
+    "question": "Lợi dụng tình hình triều Đinh rối ren sau cái chết của tiên đế, thế lực ngoại bang nào lăm le xâm lược?",
+    "options": [
+      "Nhà Nam Hán",
+      "Quân Chăm-pa",
+      "Nhà Tống",
+      "Nhà Nguyên"
+    ],
+    "correct": 2,
+    "explanation": "Triều Tống (Trung Quốc) lập tức phát binh với cớ sang đánh dẹp loạn."
+  },
+  {
+    "id": 37,
+    "question": "Ai là người đã nhường ngôi (trao áo long bào) cho Lê Hoàn để lãnh đạo kháng chiến chống Tống?",
+    "options": [
+      "Thái hậu Dương Vân Nga",
+      "Nguyễn Bặc",
+      "Đinh Điền",
+      "Phạm Cự Lượng"
+    ],
+    "correct": 0,
+    "explanation": "Vì lợi ích quốc gia, bà đã dứt khoát trao hoàng bào cho Lê Hoàn lên làm vua."
+  },
+  {
+    "id": 38,
+    "question": "Đánh giá về công lao của Đinh Tiên Hoàng, bộ sử Đại Việt sử ký toàn thư viết gì?",
+    "options": [
+      "Tài năng bình thường",
+      "Vua tài ba thao lược, dẹp yên các hùng trưởng, tự xưng hoàng đế, đặt nền chính thống",
+      "Kẻ độc tài tàn bạo",
+      "Một vị tướng hèn nhát"
+    ],
+    "correct": 1,
+    "explanation": "Công lao to lớn nhất của ông là khôi phục nền thống nhất và chính thống quốc gia."
+  },
+  {
+    "id": 39,
+    "question": "Đinh Tiên Hoàng có đặc điểm gì nổi bật trong thuật dùng người?",
+    "options": [
+      "Chỉ dùng người thân tộc",
+      "Không tin tưởng ai",
+      "Dung nạp, trọng dụng nhân tài từ nhiều nguồn, kể cả các sứ quân từng chống lại mình",
+      "Trọng văn khinh võ"
+    ],
+    "correct": 2,
+    "explanation": "Ông sẵn sàng phong chức cho Phạm Bạch Hổ, Ngô Nhật Khánh để tạo khối đại đoàn kết."
+  },
+  {
+    "id": 40,
+    "question": "Quần thể di tích Cố đô Hoa Lư hiện nay có hai ngôi đền thờ nổi tiếng nào?",
+    "options": [
+      "Đền Hai Bà Trưng và Bà Triệu",
+      "Đền vua Đinh và vua Lê",
+      "Đền vua Lý và vua Trần",
+      "Đền Trần và lăng Ngô Quyền"
+    ],
+    "correct": 1,
+    "explanation": "Nơi đây có đền thờ Đinh Tiên Hoàng và đền thờ Lê Đại Hành (Lê Hoàn) đứng gần nhau."
+  },
+  {
+    "id": 41,
+    "question": "Lễ hội cờ lau (Lễ hội Hoa Lư) được tổ chức hàng năm vào tháng mấy âm lịch?",
+    "options": [
+      "Tháng Giêng",
+      "Tháng 3",
+      "Tháng 8",
+      "Tháng 12"
+    ],
+    "correct": 1,
+    "explanation": "Lễ hội truyền thống Cố đô Hoa Lư thường được tổ chức vào mùng 8-10 tháng 3 âm lịch."
+  },
+  {
+    "id": 42,
+    "question": "Tên gọi \"Đại Cồ Việt\" được sử dụng kéo dài qua mấy triều đại?",
+    "options": [
+      "1 (Nhà Đinh)",
+      "2 (Đinh, Tiền Lê)",
+      "3 (Đinh, Tiền Lê, đầu thời Lý)",
+      "Trải suốt đến nhà Nguyễn"
+    ],
+    "correct": 2,
+    "explanation": "Quốc hiệu này tồn tại 86 năm, qua triều Đinh, Tiền Lê và thời kỳ đầu triều Lý (đến 1054)."
+  },
+  {
+    "id": 43,
+    "question": "Vị trí địa lý đắc địa của kinh đô Hoa Lư được mô tả như thế nào?",
+    "options": [
+      "Đồng bằng phù sa màu mỡ",
+      "Gần biển dễ giao thương",
+      "Vùng trũng xen kẽ núi đá vôi dựng đứng tạo thành \"thành thiên tạo\"",
+      "Cao nguyên bạt ngàn"
+    ],
+    "correct": 2,
+    "explanation": "Những dãy núi đá vôi tạo thành bức tường thành tự nhiên vững chắc chống giặc ngoại xâm."
+  },
+  {
+    "id": 44,
+    "question": "Trong 12 sứ quân, Ngô Xương Xí - người rút lui về Bình Kiều, Thanh Hóa - có quan hệ thế nào với Ngô Quyền?",
+    "options": [
+      "Cháu nội",
+      "Con trai",
+      "Em trai",
+      "Kẻ thù"
+    ],
+    "correct": 0,
+    "explanation": "Ngô Xương Xí là cháu nội của Ngô Quyền, con của Ngô Xương Ngập."
+  },
+  {
+    "id": 45,
+    "question": "Thời trị vì của Đinh Tiên Hoàng, tôn giáo nào bắt đầu được triều đình đặc biệt trọng dụng?",
+    "options": [
+      "Đạo giáo",
+      "Phật giáo",
+      "Nho giáo",
+      "Thiên chúa giáo"
+    ],
+    "correct": 1,
+    "explanation": "Phật giáo rất phát triển, vua Đinh đã phong chức Tăng thống cho thiền sư Khuông Việt."
+  },
+  {
+    "id": 46,
+    "question": "Năm 951, hai vua nhà Ngô đánh Hoa Lư không được, đã bắt ai treo lên cột để ép Đinh Bộ Lĩnh hàng?",
+    "options": [
+      "Đinh Liễn",
+      "Đinh Điền",
+      "Nguyễn Bặc",
+      "Đinh Hạng Lang"
+    ],
+    "correct": 0,
+    "explanation": "Đinh Bộ Lĩnh không chịu hàng; hai vua Ngô không giết Liễn mà rút quân về."
+  },
+  {
+    "id": 47,
+    "question": "Cột kinh Phật bằng đá do Đinh Liễn dựng ở Hoa Lư mang lời nguyện gì?",
+    "options": [
+      "Cầu siêu cho em trai (Đinh Hạng Lang) và cầu quốc thái dân an",
+      "Đánh dấu ranh giới",
+      "Ghi công trạng đánh Tống",
+      "Nơi buộc ngựa của vua"
+    ],
+    "correct": 0,
+    "explanation": "Bài khắc nguyện dựng 100 cột kinh, cầu cho vong linh người em và các hồn người chết được siêu thoát."
+  },
+  {
+    "id": 48,
+    "question": "Theo Đại Việt sử ký toàn thư, khi lũ trẻ chăn trâu tôn Đinh Bộ Lĩnh làm trưởng, mẹ ông đã làm gì?",
+    "options": [
+      "Đuổi lũ trẻ về nhà",
+      "Mổ lợn nhà cho lũ trẻ ăn",
+      "Đưa ông vào chùa học chữ",
+      "Cấm ông chơi trò cờ lau"
+    ],
+    "correct": 1,
+    "explanation": "Toàn thư chép mẹ ông mổ lợn nhà cho bọn trẻ ăn; các bô lão thấy vậy cho con em theo ông."
+  },
+  {
+    "id": 49,
+    "question": "Nhà Tống sai sứ sang phong cho Đinh Tiên Hoàng tước gì?",
+    "options": [
+      "Giao Chỉ quận vương",
+      "Nam Hải vương",
+      "Lĩnh Nam vương",
+      "Đông Hải quận vương"
+    ],
+    "correct": 0,
+    "explanation": "Nhà Tống phong vua Đinh làm Giao Chỉ quận vương, phải chấp nhận vị thế của Đại Cồ Việt."
+  },
+  {
+    "id": 50,
+    "question": "Chiến tích vĩ đại nhất của Đinh Tiên Hoàng chấm dứt hoàn toàn mưu đồ chia cắt đất nước của thế lực nào?",
+    "options": [
+      "Đế quốc phương Tây",
+      "Giặc Chăm-pa ở phía Nam",
+      "Chế độ phong kiến cát cứ (12 sứ quân) và âm mưu thôn tính của ngoại bang",
+      "Phiến quân miền núi"
+    ],
+    "correct": 2,
+    "explanation": "Ông đã xóa bỏ họa chia cắt cát cứ, tập quyền nhà nước, tạo sức mạnh tổng hợp chống ngoại xâm."
+  }
+]

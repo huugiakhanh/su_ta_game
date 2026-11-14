@@ -186,3 +186,19 @@ def ngo_quyen_level_2():
 @pages_bp.get("/gameplay/levels/ngo-quyen/3")
 def ngo_quyen_level_3():
     return render_chapter_level("ngo-quyen", 3, "Màn 3: Đại thắng Bạch Đằng")
+
+
+# Chương Đinh Bộ Lĩnh (DBL-SKELETON): khung 3 màn bằng asset mượn, chưa mở trên trang chủ.
+@pages_bp.get("/gameplay/levels/dinh-bo-linh")
+def dinh_bo_linh():
+    return render_chapter_level("dinh-bo-linh", 1, "Màn 1: Cờ lau Hoa Lư")
+
+
+@pages_bp.get("/gameplay/levels/dinh-bo-linh/2")
+def dinh_bo_linh_level_2():
+    return render_chapter_level("dinh-bo-linh", 2, "Màn 2: Chiêu mộ hiền tài")
+
+
+@pages_bp.get("/gameplay/levels/dinh-bo-linh/3")
+def dinh_bo_linh_level_3():
+    return render_chapter_level("dinh-bo-linh", 3, "Màn 3: Phá thành Đỗ Động")
