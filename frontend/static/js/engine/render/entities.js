@@ -213,6 +213,59 @@ export function drawMount() {
   drawPiece(sprite.id, mount.spec.anims.ride, mount.age, x, footY, sprite.w, sprite.h, mount.dir);
 }
 
+// Đồ dùng chưa nhặt (DBL-ENGINE E1): CHAPTER.gear[kind] = { sprite, anim, w, h },
+// lơ lửng như vật phẩm; thiếu ảnh thì hộp tạm.
+export function drawGear(time) {
+  state.gear.forEach(item => {
+    if (item.collected) return;
+    const spec = CHAPTER.gear?.[item.kind] || {};
+    const w = spec.w ?? 14;
+    const h = spec.h ?? 18;
+    const footY = item.y + h / 2 + Math.sin(time * 3) * ITEM_BOB_AMPLITUDE;
+    if (spec.sprite) drawPiece(spec.sprite, spec.anim || 'idle', time, item.x, footY, w, h);
+    else drawPlaceholder({ x: item.x - w / 2, y: footY - h, w, h });
+  });
+}
+
+// Khiên trên tay người chơi (DBL-ENGINE E1): CHAPTER.shield = { sprite, anim, w, h,
+// offsetX, offsetY } (offset tính từ tâm-chân người chơi theo hướng mặt). Thiếu ảnh
+// thì hình bầu dục lá; vừa đỡ đạn thì sáng lên.
+export function drawShield(time) {
+  const p = state.player;
+  if (!p.shield || p.mounted) return;
+  const spec = CHAPTER.shield || {};
+  const x = p.x + p.w / 2 + p.facing * (spec.offsetX ?? p.w / 2);
+  const footY = p.y + p.h - (spec.offsetY ?? 6);
+  const w = spec.w ?? 8;
+  const h = spec.h ?? 16;
+  if (spec.sprite && getAnimMeta(spec.sprite, p.shieldFlash > 0 && spec.blockAnim ? spec.blockAnim : spec.anim || 'idle')) {
+    drawPiece(spec.sprite, p.shieldFlash > 0 && spec.blockAnim ? spec.blockAnim : spec.anim || 'idle', time, x, footY, w, h, p.facing);
+    return;
+  }
+  ctx.save();
+  ctx.fillStyle = p.shieldFlash > 0 ? '#e8f5a0' : '#5f8a35';
+  ctx.strokeStyle = '#2f4a1c';
+  ctx.beginPath();
+  ctx.ellipse(Math.round(x - state.cameraX), Math.round(footY - h / 2), w / 2, h / 2, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
+// Kẻ đuổi (DBL-ENGINE E5): LEVEL.chase.sprite + anims { run, stagger, idle }; thiếu
+// ảnh thì hộp tạm. Xong đoạn đuổi thì đứng `idle` tại chỗ dừng.
+export function drawChaser() {
+  const chase = state.chase;
+  if (!chase || (!chase.active && !chase.done)) return;
+  const spec = chase.spec;
+  const anims = spec.anims || {};
+  const anim = chase.done ? anims.idle || anims.run : chase.stagger > 0 ? anims.stagger || anims.run : anims.run;
+  const w = spec.w ?? 24;
+  const h = spec.h ?? 40;
+  if (spec.sprite && anim) drawPiece(spec.sprite, anim, chase.age, chase.x, chase.footY, w, h, 1);
+  else drawPlaceholder({ x: chase.x - w / 2, y: chase.footY - h, w, h });
+}
+
 // Toạ độ world (trái, trên) để vẽ ảnh vật cản x1 sao cho PHẦN NHÌN THẤY trùng
 // hitbox: có `visible_bbox` -> góc bbox trùng góc hitbox; không có -> đáy-giữa
 // canvas trùng đáy-giữa hitbox, chìm thêm groundSink px.
@@ -282,8 +335,16 @@ export function drawHazards(time, submerged = false) {
     // `lift`: cá sấu đang chồm lên (TQP-ENGINE E3).
     const footY = Math.round(hazard.baseY + (sprite?.sink || 0) - (hazard.lift || 0));
     const facing = facingDirection(centerX, hazard.facing, hazard.kind === 'thrower');
-    const drawn = sprite && drawAnimated(sprite.id, sprite.anims, sprite.durations, hazard, pivotX, footY, facing);
+    // Thân cây đang chìm (DBL-ENGINE E4) mà không có animation `sink`: mờ dần.
+    const sinkTime = sprite?.log?.sinkTime ?? .8;
+    const alpha = hazard.kind === 'log' && hazard.sinking !== null && hazard.sinking !== undefined && !sprite?.anims?.sink
+      ? Math.max(0, 1 - hazard.sinking / sinkTime) : 1;
+    const drawn = sprite && drawAnimated(sprite.id, sprite.anims, sprite.durations, hazard, pivotX, footY, facing, alpha);
     if (!drawn) {
+      if (alpha < 1) {
+        drawPlaceholder(hazard, alpha);
+        return;
+      }
       if (hazard.kind === 'vent') drawVentFallback(hazard);
       else if (hazard.kind === 'drift') drawDriftFallback(hazard);
       else if (hazard.kind === 'gust') drawGustFallback(hazard, time);

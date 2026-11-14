@@ -70,6 +70,17 @@
 //                 `pull` — E4), `gust` (`cycle`, `force`, `dir`, `warnMessage?` — E3); cờ sprite
 //                 `tideOnly: 'low'|'high'` + anims.submerged? (E2), `burdenSource: { message? }` (E5);
 //                 projectiles[…].stun (giây choáng, `damage` 0 = chỉ choáng — E6), `hitMessage?`.
+//                 DBL-ENGINE: hazard kind `log` (sprite `log: { speed, dir, sinkTime }` + `ride`; đặt
+//                 trong khe sông với `floatY` — E4); thrower `convert: { blocks }` + `convertMessage?`
+//                 + anims.convert? (E1, đỡ khiên đủ thì chịu phục), cờ `unhittable` (hp 0, chém chỉ nhắc
+//                 text.unhittableHint), `contact: false` (chạm thân không mất máu);
+//                 `tameable.by: 'mount'` + `tameable.buck: { every, warn, stun, toss }` + `hint?`,
+//                 `tossMessage?`, anims.buck? (E2 — cần `ride`: đứng trên lưng đủ `time` giây thì cưỡi).
+//                 enemies[…]: `backstab` (bội số đánh sau lưng, cả boss/đã phát hiện — E6),
+//                 rules.vision { front, back } (E3), rules.turnDelay (giây — E6).
+//   shield?       { sprite?, anim?, blockAnim?, w, h, offsetX, offsetY, fx?: { id, anim, w, h, time } }
+//                 — khiên trên tay khi `p.shield` (DBL-ENGINE E1; thiếu ảnh = bầu dục lá)
+//   gear?         { kind: { sprite, anim?, w, h, picked? } } — đồ nhặt được (content.gear — makeGear)
 //   burdenAnims?  { idle, run } — strip vác riêng của chương (NQ-L2, vd. stake_idle/stake_run);
 //                 thiếu trong manifest thì dùng burden_idle/burden_run -> idle/run
 //   stakes?       { sprite?, w, h } — mốc cắm cọc (NQ-ENGINE E5, anim `spot`/`planted`; thiếu = hộp)
@@ -108,6 +119,7 @@
 //                 onHazardBroken?(hazard) (MHD-ENGINE),
 //                 onChargedHit?(target), onPushHit?(body, enemy) -> true = chương đã xử lý (PH-ENGINE),
 //                 onStakePlanted?(spot) (NQ-ENGINE E5),
+//                 onShieldBlock?(projectile), onConvert?(hazard), onChaseStart?(), onChaseEnd?() (DBL-ENGINE),
 //                 debugEntities?() -> [hộp], draw?: { beforeNpcs?(time) (vd. rồng sau lưng NPC — TQP-L2), beforeEnemies?(time),
 //                 beforePlayer?(time), afterPlayer?(time) } }
 //   levels        { [id]: LEVEL } — mỗi màn:
@@ -133,6 +145,8 @@
 //                  = bãi triều — NQ-ENGINE E2)
 //                  NQ-ENGINE: `shelters: [{ x, w }]` vùng nấp gió (E3), `stakeSpots` (makeStakeSpot — E5),
 //                  `tideSpec`/`stakesRequired` ghi đè LEVEL.tide/LEVEL.stakesRequired (layout thử)
+//                  DBL-ENGINE: `gear` (makeGear — E1), `chaseSpec` ghi đè LEVEL.chase (layout thử),
+//                  makeStakeSpot(..., { requiresClear: [id] }) — đồn còn quân giữ thì chưa cắm (E7)
 //     events?(player, dt)  sự kiện riêng mỗi frame (sau câu hỏi + gặp NPC)
 //     update?(dt)  chạy mỗi frame sau quân/đạn (trận boss)
 //     cutscene?(dt) thay update() khi state.cutscene khác null
@@ -143,6 +157,9 @@
 //     tide?        { low, warn, high, rise, offset? } — thủy triều (NQ-ENGINE E2 — tide.js): giây
 //                  nước ròng / báo trước / nước lớn, px mặt nước hạ lúc ròng; ô HUD #tideHud
 //     stakesRequired? số cọc tối thiểu phải cắm mới về đích (NQ-ENGINE E5; `stakes` ghi vào tiến trình)
+//     chase?       { startX, endX, speed, gap?, catchGap?, stagger?, w?, h?, sprite?, anims?: { run,
+//                  stagger?, idle? }, caughtMessage? } — rượt đuổi (DBL-ENGINE E5 — level-flow.js);
+//                  text.chaseStart / chaseCaught
 //     burden?      { speed?, jump? } — vào màn đang gánh nặng (MHD-ENGINE E4; content.burden ghi đè cho layout thử)
 //     summary(state)  câu tổng kết panel qua màn
 //     blockedMessage?(state)  thông báo khi chạm đích mà boss còn sống

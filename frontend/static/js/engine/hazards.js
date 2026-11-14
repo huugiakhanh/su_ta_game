@@ -38,6 +38,13 @@
 //           (không trong state.shelters, không trên thuyền) `dir × force` px/s.
 //   Cờ sprite `tideOnly: 'low'|'high'` (E2): ngoài pha triều đó thì vô hại, vẽ
 //   `anims.submerged` (thiếu thì ẩn) — cọc ngầm.
+// DBL-ENGINE:
+//   log   — thân cây trôi (E4): nổi trong khe sông, trôi `log.dir × log.speed` px/s; mép
+//           trước chạm bờ thì chìm `log.sinkTime` giây (bục lưng tắt) rồi hiện lại ở
+//           đầu nguồn của khúc nước. Có `ride` thì người chơi đứng lên được.
+//   Thrower có sprite `convert: { blocks }` (E1): người chơi cầm khiên đỡ đủ `blocks`
+//   viên đạn của nó thì nó chịu phục (`converted`), ngừng ném. Cờ `contact: false`:
+//   chạm thân không mất máu.
 
 import { state } from './state.js';
 import { showMessage } from './ui.js';
@@ -83,6 +90,8 @@ function fireProjectile(hazard) {
   );
   const lob = CHAPTER.sprites.projectiles[hazard.projectile]?.lob;
   if (lob) startLob(projectile, lob, player.x + player.w / 2);
+  // Đạn nhớ người ném (DBL-ENGINE E1 — thu phục thrower khi bị khiên đỡ đủ số lần).
+  projectile.owner = hazard;
   state.projectiles.push(projectile);
 }
 
@@ -151,6 +160,10 @@ function updateHazardAnimation(hazard, dt) {
   else if (hazard.kind === 'patrol') next = hazard.walking ? 'move' : 'idle';
   else if (hazard.kind === 'gust') next = hazard.gustState === 'off' ? 'idle' : hazard.gustState;
   else if (hazard.kind === 'boat') next = Math.abs(hazard.vx || 0) > 4 && anims.move ? 'move' : 'idle';
+  // DBL-ENGINE: thrower đã chịu phục (E1), thân cây đang chìm (E4), trâu báo hất (E2).
+  else if (hazard.converted) next = anims.convert ? 'convert' : 'idle';
+  else if (hazard.kind === 'log') next = hazard.sinking !== null && hazard.sinking !== undefined && anims.sink ? 'sink' : 'idle';
+  else if (hazard.bucking && anims.buck) next = 'buck';
   else next = hazard.kind === 'roller' && hazard.active ? 'move' : 'idle';
   setAnim(hazard, next);
   tickAnim(hazard, dt);
@@ -518,6 +531,38 @@ function updateWhirl(hazard, player) {
   });
 }
 
+// Thân cây trôi (DBL-ENGINE E4): trôi trong khúc nước lúc dựng; chạm bờ phía trước
+// thì chìm `sinkTime` giây (bục lưng tắt — entities.js platformActive đọc `active`)
+// rồi hiện lại ở đầu nguồn. Nổi theo triều như thuyền.
+function updateLog(hazard, dt) {
+  const spec = spriteOf(hazard).log || {};
+  const dir = spec.dir ?? 1;
+  if (hazard.floatBase === undefined) {
+    hazard.floatBase = hazard.baseY;
+    hazard.span = waterSpanAt(hazard.x + hazard.w / 2);
+    hazard.sinking = null;
+    hazard.facing = dir;
+  }
+  const span = hazard.span;
+  if (hazard.sinking !== null) {
+    hazard.sinking += dt;
+    if (hazard.sinking >= (spec.sinkTime ?? .8)) {
+      hazard.sinking = null;
+      hazard.active = true;
+      if (span) hazard.x = dir > 0 ? span.x0 : span.x1 - hazard.w;
+    }
+  } else if (span) {
+    hazard.x += dir * (spec.speed ?? 50) * dt;
+    if ((dir > 0 && hazard.x + hazard.w >= span.x1) || (dir < 0 && hazard.x <= span.x0)) {
+      hazard.x = Math.max(span.x0, Math.min(span.x1 - hazard.w, hazard.x));
+      hazard.sinking = 0;
+      hazard.active = false;
+    }
+  }
+  hazard.baseY = hazard.floatBase + waterDrop();
+  hazard.y = hazard.baseY - hazard.h;
+}
+
 // Nhịp gió như vent: off -> warn -> active.
 function updateGust(hazard, dt, player) {
   const spec = spriteOf(hazard);
@@ -582,6 +627,7 @@ export function updateHazards(dt) {
     }
 
     if (hazard.kind === 'boat') updateBoat(hazard, dt);
+    if (hazard.kind === 'log') updateLog(hazard, dt);
     if (hazard.kind === 'whirl') updateWhirl(hazard, player);
     if (hazard.kind === 'gust') updateGust(hazard, dt, player);
     if (hazard.kind === 'patrol') updatePatrol(hazard, dt, playerCenter);
@@ -624,7 +670,7 @@ export function updateHazards(dt) {
     // tầm) để cú ném không bị cắt ngang giữa chừng.
     if (hazard.action) {
       advanceAction(hazard, dt);
-    } else if (hazard.projectile && distance <= hazard.fireRange && !playerHidden(player)) {
+    } else if (hazard.projectile && !hazard.converted && distance <= hazard.fireRange && !playerHidden(player)) {
       // Người chơi đang ẩn trong lau sậy (TQP-ENGINE E7) thì không bắn.
       hazard.fireTimer -= dt;
       if (hazard.fireTimer <= 0) {
@@ -644,7 +690,7 @@ export function updateHazards(dt) {
     }
     // `ignoreDash` (vent): lướt KHÔNG miễn sát thương, chỉ còn nhấp nháy sau khi trúng đòn.
     const immune = spec?.ignoreDash ? player.invulnerable > 0 : playerImmune(player);
-    if (hazard.harmful && !immune && aabb(player, hazard) && !ridingOn(hazard, player)) {
+    if (hazard.harmful && spec?.contact !== false && !immune && aabb(player, hazard) && !ridingOn(hazard, player)) {
       hurtPlayer((hazard.sprung && spec?.sprungMessage) || spec?.hitMessage || CHAPTER.text.hazardHit, spec?.damage ?? 1);
     }
   });
@@ -693,6 +739,10 @@ function updateLob(projectile, dt) {
 // Đạn trúng người chơi: −`damage` máu (mặc định 1). Đạn choáng (NQ-ENGINE E6 —
 // `stun` giây, lưới): không có `damage` thì chỉ choáng; có thì trừ máu rồi choáng.
 function hitPlayer(projectile) {
+  if (shieldBlocks(projectile)) {
+    blockWithShield(projectile);
+    return;
+  }
   const spec = CHAPTER.sprites.projectiles[projectile.sprite];
   const message = spec?.hitMessage || CHAPTER.text.projectileHit;
   if (spec?.stun) {
@@ -701,6 +751,42 @@ function hitPlayer(projectile) {
     return;
   }
   hurtPlayer(message, spec?.damage ?? 1);
+}
+
+// Khiên (DBL-ENGINE E1 — `p.shield`, nhặt ở level-flow.js): đỡ được khi đứng đất,
+// gần đứng yên, không đánh/lướt/choáng/cưỡi và mặt quay về phía đạn bay tới.
+const SHIELD_MAX_SPEED = 20;
+function shieldBlocks(projectile) {
+  const p = state.player;
+  if (!p.shield || !p.grounded || p.dashing || p.attackCooldown > 0 || p.stun > 0 || p.mounted) return false;
+  if (Math.abs(p.vx) > SHIELD_MAX_SPEED) return false;
+  const dir = Math.sign(projectile.lob ? projectile.lob.vx : projectile.vx);
+  return dir === 0 || p.facing === -dir;
+}
+
+function blockWithShield(projectile) {
+  const p = state.player;
+  p.shieldFlash = .2;
+  playSfx('block');
+  const fx = CHAPTER.shield?.fx;
+  if (fx) state.impacts.push({ ...fx, age: 0, x: p.x + p.w / 2 + p.facing * (p.w / 2 + 4), footY: p.y + p.h * .7 });
+  CHAPTER.hooks?.onShieldBlock?.(projectile);
+  const owner = projectile.owner;
+  const convert = owner && spriteOf(owner)?.convert;
+  if (!convert || !owner.alive || owner.converted) return;
+  owner.blocked = (owner.blocked || 0) + 1;
+  if (owner.blocked >= convert.blocks) convertThrower(owner);
+}
+
+// Thrower chịu phục: ngừng ném, vô hại; chương làm phần còn lại (đi theo, cờ lau...).
+function convertThrower(hazard) {
+  hazard.converted = true;
+  hazard.harmful = false;
+  hazard.action = null;
+  playSfx('reward');
+  const message = spriteOf(hazard).convertMessage;
+  if (message) showMessage(message);
+  CHAPTER.hooks?.onConvert?.(hazard);
 }
 
 export function updateProjectiles(dt) {

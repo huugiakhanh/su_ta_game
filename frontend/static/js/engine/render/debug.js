@@ -2,7 +2,7 @@
 // nhãn animation + ô đang vẽ phía trên entity, vạch GROUND_Y. Không đụng state.
 // Hộp riêng của chương (vd. hũ dầu, lửa, bóng kỹ năng): CHAPTER.hooks.debugEntities.
 
-import { state } from '../state.js';
+import { state, enemyArtKey } from '../state.js';
 import { playerHidden } from '../damage.js';
 import { VIEW_W, GROUND_Y, ITEM_HITBOX } from '../config.js';
 import { CHAPTER, LEVEL } from '../chapter.js';
@@ -122,6 +122,47 @@ export function drawDebugOverlay() {
       ctx.fillStyle = '#ffffff';
       ctx.fillText(`viện ${left}s`, Math.round(hazard.x + hazard.w / 2 - state.cameraX), Math.round(hazard.y) - 14);
     }
+  });
+  // DBL-ENGINE: tầm nhìn lính (E3 — vàng trước mặt, cam sau lưng; đỏ khi đã phát
+  // hiện), đoạn rượt đuổi (E5), khúc trôi thân cây (E4), thời gian thuần trâu (E2),
+  // số lần đỡ của thrower thu phục được (E1).
+  state.enemies.forEach(enemy => {
+    if (!enemy.alive) return;
+    const vision = CHAPTER.sprites.enemies[enemyArtKey(enemy)]?.rules?.vision;
+    if (!vision) return;
+    const cx = enemy.x + enemy.w / 2 - state.cameraX;
+    const dir = enemy.facing || -1;
+    const front = vision.front ?? CHAPTER.sprites.enemies[enemyArtKey(enemy)].rules.aggroRange;
+    ctx.fillStyle = enemy.alerted ? '#ff5050' : '#ffe600';
+    ctx.fillRect(Math.round(dir > 0 ? cx : cx - front), Math.round(enemy.y) - 2, Math.round(front), 1);
+    ctx.fillStyle = '#ff9f1c';
+    ctx.fillRect(Math.round(dir > 0 ? cx - (vision.back ?? 0) : cx), Math.round(enemy.y) - 2, Math.round(vision.back ?? 0), 1);
+  });
+  if (state.chase) {
+    const spec = state.chase.spec;
+    ctx.fillStyle = '#ff5fd2';
+    ctx.fillRect(Math.round(spec.startX - state.cameraX), GROUND_Y - 80, 1, 80);
+    ctx.fillRect(Math.round(spec.endX - state.cameraX), GROUND_Y - 80, 1, 80);
+    if (state.chase.active || state.chase.done) {
+      const w = spec.w ?? 24;
+      const h = spec.h ?? 40;
+      ctx.strokeStyle = '#ff5fd2';
+      ctx.strokeRect(Math.round(state.chase.x - w / 2 - state.cameraX) + .5, Math.round(state.chase.footY - h) + .5, w - 1, h - 1);
+    }
+  }
+  state.hazards.forEach(hazard => {
+    if (!hazard.alive) return;
+    const cx = Math.round(hazard.x + hazard.w / 2 - state.cameraX);
+    const spec = CHAPTER.sprites.hazards[hazard.sprite];
+    if (hazard.kind === 'log' && hazard.span) {
+      ctx.fillStyle = '#c8873a';
+      ctx.fillRect(Math.round(hazard.span.x0 - state.cameraX), GROUND_Y + 4, Math.round(hazard.span.x1 - hazard.span.x0), 1);
+    }
+    ctx.fillStyle = '#ffffff';
+    if (spec?.tameable?.by === 'mount' && hazard.tameTime) {
+      ctx.fillText(`thuần ${hazard.tameTime.toFixed(1)}/${spec.tameable.time}s${hazard.bucking ? ' HẤT' : ''}`, cx, Math.round(hazard.y) - 14);
+    }
+    if (spec?.convert) ctx.fillText(hazard.converted ? 'đã phục' : `đỡ ${hazard.blocked || 0}/${spec.convert.blocks}`, cx, Math.round(hazard.y) - 14);
   });
   const p = state.player;
   if (p.mudTime > 0 || playerHidden(p)) {

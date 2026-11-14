@@ -1,7 +1,7 @@
 // Người chơi (nhân vật nam/nữ dùng chung mọi chương — TT-HERO-01): điều khiển,
 // trọng lực, đứng trên đất/bậc/vật cản, rơi hố, lướt, đánh, animation.
 
-import { state } from './state.js';
+import { state, enemyArtKey } from './state.js';
 import { keys, pressed } from './input.js';
 import { aabb, groundYAt, terrainLevelAt, inMud, onFlat } from './geometry.js';
 import { setAnim, tickAnim, getAnimMeta, hitTime } from './animation.js';
@@ -310,6 +310,11 @@ function plantStake(p) {
   const center = p.x + p.w / 2;
   const spot = state.stakeSpots.find(item => !item.planted && Math.abs(item.x - center) <= STAKE_REACH);
   if (!spot) return false;
+  // Đồn còn quân giữ (DBL-ENGINE E7 — `requiresClear`): hạ hết mới cắm được.
+  if (spot.requiresClear?.some(id => [...state.enemies, ...state.hazards].some(item => item.id === id && item.alive))) {
+    if (CHAPTER.text.stakeGuarded) showMessage(CHAPTER.text.stakeGuarded);
+    return true;
+  }
   if (!pointHasGround(spot.x)) {
     if (CHAPTER.text.stakeFlooded) showMessage(CHAPTER.text.stakeFlooded);
     return true;
@@ -427,6 +432,8 @@ export function updateAttack() {
   // chứ không phá được. Hazard đang ẩn (`exposed === false` — cá sấu dưới nước,
   // TQP-ENGINE E3) cũng không chém được.
   state.hazards.forEach(hazard => {
+    // Không chém được (DBL-ENGINE E1 — trẻ chăn trâu, hp 0): chỉ nhắc.
+    if (hazard.alive && CHAPTER.sprites.hazards[hazard.sprite]?.unhittable && aabb(attackBox, hazard)) unhittableHint(p);
     if (!hazard.alive || hazard.hp <= 0 || hazard.exposed === false || !canHit(hazard)) return;
     p.attackHits.add(hazard);
     if (p.chargedSwing) {
@@ -470,19 +477,86 @@ function blockedByGuard(target) {
 // Đánh úp (TQP-ENGINE E7): chương bật CHAPTER.stealth.ambush — lúc bắt đầu vung,
 // lính CHƯA phát hiện người chơi (`alerted` false) và đang quay lưng về phía
 // người chơi thì đòn đó nhân sát thương (lính kịp quay lại trước ô hit_frame
-// vẫn tính).
+// vẫn tính). Đánh sau lưng (DBL-ENGINE E6): art có `backstab` (bội số) thì nhân
+// khi quay lưng, kể cả đã phát hiện và kể cả boss. Trả Map enemy -> bội số.
 function ambushTargets(p) {
-  if (!CHAPTER.stealth?.ambush) return null;
+  const ambush = CHAPTER.stealth?.ambush;
   const center = p.x + p.w / 2;
-  return new Set(state.enemies.filter(enemy => {
-    if (!enemy.alive || enemy.boss || enemy.alerted || enemy.facing === undefined) return false;
+  const targets = new Map();
+  state.enemies.forEach(enemy => {
+    if (!enemy.alive || !enemy.facing) return;
     const side = Math.sign(center - (enemy.x + enemy.w / 2));
-    return side !== 0 && side === -enemy.facing;
-  }));
+    if (side === 0 || side !== -enemy.facing) return;
+    const backstab = CHAPTER.sprites.enemies[enemyArtKey(enemy)]?.backstab;
+    if (backstab) targets.set(enemy, backstab);
+    else if (ambush && !enemy.boss && !enemy.alerted) targets.set(enemy, ambush);
+  });
+  return targets.size ? targets : null;
 }
 
 function ambushMultiplier(enemy) {
-  return state.player.ambushTargets?.has(enemy) ? CHAPTER.stealth.ambush : 1;
+  return state.player.ambushTargets?.get(enemy) ?? 1;
+}
+
+// Nhắc "không chém được" (E1), tối đa 1 lần mỗi 2 s.
+function unhittableHint(p) {
+  if ((p.unhittableHintTimer || 0) > 0 || !CHAPTER.text.unhittableHint) return;
+  p.unhittableHintTimer = 2;
+  showMessage(CHAPTER.text.unhittableHint);
+}
+
+// Thuần phục bằng cưỡi (DBL-ENGINE E2 — `tameable.by: 'mount'`): đứng trên bục lưng
+// thì cộng `tameTime`. Nhịp hất `buck` chạy khi đang có người trên lưng (hoặc đã từng
+// trụ): báo `warn` giây (hazard.bucking — animation `buck`) rồi hất; lúc hất mà còn
+// đứng trên lưng thì văng lên, choáng `stun`, đếm lại; đang nhảy thì né được. Đủ
+// `time` giây thì startMount như đòn gồng (PH-ENGINE E2).
+const BUCK = { every: 1.2, warn: .4, stun: .4, toss: 220 };
+function updateRideTame(p, dt) {
+  state.hazards.forEach(hazard => {
+    const tame = CHAPTER.sprites.hazards[hazard.sprite]?.tameable;
+    if (!hazard.alive || tame?.by !== 'mount') return;
+    const on = p.grounded && p.platform?.attached === hazard;
+    // Đang nhảy né cú hất ngay phía trên lưng cũng tính là còn trụ.
+    const center = p.x + p.w / 2;
+    const ride = CHAPTER.sprites.hazards[hazard.sprite].ride;
+    const above = !p.grounded && center >= hazard.x && center <= hazard.x + hazard.w
+      && p.y + p.h <= hazard.y + (ride?.top ?? 0) + GROUND_SNAP_DISTANCE;
+    if (!on && !hazard.tameTime) {
+      hazard.bucking = null;
+      hazard.buckClock = 0;
+      return;
+    }
+    if (on || above) {
+      hazard.tameTime = (hazard.tameTime || 0) + dt;
+      if (!hazard.tameHinted) {
+        hazard.tameHinted = true;
+        const hint = tame.hint || CHAPTER.text.tameHint;
+        if (hint) showMessage(hint);
+      }
+    }
+    const buck = { ...BUCK, ...tame.buck };
+    hazard.buckClock = (hazard.buckClock || 0) + dt;
+    hazard.bucking = hazard.buckClock >= buck.every - buck.warn ? 'warn' : null;
+    if (hazard.buckClock >= buck.every) {
+      hazard.buckClock = 0;
+      hazard.bucking = null;
+      if (on) {
+        hazard.tameTime = 0;
+        p.vy = -buck.toss;
+        p.grounded = false;
+        p.platform = null;
+        p.stun = Math.max(p.stun || 0, buck.stun);
+        playSfx('hurt');
+        const message = tame.tossMessage || CHAPTER.text.tameTossed;
+        if (message) showMessage(message);
+        return;
+      }
+    }
+    if (on && hazard.tameTime >= tame.time) {
+      hazard.tameTime = 0;
+      startMount(hazard, tame);
+    }
+  });
 }
 
 // Cơ chế lướt lấy theo level-test: một cú lao nhanh, có thời gian cố định,
@@ -563,6 +637,8 @@ export function updatePlayerControl(dt) {
   p.plungeGrace = Math.max(0, (p.plungeGrace || 0) - dt);
   p.plungeHintTimer = Math.max(0, (p.plungeHintTimer || 0) - dt);
   p.burdenHintTimer = Math.max(0, (p.burdenHintTimer || 0) - dt);
+  p.unhittableHintTimer = Math.max(0, (p.unhittableHintTimer || 0) - dt);
+  p.shieldFlash = Math.max(0, (p.shieldFlash || 0) - dt);
   // Đặt lại mỗi frame: pushBody bật khi vật thật sự nhích được.
   p.pushing = false;
   state.enemies.forEach(enemy => { enemy.hitTimer = Math.max(0, enemy.hitTimer - dt); });
@@ -706,6 +782,7 @@ export function updatePlayerControl(dt) {
     }
   }
   updateMount(p, dt, startX);
+  updateRideTame(p, dt);
 
   if (!wasGrounded && p.grounded) playSfx('land');
   // Bổ chạm đất: hết đòn bổ, rung nhẹ màn hình.

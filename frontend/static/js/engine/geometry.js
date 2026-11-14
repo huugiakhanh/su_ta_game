@@ -231,7 +231,7 @@ export function makeHazard(kind, sprite, chunk, localX, options = {}) {
     alarmFor: options.alarmFor || null,
     alarmed: false,
     // Snare chỉ gây sát thương lúc rơi (hazards.js tự xử lý, không qua va chạm chung).
-    harmful: options.harmful ?? !['prop', 'snare', 'drift', 'lurker', 'pounce', 'boat', 'whirl', 'gust'].includes(kind),
+    harmful: options.harmful ?? !['prop', 'snare', 'drift', 'lurker', 'pounce', 'boat', 'whirl', 'gust', 'log'].includes(kind),
     hp,
     maxHp: hp,
     hitTimer: 0,

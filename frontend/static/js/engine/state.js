@@ -123,6 +123,9 @@ export function createLevelState(options = {}) {
       chargeBlocked: false,
       chargedSwing: false,
       mounted: false,
+      // Khiên lá (DBL-ENGINE E1 — nhặt `gear` kind 'shield'); giây nháy khi vừa đỡ đạn.
+      shield: false,
+      shieldFlash: 0,
       // Chỗ đứng vững cuối cùng { x, feetY } — rơi sông thì hiện lại ở đây (LND-ENGINE E1).
       safeSpot: null,
       // Animation đang phát { name, time } — xem animation.js.
@@ -167,6 +170,13 @@ export function createLevelState(options = {}) {
     // Mốc cắm cọc (E5 — entities.js makeStakeSpot) + số cọc đã cắm trong lượt.
     stakeSpots: [],
     stakesPlanted: 0,
+    // Đồ dùng nhặt được (DBL-ENGINE E1 — entities.js makeGear).
+    gear: [],
+    // Rượt đuổi (DBL-ENGINE E5 — level-flow.js updateChase): content.chaseSpec (layout
+    // thử; không dùng tên `chase` để `...content` bên dưới không đè) hoặc LEVEL.chase.
+    chase: (content.chaseSpec ?? LEVEL.chase) ? {
+      spec: content.chaseSpec ?? LEVEL.chase, active: false, done: false, x: 0, footY: GROUND_Y, age: 0, stagger: 0, camFloor: 0
+    } : null,
     ...(CHAPTER.stateFields?.() || {}),
     ...content,
     burden: burdenSpec ? { ...BURDEN, ...burdenSpec } : null,

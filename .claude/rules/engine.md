@@ -16,7 +16,7 @@ Engine ở `frontend/static/js/engine/` chạy **mọi chương**. Phần riêng
 - Hợp đồng các trường của object chương ghi ở đầu `engine/chapter.js` — thêm trường mới thì cập nhật chú thích đó.
 - Module là DAG, không phụ thuộc vòng: `damage` → `end-game`; `combat`; `hazards`/`enemies` → `damage` (`hazards` → thêm `combat` + `entities` cho lính gọi viện); `player` → `damage` + `combat` + `carry`; `carry` → `combat`; `render/player` + `render/debug` → `damage` (`playerHidden`); `level-flow` → tất cả; `main` → `level-flow`. Code chương được import engine thoải mái.
 - Câu chữ có tên riêng chương (quân Hán, sách, kiệu quan...) **không** ghi trong engine: lấy từ `CHAPTER.text`, hoặc từ thông báo gắn trên sprite (`breakMessage`, `attackMessage`...).
-- Thay đổi engine ảnh hưởng mọi chương. Đổi hành vi engine thì kiểm cả 3 màn Trưng Trắc (+ `?layout=p2`, `?layout=skills`, `?viewer=1`), layout thử cơ chế `?layout=engine` ở màn 1 Bà Triệu (bục, bục trên hố, chướng khí, voi rừng, đá lăn), `?layout=engine` ở màn 1 Lý Nam Đế (bẫy lưới, sông + thuyền, cung thủ bắn chéo, xe chở sách, chó săn, bình máu) và `?layout=engine` ở màn 1 Triệu Việt Vương (sình, khói trôi, cá sấu, thuyền gọi viện, lính giáo dài + đòn bổ, ẩn nấp + đánh úp, NPC khoá sách, 7 máu) , `?layout=engine` ở màn 1 Mai Hắc Đế (gánh nặng, xe chặn đường thả người, hổ vồ, hòm rỗng nằm lại, ném hũ dầu) và `?layout=engine` ở màn 1 Phùng Hưng (đòn gồng, thu phục + cưỡi, xe đẩy, mồi nhử, hào chông, vật phẩm phụ) và `?layout=engine` ở màn 1 Ngô Quyền (thuyền lái, xoáy, gió + đá nấp, bãi triều + cọc ngầm, đống cọc + mốc cắm, lưới choáng).
+- Thay đổi engine ảnh hưởng mọi chương. Đổi hành vi engine thì kiểm cả 3 màn Trưng Trắc (+ `?layout=p2`, `?layout=skills`, `?viewer=1`), layout thử cơ chế `?layout=engine` ở màn 1 Bà Triệu (bục, bục trên hố, chướng khí, voi rừng, đá lăn), `?layout=engine` ở màn 1 Lý Nam Đế (bẫy lưới, sông + thuyền, cung thủ bắn chéo, xe chở sách, chó săn, bình máu) và `?layout=engine` ở màn 1 Triệu Việt Vương (sình, khói trôi, cá sấu, thuyền gọi viện, lính giáo dài + đòn bổ, ẩn nấp + đánh úp, NPC khoá sách, 7 máu) , `?layout=engine` ở màn 1 Mai Hắc Đế (gánh nặng, xe chặn đường thả người, hổ vồ, hòm rỗng nằm lại, ném hũ dầu) và `?layout=engine` ở màn 1 Phùng Hưng (đòn gồng, thu phục + cưỡi, xe đẩy, mồi nhử, hào chông, vật phẩm phụ) và `?layout=engine` ở màn 1 Ngô Quyền (thuyền lái, xoáy, gió + đá nấp, bãi triều + cọc ngầm, đống cọc + mốc cắm, lưới choáng) và `?layout=engine` ở màn 1 Đinh Bộ Lĩnh (khiên lá + thu phục thrower, thuần trâu bằng cưỡi, thân cây trôi, tầm nhìn một phía + đánh sau lưng, cắm cờ có quân giữ, rượt đuổi).
 - Hazard có `action` bị `hazards.js` coi là đang ném (bắn `hazard.projectile` ở hit_frame): vật chỉ vẽ cần animation riêng thì tự đặt `anim` sau `updateHazards` (vd. lâu thuyền NQ-L3 `ship.pose`).
 - Ô trình duyệt ẩn thì `requestAnimationFrame` không chạy: kiểm luồng bằng cách `import()` module engine trong console rồi gọi `update(1/60)` + `setKey()` (đồng hồ màn không chạy trong cách này).
 
@@ -78,6 +78,33 @@ Engine ở `frontend/static/js/engine/` chạy **mọi chương**. Phần riêng
 - **Lớp giữa thay thế** (NQ-L3): vùng có `midAlt` thì `assets.js` nạp thêm; chương đặt `state.midAlt` (0..1) để `backdrop.js` hoà lớp giữa sang đó (t ≥ 1 vẽ thẳng; canvas phụ cỡ 0 thì vẽ thẳng).
 - **Hệ số tốc độ kỹ năng** (NQ-L3): `CHAPTER.skills.moveFactor?()` nhân tốc độ chạy (`player.js`) và chèo thuyền (`hazards.js updateBoat`).
 - **NPC hồi tưởng** (NQ-L2): `sprites.npcs[id].memorial` vẽ NPC xám (`ctx.filter`) + alpha ×0,7; `dialogues[id].memorial: true` làm chân dung khung thoại NPC trắng đen (cốt truyện giữ quy ước `memorial !== false`).
+
+## Cơ chế DBL-ENGINE (chỉ bật khi chương khai báo)
+
+Task card [SUTA_DBL_TASK_ENGINE_01.md](../../docs/SUTA_DBL_TASK_ENGINE_01.md), report [REPORT_DBL-ENGINE.md](../../docs/REPORT_DBL-ENGINE.md).
+
+- **Khiên lá + thu phục thrower** (E1):
+  - Nhặt: `content.gear` (`makeGear('shield', …)`, vẽ theo `CHAPTER.gear[kind]`) → `p.shield`.
+  - Đỡ: `hazards.js hitPlayer` → `shieldBlocks` khi đứng đất, |vx| ≤ 20, không đánh/lướt/choáng/cưỡi, mặt quay về phía đạn (đạn thẳng lẫn `lob`). Đỡ được thì tiếng `block`, `CHAPTER.shield.fx` (cần `time`), `hooks.onShieldBlock`.
+  - Đạn nhớ `owner` (thrower bắn ra). Thrower có `convert: { blocks }` bị đỡ đủ thì `converted` (ngừng ném, vô hại, anim `convert`, `hooks.onConvert`).
+  - Cờ `unhittable`: hp 0, chém chỉ nhắc `text.unhittableHint`. Cờ `contact: false`: chạm thân không mất máu. Khiên vẽ ở `render/entities.js drawShield` (`CHAPTER.shield`, thiếu ảnh thì bầu dục lá).
+- **Thuần phục bằng cưỡi** (E2, `player.js updateRideTame`):
+  - Áp dụng cho hazard có `ride` + `tameable.by: 'mount'`. Đứng trên bục lưng, hoặc đang nhảy ngay phía trên lưng, thì cộng `tameTime`.
+  - Nhịp `buck` { every 1.2, warn .4, stun .4, toss 220 }: `hazard.bucking = 'warn'` → anim `buck`. Lúc hất mà còn đứng trên lưng thì văng lên, choáng (gán `p.stun` thẳng, không qua `blockHurt`), đếm lại; đang nhảy thì né được.
+  - Đủ `time` thì `startMount` như đòn gồng. Đòn gồng chương 6 không đổi.
+- **Tầm nhìn một phía + quay chậm** (E3/E6, `enemies.js`):
+  - `rules.vision { front, back }`: chưa phát hiện thì chỉ thấy trước mặt trong `front`, sau lưng trong `back`; đã phát hiện thì giữ trong `front` cả hai phía.
+  - `rules.turnDelay`: người chơi đổi bên thì lính đứng chờ rồi mới quay, không đâm ra sau lưng.
+- **Đánh sau lưng** (E6): art `backstab` (bội số) — `player.js ambushTargets` trả Map enemy → bội số; tính cả boss và lính đã phát hiện. `stealth.ambush` giữ nghĩa cũ. Lướt xuyên lính/boss đã có sẵn (lính không chặn, lướt miễn chạm thân).
+- **Thân cây trôi** (E4, kind `log`): `log { speed, dir, sinkTime }` + `ride`, đặt trong khe sông với `floatY`.
+  - Trôi trong khúc nước lúc dựng (`hazard.span`). Chạm bờ thì `sinking` + `active = false`: bục tắt, người trên đó rơi sông. Hết `sinkTime` thì hiện ở đầu nguồn.
+  - Thiếu anim `sink` thì mờ dần. Mặc định vô hại.
+- **Rượt đuổi** (E5, `level-flow.js updateChase`): `LEVEL.chase` (layout thử: `content.chaseSpec`) → `state.chase`.
+  - Qua `startX` thì kẻ đuổi hiện ở `startX − gap`, chạy `speed` trên mặt đất (đi thẳng qua hố).
+  - Chạm người chơi → `hurtPlayer(text.chaseCaught)`, khựng `stagger`, lùi `catchGap`.
+  - Camera không lùi, mép trái ≥ kẻ đuổi − 40; người chơi bị kẹp trong khung.
+  - Qua `endX` → `hooks.onChaseEnd` (1 lần), kẻ đuổi đứng `idle`. Vẽ `drawChaser` (`sprite` + `anims { run, stagger, idle }`, thiếu thì hộp).
+- **Cắm cờ** (E7): cắm cọc NQ-ENGINE E5 dùng nguyên (mốc trên đất thường luôn cắm được — `pointHasGround`). `makeStakeSpot(…, { requiresClear: [id] })`: còn enemy/hazard id đó sống thì nhắc `text.stakeGuarded`. Không có chữ "cọc" ghi cứng trong engine.
 
 ## Khe kỹ năng
 

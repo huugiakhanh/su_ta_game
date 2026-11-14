@@ -1,0 +1,140 @@
+{
+  "chapter": "dinh-bo-linh",
+  "version": "32.A2",
+  "stage": {
+    "canvas_w": 480,
+    "canvas_h": 270,
+    "stage_length": 9216,
+    "ground_y": 248,
+    "tile_size": 16
+  },
+  "assets": [
+    {
+      "id": "BG_DBL_MID_HERDING_FIELD",
+      "category": "parallax",
+      "file": "bg/BG_DBL_MID_HERDING_FIELD/bg_dbl_mid_herding_field.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_DBL_32.md",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192
+    },
+    {
+      "id": "BG_DBL_MID_HOA_LU_KARST",
+      "category": "parallax",
+      "file": "bg/BG_DBL_MID_HOA_LU_KARST/bg_dbl_mid_hoa_lu_karst.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_DBL_32.md",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192
+    },
+    {
+      "id": "BG_DBL_MID_SACH_BONG",
+      "category": "parallax",
+      "file": "bg/BG_DBL_MID_SACH_BONG/bg_dbl_mid_sach_bong.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_DBL_32.md",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192
+    },
+    {
+      "id": "BG_DBL_FAR_HOA_LU",
+      "category": "parallax",
+      "file": "bg/BG_DBL_FAR_HOA_LU/bg_dbl_far_hoa_lu.png",
+      "w": 960,
+      "h": 120,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-y-230",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_DBL_32.md",
+      "tileable_x": true,
+      "parallax_hint": 0.25
+    },
+    {
+      "id": "PROP_DBL_WATCH_PLATFORM",
+      "category": "prop",
+      "file": "props/PROP_DBL_WATCH_PLATFORM/prop_dbl_watch_platform.png",
+      "w": 48,
+      "h": 80,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-center-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_DBL_32.md",
+      "pivot": {
+        "x": 24,
+        "y": 80
+      },
+      "visible_bbox": {
+        "x": 2,
+        "y": 1,
+        "w": 44,
+        "h": 79
+      },
+      "platform_y": 24,
+      "platform_height": 56
+    },
+    {
+      "id": "PROP_DBL_DAM_GIA_BRIDGE",
+      "category": "prop",
+      "file": "props/PROP_DBL_DAM_GIA_BRIDGE/prop_dbl_dam_gia_bridge_intact.png",
+      "w": 160,
+      "h": 40,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-center",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_DBL_32.md",
+      "pivot": {
+        "x": 80,
+        "y": 40
+      },
+      "visible_bbox": {
+        "x": 1,
+        "y": 9,
+        "w": 158,
+        "h": 17
+      },
+      "state_files": {
+        "intact": "props/PROP_DBL_DAM_GIA_BRIDGE/prop_dbl_dam_gia_bridge_intact.png",
+        "broken": "props/PROP_DBL_DAM_GIA_BRIDGE/prop_dbl_dam_gia_bridge_broken.png"
+      }
+    }
+  ]
+}

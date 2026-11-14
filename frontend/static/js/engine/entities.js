@@ -114,6 +114,13 @@ export function makeExtra(kind, chunk, localX, lift, options = {}) {
   return { ...makeItem(chunk, localX, lift, options), kind };
 }
 
+// Đồ dùng nhặt được (DBL-ENGINE E1 — `content.gear`): hiện chỉ có `shield` (khiên
+// lá: chạm thì `p.shield`, giữ suốt lượt màn). Không tính vào vật phẩm về đích. Vẽ
+// theo CHAPTER.gear[kind] = { sprite, anim, w, h } (thiếu thì hộp tạm).
+export function makeGear(kind, chunk, localX, lift = 0) {
+  return { ...makeItem(chunk, localX, lift), kind };
+}
+
 // Mồi nhử (PH-ENGINE E4 — bù nhìn rơm): hổ `pounce` vồ mồi trong tầm trước người
 // chơi; trúng thì mồi đổ, `respawn` giây sau dựng lại. x = tâm.
 export function makeDecoy(chunk, localX, { sprite = null, w = 18, h = 40, respawn = 4 } = {}) {
@@ -123,9 +130,11 @@ export function makeDecoy(chunk, localX, { sprite = null, w = 18, h = 40, respaw
 
 // Mốc cắm cọc (NQ-ENGINE E5): `content.stakeSpots`. x = tâm; cắm được khi đất dưới
 // mốc lộ (bãi triều lúc nước ròng) — player.js plantStake. Vẽ theo CHAPTER.stakes.
-export function makeStakeSpot(chunk, localX) {
+// `requiresClear` (DBL-ENGINE E7): id các enemy/hazard giữ đồn — còn sống thì chưa
+// cắm được (cờ lau chương 8).
+export function makeStakeSpot(chunk, localX, { requiresClear = null } = {}) {
   const x = worldX(chunk, localX);
-  return { x, footY: groundYAt(x), planted: false };
+  return { x, footY: groundYAt(x), planted: false, requiresClear };
 }
 
 // Hàng đợi sinh quân: groups (mỗi nhóm = [{type, at, dx}]) chạy lần lượt,

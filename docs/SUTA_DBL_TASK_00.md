@@ -61,8 +61,8 @@ Mẫu tham chiếu: chương Ngô Quyền ([SUTA_NQ_TASK_00.md](SUTA_NQ_TASK_00.
 |---|---|---|
 | **DBL-00** | **Xong 14/11**: task card này + RESEARCH, đã duyệt hết | — |
 | DBL-SKELETON | **Xong 14/11** ([task card](SUTA_DBL_TASK_SKELETON_01.md), [report](REPORT_DBL-SKELETON.md)) Thư mục chương, template, route `pages.py`, migration `014`, `VALID_*` trong `api.py`, `game_service.py` (`CHAPTER_DBL_LEVELS`), thẻ trang chủ, JSON câu hỏi + script, `QUIZ_BANKS`, rule `.claude/rules/dinh-bo-linh-gameplay.md` (+ bảng rule `CLAUDE.md`), test | DBL-00 |
-| DBL-ENGINE | E1–E6 (mục 3.5) + `?layout=engine` màn 1 | SKELETON |
-| DBL-L1 + `DBL_ART_01` | Màn 1 | SKELETON, ENGINE |
+| DBL-ENGINE | **Xong 14/11** ([task card](SUTA_DBL_TASK_ENGINE_01.md), [report](REPORT_DBL-ENGINE.md)) E1–E7 + `?layout=engine` màn 1 | SKELETON |
+| DBL-L1 + `DBL_ART_01` | **Xong 14/11** ([task card](SUTA_DBL_TASK_L1_01.md), [report](REPORT_DBL-L1.md)), người dùng chơi thử ổn. Màn 1 | SKELETON, ENGINE |
 | DBL-L2 + `DBL_ART_02` | Màn 2 | L1, mục 4 đã duyệt |
 | DBL-L3 + `DBL_ART_03` | Màn 3 + cutscene | L2 |
 | Nhạc | Prompt Gemini `audio/dinh-bo-linh/level1–3.mp3` | — |

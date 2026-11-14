@@ -1,0 +1,730 @@
+{
+  "chapter": "dinh-bo-linh",
+  "version": "32.A2",
+  "assets": [
+    {
+      "id": "NPC_DINH_BO_LINH_YOUNG",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_DINH_BO_LINH_YOUNG/npc_dinh_bo_linh_young_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "talk",
+          "file": "npc/NPC_DINH_BO_LINH_YOUNG/npc_dinh_bo_linh_young_talk.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "run",
+          "file": "npc/NPC_DINH_BO_LINH_YOUNG/npc_dinh_bo_linh_young_run.png",
+          "frames": 8,
+          "fps": 14,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "EN_DBL_HERD_KID",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_DBL_HERD_KID/en_dbl_herd_kid_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "throw",
+          "file": "enemy/EN_DBL_HERD_KID/en_dbl_herd_kid_throw.png",
+          "frames": 8,
+          "fps": 16,
+          "loop": false,
+          "hit_frame": 5
+        },
+        {
+          "name": "convert",
+          "file": "enemy/EN_DBL_HERD_KID/en_dbl_herd_kid_convert.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "cheer",
+          "file": "enemy/EN_DBL_HERD_KID/en_dbl_herd_kid_cheer.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "EN_DBL_SB_SPEARMAN",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_DBL_SB_SPEARMAN/en_dbl_sb_spearman_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "walk",
+          "file": "enemy/EN_DBL_SB_SPEARMAN/en_dbl_sb_spearman_walk.png",
+          "frames": 8,
+          "fps": 11,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "attack_01",
+          "file": "enemy/EN_DBL_SB_SPEARMAN/en_dbl_sb_spearman_attack_01.png",
+          "frames": 9,
+          "fps": 18,
+          "loop": false,
+          "hit_frame": 4,
+          "frame_w": 128
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_DBL_SB_SPEARMAN/en_dbl_sb_spearman_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "death",
+          "file": "enemy/EN_DBL_SB_SPEARMAN/en_dbl_sb_spearman_death.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "PORTRAIT_DINH_BO_LINH_YOUNG",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_DINH_BO_LINH_YOUNG/portrait_dinh_bo_linh_young_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "PJ_DBL_MUD",
+      "category": "projectile",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "projectile/PJ_DBL_MUD/pj_dbl_mud_idle.png",
+          "frames": 4,
+          "fps": 12,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "FX_DBL_MUD_SPLAT",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 24,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "fx/FX_DBL_MUD_SPLAT/fx_dbl_mud_splat_idle.png",
+          "frames": 5,
+          "fps": 20,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "ITEM_DBL_LEAF_SHIELD",
+      "category": "item",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "item/ITEM_DBL_LEAF_SHIELD/item_dbl_leaf_shield_idle.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "FX_DBL_LEAF_SHIELD",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 24,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "fx/FX_DBL_LEAF_SHIELD/fx_dbl_leaf_shield_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "block",
+          "file": "fx/FX_DBL_LEAF_SHIELD/fx_dbl_leaf_shield_block.png",
+          "frames": 3,
+          "fps": 20,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "PORTRAIT_DBL_UNCLE",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_DBL_UNCLE/portrait_dbl_uncle_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "FX_DBL_GOLDEN_DRAGON",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 192,
+      "frame_h": 96,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "appear",
+          "file": "fx/FX_DBL_GOLDEN_DRAGON/fx_dbl_golden_dragon_appear.png",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "loop",
+          "file": "fx/FX_DBL_GOLDEN_DRAGON/fx_dbl_golden_dragon_loop.png",
+          "frames": 8,
+          "fps": 10,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "vanish",
+          "file": "fx/FX_DBL_GOLDEN_DRAGON/fx_dbl_golden_dragon_vanish.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "OB_DBL_FLOAT_LOG",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "obstacle/OB_DBL_FLOAT_LOG/ob_dbl_float_log_idle.png",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "sink",
+          "file": "obstacle/OB_DBL_FLOAT_LOG/ob_dbl_float_log_sink.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "EN_DBL_SB_ARCHER",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_DBL_SB_ARCHER/en_dbl_sb_archer_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "throw",
+          "file": "enemy/EN_DBL_SB_ARCHER/en_dbl_sb_archer_throw.png",
+          "frames": 8,
+          "fps": 16,
+          "loop": false,
+          "hit_frame": 5
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_DBL_SB_ARCHER/en_dbl_sb_archer_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "death",
+          "file": "enemy/EN_DBL_SB_ARCHER/en_dbl_sb_archer_death.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "EN_DBL_CAVE_SNAKE",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "warn",
+          "file": "enemy/EN_DBL_CAVE_SNAKE/en_dbl_cave_snake_warn.png",
+          "frames": 4,
+          "fps": 10,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "attack",
+          "file": "enemy/EN_DBL_CAVE_SNAKE/en_dbl_cave_snake_attack.png",
+          "frames": 6,
+          "fps": 20,
+          "loop": false,
+          "hit_frame": 3
+        },
+        {
+          "name": "dive",
+          "file": "enemy/EN_DBL_CAVE_SNAKE/en_dbl_cave_snake_dive.png",
+          "frames": 4,
+          "fps": 14,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "death",
+          "file": "enemy/EN_DBL_CAVE_SNAKE/en_dbl_cave_snake_death.png",
+          "frames": 5,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "EN_DBL_BOAR",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_DBL_BOAR/en_dbl_boar_idle.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "run",
+          "file": "enemy/EN_DBL_BOAR/en_dbl_boar_run.png",
+          "frames": 6,
+          "fps": 14,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_DBL_BOAR/en_dbl_boar_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "death",
+          "file": "enemy/EN_DBL_BOAR/en_dbl_boar_death.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "NPC_DBL_UNCLE",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_DBL_UNCLE/npc_dbl_uncle_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "talk",
+          "file": "npc/NPC_DBL_UNCLE/npc_dbl_uncle_talk.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "run",
+          "file": "npc/NPC_DBL_UNCLE/npc_dbl_uncle_run.png",
+          "frames": 8,
+          "fps": 14,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "stagger",
+          "file": "npc/NPC_DBL_UNCLE/npc_dbl_uncle_stagger.png",
+          "frames": 4,
+          "fps": 10,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "fear",
+          "file": "npc/NPC_DBL_UNCLE/npc_dbl_uncle_fear.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "EN_PH_BUFFALO",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 96,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "charge",
+          "file": "enemy/EN_PH_BUFFALO/en_ph_buffalo_charge.png",
+          "frames": 8,
+          "fps": 16,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "blocked",
+          "file": "enemy/EN_PH_BUFFALO/en_ph_buffalo_blocked.png",
+          "frames": 4,
+          "fps": 20,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "ride",
+          "file": "enemy/EN_PH_BUFFALO/en_ph_buffalo_ride.png",
+          "frames": 8,
+          "fps": 16,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "buck",
+          "file": "enemy/EN_PH_BUFFALO/en_ph_buffalo_buck.png",
+          "frames": 5,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "Chép từ manifest_ph.json (chương 6); strip buck vẽ ở DBL_ART_01 Gate A2 — SPRITE_REPORT_DBL_32.md."
+    },
+    {
+      "id": "OB_BOULDER",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "roll",
+          "file": "obstacle/OB_BOULDER/ob_boulder_roll.png",
+          "frames": 8,
+          "fps": 18,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "break",
+          "file": "obstacle/OB_BOULDER/ob_boulder_break.png",
+          "frames": 5,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "Chép cùng ID từ manifest_nq.json (chương 7) — DBL-L1.",
+      "visible_bbox": {
+        "x": 2,
+        "y": 3,
+        "w": 28,
+        "h": 28
+      }
+    },
+    {
+      "id": "ITEM_LND_HEAL",
+      "category": "item",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "item/ITEM_LND_HEAL/item_lnd_heal_idle.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "Chép cùng ID từ manifest_nq.json (chương 7) — DBL-L1.",
+      "design_baseline": true,
+      "visible_bbox": {
+        "x": 3.5,
+        "y": 2.25,
+        "w": 9,
+        "h": 12.75
+      }
+    },
+    {
+      "id": "PJ_CROSSBOW_BOLT",
+      "category": "projectile",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 8,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "projectile/PJ_CROSSBOW_BOLT/pj_crossbow_bolt_idle.png",
+          "frames": 1,
+          "fps": 1,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "Chép cùng ID từ manifest_nq.json (chương 7) — DBL-L1."
+    },
+    {
+      "id": "OB_NQ_STAKE_PILE",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 24,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "obstacle/OB_NQ_STAKE_PILE/ob_nq_stake_pile_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "Chép cùng ID từ manifest_nq.json (chương 7) — DBL-L1. PLACEHOLDER tới DBL_ART_02."
+    },
+    {
+      "id": "OB_NQ_STAKE_SPOT",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "spot",
+          "file": "obstacle/OB_NQ_STAKE_SPOT/ob_nq_stake_spot_spot.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "planted",
+          "file": "obstacle/OB_NQ_STAKE_SPOT/ob_nq_stake_spot_planted.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "Chép cùng ID từ manifest_nq.json (chương 7) — DBL-L1. PLACEHOLDER tới DBL_ART_02."
+    }
+  ]
+}

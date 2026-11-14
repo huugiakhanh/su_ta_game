@@ -38,6 +38,11 @@ export const SFX = {
     { wave: 'square', f: [190, 80], dur: .08, vol: .24 },
     { wave: 'noise', filter: { type: 'highpass', f: [1800, 1800] }, dur: .05, vol: .18 }
   ],
+  // Khiên lá đỡ đạn (DBL-ENGINE E1): tiếng gỗ/lá đanh, ngắn.
+  block: [
+    { wave: 'triangle', f: [520, 260], dur: .07, vol: .2 },
+    { wave: 'noise', filter: { type: 'bandpass', f: [2400, 900] }, dur: .06, vol: .16 }
+  ],
   enemyDie: [
     { wave: 'square', f: [320, 55], dur: .24, vol: .22 },
     { wave: 'noise', filter: { type: 'lowpass', f: [1800, 200] }, dur: .28, vol: .24 }

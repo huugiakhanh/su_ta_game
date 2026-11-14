@@ -121,9 +121,10 @@
                     </div>
                 </div>
 
-                <div class="t-item t-top">
+                {# HOME-UNLOCK: mở khi đã qua chương 7 (DBL-L1). #}
+                <div class="t-item t-top" data-unlock-after="7" data-hero="Đinh Bộ Lĩnh" data-route="/gameplay/levels/dinh-bo-linh">
                     <div class="t-card locked">
-                        <div class="lock-overlay">🔒 Chờ mở khóa</div>
+                        <div class="lock-overlay">🔒 Qua chương Ngô Quyền</div>
                         <img src="{{ url_for('static', filename='assets/images/characters/avatar/thumb/dinh_bo_linh.webp') }}" alt="Đinh Bộ Lĩnh" loading="lazy" decoding="async">
                         <div class="t-info">
                             <h4>Đinh Bộ Lĩnh</h4>

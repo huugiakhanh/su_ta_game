@@ -1,20 +1,21 @@
 // Định nghĩa chương Đinh Bộ Lĩnh (chương 8) cho engine màn chơi. Hợp đồng các
-// trường: engine/chapter.js. DBL-SKELETON: 3 màn tối giản bằng asset mượn
-// (PLACEHOLDER) — DBL-ENGINE + DBL-L1/L2/L3 thay nội dung.
+// trường: engine/chapter.js. Màn 1 thật (DBL-L1); màn 2–3 vẫn là khung
+// PLACEHOLDER (DBL-L2/L3).
 
 import { CHUNK_W } from '../../engine/config.js';
 import {
   SPRITE_ROOT, SPRITE_MANIFEST_FILE, MAP_ROOT, MAP_MANIFEST_FILE, BORROWED_MAPS, TILES, FAR_HILLS, PORTRAITS, LEVEL_SPRITES, LEVEL_URLS,
-  LEVEL1_CHUNKS, LEVEL1_ZONES, LEVEL1_FINISH_X, LEVEL2_CHUNKS, LEVEL2_ZONES, LEVEL2_FINISH_X, ARENA, LEVEL3_ZONES,
+  LEVEL1_CHUNKS, LEVEL1_ZONES, LEVEL1_FINISH_X, GUIDE_LOCAL_X, CHASE, LEVEL2_CHUNKS, LEVEL2_ZONES, LEVEL2_FINISH_X, ARENA, LEVEL3_ZONES,
   OBSTACLE_TYPES, QUIZ_STELE_ID, MAP_PROPS_IN_GAME, HAZARD_SPRITES, ENEMY_SPRITES, PROJECTILE_SPRITES, NPC_SPRITES,
-  ITEM, PICKUPS, REWARD_NAMES, TEXT
+  ITEM, PICKUPS, REWARD_NAMES, TEXT, STAKES, GEAR, SHIELD
 } from './config.js';
 import { QUESTIONS } from './questions-data.js';
-import { NPC_DIALOGUES, CHAPTER_END } from './dialogue-data.js';
+import { NPC_DIALOGUES, CHAPTER_END, STORY_DBL_INTRO } from './dialogue-data.js';
 import { SFX, MUSIC, MUSIC_FILES } from './audio-data.js';
-import { level1Content } from './level1.js';
+import { level1Content, level1Events, level1StateFields, onConvert, onChaseEnd, updateBridgeScene } from './level1.js';
 import { level2Content } from './level2.js';
 import { level3Content, updateArena } from './level3.js';
+import { DRAW_LAYERS } from './render-extras.js';
 
 export const DINH_BO_LINH = {
   id: 8,
@@ -37,6 +38,12 @@ export const DINH_BO_LINH = {
   },
   item: ITEM,
   pickups: PICKUPS,
+  // DBL-ENGINE: mốc cắm cờ (cơ chế cắm cọc), khiên lá.
+  stakes: STAKES,
+  gear: GEAR,
+  shield: SHIELD,
+  stateFields: level1StateFields,
+  hooks: { onConvert, onChaseEnd, draw: DRAW_LAYERS },
   quizStele: QUIZ_STELE_ID,
   questions: QUESTIONS,
   dialogues: NPC_DIALOGUES,
@@ -51,6 +58,13 @@ export const DINH_BO_LINH = {
       chunks: LEVEL1_CHUNKS, worldWidth: CHUNK_W * LEVEL1_CHUNKS, zones: LEVEL1_ZONES, finishX: LEVEL1_FINISH_X, gate: null,
       sprites: LEVEL_SPRITES[1],
       content: level1Content,
+      events: level1Events,
+      // Người chú đuổi tới cầu Đàm Gia (DBL-ENGINE E5); tới đầu cầu thì cảnh cầu gãy.
+      chase: CHASE,
+      cutscene: updateBridgeScene,
+      // Đinh Bộ Lĩnh chờ người chơi ở đầu màn (thoại DBL-00 §5.1).
+      guide: { npc: 'dinhBoLinh', localX: GUIDE_LOCAL_X, story: STORY_DBL_INTRO },
+      testLayout: 'engine',
       introMessage: 'Màn 1: Cờ lau Hoa Lư — Cha mất sớm, cậu bé Đinh Bộ Lĩnh theo mẹ về Hoa Lư, chăn trâu cùng lũ trẻ trong vùng. Hãy cùng cậu thu đủ 5 Quyển Sách Tinh Hoa.',
       introMessageTime: 4200,
       summary: state => `Bạn thu thập ${state.itemsCollected}/5 Quyển Sách Tinh Hoa và đạt ${state.score} điểm.`

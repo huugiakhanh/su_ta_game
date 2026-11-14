@@ -12,7 +12,7 @@ import { drawBackdrops } from './backdrop.js';
 import { drawGround, drawHoles, drawWaterBanks, drawMud, drawFlats, drawTerrainDebug } from './terrain.js';
 import {
   drawFinishGate, drawQuizSteles, drawItems, drawPickups, drawObstacles, drawPlatforms, drawHazards, drawProjectiles, drawEnemies,
-  drawNpcs, drawCarried, drawRunners, drawExtras, drawDecoys, drawStakeSpots, drawMount
+  drawNpcs, drawCarried, drawRunners, drawExtras, drawDecoys, drawStakeSpots, drawMount, drawGear, drawShield, drawChaser
 } from './entities.js';
 import { drawPlayer } from './player.js';
 import { drawDebugOverlay } from './debug.js';
@@ -50,6 +50,7 @@ export function draw(time = 0) {
   drawFlats(time);
   drawItems(time);
   drawExtras(time);
+  drawGear(time);
   drawDecoys(time);
   drawStakeSpots(time);
   drawPickups(time);
@@ -62,9 +63,11 @@ export function draw(time = 0) {
   drawEnemies();
   drawProjectiles();
   drawRunners();
+  drawChaser();
   layers.beforePlayer?.(time);
   drawMount();
   drawPlayer(time);
+  drawShield(time);
   drawCarried(time);
   layers.afterPlayer?.(time);
   state.cameraX -= shakeX;

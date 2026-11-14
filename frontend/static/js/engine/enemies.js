@@ -52,6 +52,20 @@ function advanceMeleeAttack(enemy, dt, art, onEnd) {
 // -> quay về phía người chơi và đuổi tới tầm kích thì đứng lại đâm. Khi đuổi
 // được ra khỏi đoạn tuần tra, chỉ dừng ở mép đoạn đất phẳng đang đứng (hố, bậc,
 // nước) hoặc mép màn; mất dấu thì đi về đoạn tuần tra. Không bị đẩy lùi khi trúng đòn.
+// Lính có thấy người chơi không. Tầm nhìn một phía (DBL-ENGINE E3 — `rules.vision =
+// { front, back }`): trước mặt trong `front`, sau lưng chỉ trong `back` (nghe sát
+// lưng); đã phát hiện thì giữ tới khi ra ngoài `front` (cả hai phía). Không khai báo
+// thì như cũ: `aggroRange` cả hai phía.
+function seesPlayer(enemy, rules, toPlayer) {
+  const distance = Math.abs(toPlayer);
+  const vision = rules.vision;
+  if (!vision) return distance <= (enemy.aggroRange ?? rules.aggroRange);
+  const front = vision.front ?? enemy.aggroRange ?? rules.aggroRange;
+  if (enemy.alerted) return distance <= front;
+  const ahead = Math.sign(toPlayer) === (enemy.facing || -1);
+  return distance <= (ahead ? front : vision.back ?? 0);
+}
+
 function updateGuard(enemy, dt, art) {
   const rules = art.rules;
   enemy.attackCooldown = Math.max(0, enemy.attackCooldown - dt);
@@ -68,9 +82,18 @@ function updateGuard(enemy, dt, art) {
   // aggroRange riêng của từng lính (vd. lính đấu trường = cả đấu trường), mặc định rules.
   // Người chơi đang ẩn trong lau sậy (TQP-ENGINE E7) thì không phát hiện —
   // `alerted` dùng cho đánh úp (player.js ambushMultiplier).
-  enemy.alerted = Math.abs(toPlayer) <= (enemy.aggroRange ?? rules.aggroRange) && !playerHidden(p);
+  enemy.alerted = seesPlayer(enemy, rules, toPlayer) && !playerHidden(p);
   if (enemy.alerted) {
-    enemy.facing = Math.sign(toPlayer) || -1;
+    // Quay mặt chậm (DBL-ENGINE E6 — `rules.turnDelay`): người chơi vừa sang bên kia
+    // thì đứng chờ `turnDelay` giây mới quay, không đâm ra sau lưng.
+    const want = Math.sign(toPlayer) || -1;
+    if (rules.turnDelay && enemy.facing && want !== enemy.facing) {
+      enemy.turnTimer = (enemy.turnTimer || 0) + dt;
+      enemy.walking = false;
+      if (enemy.turnTimer < rules.turnDelay) return;
+    }
+    enemy.turnTimer = 0;
+    enemy.facing = want;
     const gap = Math.abs(toPlayer) - (p.w + enemy.w) / 2;
     if (gap <= rules.attackReach - 4) {
       enemy.walking = false;

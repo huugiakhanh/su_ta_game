@@ -13,7 +13,7 @@ import { VIEW_W, VIEW_H, NPC_RULES, NPC_RESCUE, INTRO, ITEM_HITBOX, GRAVITY, HEA
 import { CHAPTER, LEVEL } from './chapter.js';
 import { openNpcDialogue, openStory, openQuiz } from './dialogue.js';
 import { playSfx } from './audio.js';
-import { respawnAfterFall } from './damage.js';
+import { respawnAfterFall, hurtPlayer, playerImmune } from './damage.js';
 import { updatePlayerControl, updateAttack, updatePlayerAnimation } from './player.js';
 import { updateEnemies, updateSpawner, touchEnemies } from './enemies.js';
 import { updateHazards, updateProjectiles } from './hazards.js';
@@ -74,6 +74,52 @@ export function updateCamera(dt) {
   const targetCamera = LEVEL.arena ? p.x + p.w / 2 - VIEW_W / 2 : p.x - VIEW_W * .34;
   const maxCamera = LEVEL.worldWidth - VIEW_W;
   state.cameraX += (Math.max(0, Math.min(maxCamera, targetCamera)) - state.cameraX) * Math.min(1, dt * 6);
+  // Rượt đuổi (DBL-ENGINE E5): camera không lùi, mép trái bám theo kẻ đuổi; người
+  // chơi không lùi ra khỏi mép trái khung.
+  const chase = state.chase;
+  if (chase?.active) {
+    chase.camFloor = Math.min(maxCamera, Math.max(chase.camFloor, state.cameraX, chase.x - CHASE_CAMERA_LEAD));
+    state.cameraX = chase.camFloor;
+    p.x = Math.max(p.x, state.cameraX + 2);
+  }
+}
+
+// Rượt đuổi (DBL-ENGINE E5 — LEVEL.chase): qua `startX` thì kẻ đuổi hiện ở
+// `startX − gap`, chạy `speed` px/s trên mặt đất (đi thẳng qua hố). Chạm người chơi
+// (không miễn sát thương) -> −1 máu, kẻ đuổi khựng `stagger` s và lùi `catchGap`.
+// Tâm người chơi qua `endX` -> xong, gọi hooks.onChaseEnd (1 lần).
+const CHASE_CAMERA_LEAD = 40;
+function updateChase(p, dt) {
+  const chase = state.chase;
+  if (!chase || chase.done) return;
+  const spec = chase.spec;
+  const center = p.x + p.w / 2;
+  if (!chase.active) {
+    if (center < spec.startX) return;
+    chase.active = true;
+    chase.x = spec.startX - (spec.gap ?? 220);
+    chase.camFloor = state.cameraX;
+    if (CHAPTER.text.chaseStart) showMessage(CHAPTER.text.chaseStart);
+    CHAPTER.hooks?.onChaseStart?.();
+  }
+  chase.age += dt;
+  if (chase.stagger > 0) chase.stagger -= dt;
+  else chase.x += spec.speed * dt;
+  const ground = groundYAt(chase.x);
+  if (!state.holes.some(hole => chase.x > hole.x && chase.x < hole.x + hole.w)) chase.footY = ground;
+  const w = spec.w ?? 24;
+  const h = spec.h ?? 40;
+  const box = { x: chase.x - w / 2, y: chase.footY - h, w, h };
+  if (chase.stagger <= 0 && !playerImmune(p) && aabb(p, box)) {
+    hurtPlayer(spec.caughtMessage || CHAPTER.text.chaseCaught || CHAPTER.text.hazardHit);
+    chase.stagger = spec.stagger ?? 1;
+    chase.x -= spec.catchGap ?? 96;
+  }
+  if (center >= spec.endX) {
+    chase.done = true;
+    chase.active = false;
+    CHAPTER.hooks?.onChaseEnd?.();
+  }
 }
 
 // Khe kỹ năng (ENGINE-01): phím K/L (skill1/skill2) -> id kỹ năng của khe đó
@@ -132,6 +178,7 @@ export function update(dt) {
   updateThrown(dt);
   updateRunners(dt);
   updateSpawner(dt);
+  updateChase(p, dt);
   LEVEL.update?.(dt);
   if (state.cutscene) {
     updatePlayerAnimation(dt);
@@ -140,6 +187,7 @@ export function update(dt) {
   }
 
   collectItems(p);
+  collectGear(p);
   updatePickups(p, dt);
   touchEnemies(p);
 
@@ -200,6 +248,20 @@ function collectItems(p) {
     playSfx('item');
     const total = state.extras.filter(extra => extra.kind === item.kind).length;
     showMessage(CHAPTER.extraItems[item.kind].picked(state.extraCollected[item.kind], total));
+  });
+}
+
+// Đồ dùng (DBL-ENGINE E1): khiên lá -> p.shield.
+function collectGear(p) {
+  state.gear.forEach(item => {
+    if (item.collected) return;
+    const hitbox = { x: item.x - ITEM_HITBOX.w / 2, y: item.y - ITEM_HITBOX.h / 2, w: ITEM_HITBOX.w, h: ITEM_HITBOX.h };
+    if (!aabb(p, hitbox)) return;
+    item.collected = true;
+    if (item.kind === 'shield') p.shield = true;
+    playSfx('item');
+    const message = CHAPTER.gear?.[item.kind]?.picked || (item.kind === 'shield' && CHAPTER.text.shieldPicked);
+    if (message) showMessage(message);
   });
 }
 
