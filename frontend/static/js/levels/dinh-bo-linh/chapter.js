@@ -1,19 +1,19 @@
 // Định nghĩa chương Đinh Bộ Lĩnh (chương 8) cho engine màn chơi. Hợp đồng các
-// trường: engine/chapter.js. Màn 1 thật (DBL-L1); màn 2–3 vẫn là khung
-// PLACEHOLDER (DBL-L2/L3).
+// trường: engine/chapter.js. Màn 1 thật (DBL-L1), màn 2 thật (DBL-L2); màn 3 vẫn là
+// khung PLACEHOLDER (DBL-L3).
 
 import { CHUNK_W } from '../../engine/config.js';
 import {
   SPRITE_ROOT, SPRITE_MANIFEST_FILE, MAP_ROOT, MAP_MANIFEST_FILE, BORROWED_MAPS, TILES, FAR_HILLS, PORTRAITS, LEVEL_SPRITES, LEVEL_URLS,
-  LEVEL1_CHUNKS, LEVEL1_ZONES, LEVEL1_FINISH_X, GUIDE_LOCAL_X, CHASE, LEVEL2_CHUNKS, LEVEL2_ZONES, LEVEL2_FINISH_X, ARENA, LEVEL3_ZONES,
+  LEVEL1_CHUNKS, LEVEL1_ZONES, LEVEL1_FINISH_X, GUIDE_LOCAL_X, CHASE, LEVEL2_CHUNKS, LEVEL2_ZONES, LEVEL2_FINISH_X, LEVEL2_FAR_HILLS, LEVEL2_STAKES_REQUIRED, ARENA, LEVEL3_ZONES,
   OBSTACLE_TYPES, QUIZ_STELE_ID, MAP_PROPS_IN_GAME, HAZARD_SPRITES, ENEMY_SPRITES, PROJECTILE_SPRITES, NPC_SPRITES,
-  ITEM, PICKUPS, REWARD_NAMES, TEXT, STAKES, GEAR, SHIELD
+  ITEM, PICKUPS, REWARD_NAMES, TEXT, STAKES, BURDEN_ANIMS, GEAR, SHIELD
 } from './config.js';
 import { QUESTIONS } from './questions-data.js';
 import { NPC_DIALOGUES, CHAPTER_END, STORY_DBL_INTRO } from './dialogue-data.js';
 import { SFX, MUSIC, MUSIC_FILES } from './audio-data.js';
 import { level1Content, level1Events, level1StateFields, onConvert, onChaseEnd, updateBridgeScene } from './level1.js';
-import { level2Content } from './level2.js';
+import { level2Content, level2Events, onStakePlanted } from './level2.js';
 import { level3Content, updateArena } from './level3.js';
 import { DRAW_LAYERS } from './render-extras.js';
 
@@ -38,12 +38,14 @@ export const DINH_BO_LINH = {
   },
   item: ITEM,
   pickups: PICKUPS,
-  // DBL-ENGINE: mốc cắm cờ (cơ chế cắm cọc), khiên lá.
+  // DBL-ENGINE: mốc cắm cờ (cơ chế cắm cọc), khiên lá. Vác cờ phát strip riêng
+  // flag_idle/flag_run (NQ-L2 L2-E1).
   stakes: STAKES,
+  burdenAnims: BURDEN_ANIMS,
   gear: GEAR,
   shield: SHIELD,
   stateFields: level1StateFields,
-  hooks: { onConvert, onChaseEnd, draw: DRAW_LAYERS },
+  hooks: { onConvert, onChaseEnd, onStakePlanted, draw: DRAW_LAYERS },
   quizStele: QUIZ_STELE_ID,
   questions: QUESTIONS,
   dialogues: NPC_DIALOGUES,
@@ -73,9 +75,14 @@ export const DINH_BO_LINH = {
       id: 2, title: 'Màn 2: Chiêu mộ hiền tài', url: LEVEL_URLS[2],
       chunks: LEVEL2_CHUNKS, worldWidth: CHUNK_W * LEVEL2_CHUNKS, zones: LEVEL2_ZONES, finishX: LEVEL2_FINISH_X, gate: null,
       sprites: LEVEL_SPRITES[2],
+      // Đồi xa đồng trũng chương 2 (DBL-L2 Q3).
+      farHills: LEVEL2_FAR_HILLS,
       content: level2Content,
+      events: level2Events,
+      // Cắm cờ lau chiếm đồn (DBL-ENGINE E7): đủ 3/5 mới về đích.
+      stakesRequired: LEVEL2_STAKES_REQUIRED,
       introMessage: 'Màn 2: Chiêu mộ hiền tài',
-      summary: state => `Bạn đạt ${state.score} điểm.`
+      summary: state => `Bạn thu thập ${state.itemsCollected}/10 Quyển Sách Tinh Hoa, cắm ${state.stakesPlanted}/5 cờ lau và đạt ${state.score} điểm.`
     },
     3: {
       id: 3, title: 'Màn 3: Phá thành Đỗ Động', url: LEVEL_URLS[3],

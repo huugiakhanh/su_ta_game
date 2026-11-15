@@ -135,6 +135,90 @@
         "intact": "props/PROP_DBL_DAM_GIA_BRIDGE/prop_dbl_dam_gia_bridge_intact.png",
         "broken": "props/PROP_DBL_DAM_GIA_BRIDGE/prop_dbl_dam_gia_bridge_broken.png"
       }
+    },
+    {
+      "id": "BG_DBL_MID_BO_HAI_KHAU",
+      "category": "parallax",
+      "file": "bg/BG_DBL_MID_BO_HAI_KHAU/bg_dbl_mid_bo_hai_khau.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_DBL_32.md",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192
+    },
+    {
+      "id": "PROP_DBL_WARLORD_POST",
+      "category": "prop",
+      "file": "props/PROP_DBL_WARLORD_POST/prop_dbl_warlord_post_held.png",
+      "w": 112,
+      "h": 80,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-center-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_DBL_32.md",
+      "pivot": {
+        "x": 56,
+        "y": 80
+      },
+      "visible_bbox": {
+        "x": 2,
+        "y": 33,
+        "w": 108,
+        "h": 47
+      },
+      "flag_x": 41.25,
+      "state_files": {
+        "held": "props/PROP_DBL_WARLORD_POST/prop_dbl_warlord_post_held.png",
+        "taken": "props/PROP_DBL_WARLORD_POST/prop_dbl_warlord_post_taken.png"
+      }
+    },
+    {
+      "id": "BG_DBL_MID_DANG_CHAU",
+      "category": "parallax",
+      "file": "bg/BG_DBL_MID_DANG_CHAU/bg_dbl_mid_dang_chau.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_DBL_32.md",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192
+    },
+    {
+      "id": "BG_DBL_MID_HOA_LU_CAMP",
+      "category": "parallax",
+      "file": "bg/BG_DBL_MID_HOA_LU_CAMP/bg_dbl_mid_hoa_lu_camp.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_DBL_32.md",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192
     }
   ]
 }

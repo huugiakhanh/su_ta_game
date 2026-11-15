@@ -1,6 +1,7 @@
 // Lớp vẽ riêng chương Đinh Bộ Lĩnh, gắn vào engine qua CHAPTER.hooks.draw.
-// Màn 1 (DBL-L1):
-//   - beforeNpcs (sau vật cản, trước hazard): miệng hang PROP_MHD_CAVE_MOUTH sau
+// Màn 1 (DBL-L1) + màn 2 (DBL-L2):
+//   - beforeNpcs (sau vật cản, trước hazard): đồn sứ quân PROP_DBL_WARLORD_POST
+//     (`held`/`taken`, màn 2), miệng hang PROP_MHD_CAVE_MOUTH sau
 //     rắn, đài canh PROP_DBL_WATCH_PLATFORM sau cung thủ, cầu Đàm Gia
 //     (`intact`/`broken`) trên lạch chunk 12;
 //   - beforePlayer: Đinh Bộ Lĩnh chạy trước người chơi lúc bị đuổi, rơi khi cầu gãy;
@@ -13,7 +14,7 @@ import { images } from '../../engine/assets.js';
 import { getAnimMeta, frameIndex, animLength } from '../../engine/animation.js';
 import { VIEW_W, GROUND_Y } from '../../engine/config.js';
 import { ctx, drawSprite, drawMapImage, mapWidth, mapHeight, spriteImage } from '../../engine/render/canvas.js';
-import { CAVE, WATCH, BRIDGE, RUNNER, REED_COVER } from './config.js';
+import { CAVE, WATCH, BRIDGE, RUNNER, REED_COVER, FORT, STAKES } from './config.js';
 
 const screenX = worldX => Math.round(worldX - state.cameraX);
 
@@ -39,8 +40,30 @@ function drawGroundProp(image, centerX, bottomY = GROUND_Y) {
   drawMapImage(ctx, image, 0, 0, w, h, left, Math.round(bottomY - h));
 }
 
-function drawProps() {
+// OB_DBL_FLAG_SPOT `planted`: hố + đá kê nằm ở 5 logic dưới cùng ô (hàng ảnh 104–123).
+const FLAG_BASE_CUT = 6;
+
+function drawProps(time) {
   const props = images.maps.props || {};
+  // Đồn sứ quân (màn 2): `taken` khi mốc trước đồn đã cắm cờ, chìm FORT.sink cho chạm đất.
+  // Cờ đã cắm vẽ trên ngọn cọc tre của đồn (`spot.flagFootY`, level2.js onStakePlanted),
+  // cắt bỏ FLAG_BASE_CUT logic dưới cùng của sprite (hố đất + đá kê ở chân cờ) để cán
+  // cờ nối liền cột tre. Engine không vẽ bản này (spot.footY đã đẩy ra ngoài khung).
+  const fort = props[FORT.prop];
+  if (fort?.image) {
+    state.forts?.forEach(item => {
+      const image = item.spot.planted ? fort.states?.taken || fort.image : fort.states?.held || fort.image;
+      drawGroundProp(image, item.x, GROUND_Y + FORT.sink);
+      if (item.spot.planted && item.spot.flagFootY != null) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, VIEW_W, Math.round(item.spot.flagFootY - FLAG_BASE_CUT));
+        ctx.clip();
+        drawAt(STAKES.sprite, 'planted', time, item.spot.x, item.spot.flagFootY, 1, true);
+        ctx.restore();
+      }
+    });
+  }
   state.caves?.forEach(x => drawGroundProp(props[CAVE.prop]?.image, x));
   state.watchTowers?.forEach(x => drawGroundProp(props[WATCH.prop]?.image, x));
   const bridge = props[BRIDGE.prop];

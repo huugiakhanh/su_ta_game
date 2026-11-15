@@ -47,7 +47,7 @@ function makeKid(sprite, spot) {
   });
 }
 
-function makeRoller(sprite, [chunk, localX], { speed, trigger, hp }) {
+export function makeRoller(sprite, [chunk, localX], { speed, trigger, hp }) {
   return makeHazard('roller', sprite, chunk, localX, { speed, triggerX: worldX(chunk, localX) - trigger, hp });
 }
 
@@ -55,7 +55,7 @@ function makeBuffalo([chunk, localX], trigger = LEVEL1.buffalo.trigger) {
   return makeRoller('buffalo', [chunk, localX], { ...LEVEL1.buffalo, trigger });
 }
 
-const makeLog = spot => makeHazard('log', 'log', ...spot, { floatY: LOG_FLOAT, groundY: GROUND_Y });
+export const makeLog = spot => makeHazard('log', 'log', ...spot, { floatY: LOG_FLOAT, groundY: GROUND_Y });
 
 // Rắn hang: lurker trên đất trước miệng hang, quay trái về phía người chơi tới.
 function makeSnake([chunk, localX]) {
@@ -65,15 +65,16 @@ function makeSnake([chunk, localX]) {
   return { ...snake, facing: -1 };
 }
 
-// Cung thủ đứng trên sàn đài canh (đài chỉ vẽ — lớp `beforeNpcs`).
-function makeArcher([chunk, localX], options = {}) {
-  return makeHazard('thrower', 'archer', chunk, localX + WATCH.archerDx, {
+// Cung thủ đứng trên sàn đài canh (đài chỉ vẽ — lớp `beforeNpcs`). Màn 2 dùng sprite
+// cung thủ sứ quân (`sqArcher`).
+export function makeArcher([chunk, localX], options = {}, sprite = 'archer') {
+  return makeHazard('thrower', sprite, chunk, localX + WATCH.archerDx, {
     groundY: GROUND_Y - WATCH.deck, projectile: 'crossbowBolt', aim: true, hp: WATCH.hp,
     fireInterval: WATCH.fireInterval, fireRange: WATCH.fireRange, ...options
   });
 }
 
-const coverZone = ([chunk, localX]) => ({ x: worldX(chunk, localX) - 32, w: 64 });
+export const coverZone = ([chunk, localX]) => ({ x: worldX(chunk, localX) - 32, w: 64 });
 
 // Layout thử `?layout=engine` (DBL-ENGINE): mỗi chunk một cơ chế E1–E7.
 function engineTestLayout() {

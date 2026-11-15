@@ -675,7 +675,264 @@
       "qa_notes": "Chép cùng ID từ manifest_nq.json (chương 7) — DBL-L1."
     },
     {
-      "id": "OB_NQ_STAKE_PILE",
+      "id": "NPC_TRAN_LAM",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_TRAN_LAM/npc_tran_lam_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "talk",
+          "file": "npc/NPC_TRAN_LAM/npc_tran_lam_talk.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "EN_DBL_SQ_SPEARMAN",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_DBL_SQ_SPEARMAN/en_dbl_sq_spearman_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "walk",
+          "file": "enemy/EN_DBL_SQ_SPEARMAN/en_dbl_sq_spearman_walk.png",
+          "frames": 8,
+          "fps": 11,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "attack_01",
+          "file": "enemy/EN_DBL_SQ_SPEARMAN/en_dbl_sq_spearman_attack_01.png",
+          "frames": 9,
+          "fps": 18,
+          "loop": false,
+          "hit_frame": 4,
+          "frame_w": 128
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_DBL_SQ_SPEARMAN/en_dbl_sq_spearman_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "death",
+          "file": "enemy/EN_DBL_SQ_SPEARMAN/en_dbl_sq_spearman_death.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "EN_DBL_SQ_ARCHER",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_DBL_SQ_ARCHER/en_dbl_sq_archer_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "throw",
+          "file": "enemy/EN_DBL_SQ_ARCHER/en_dbl_sq_archer_throw.png",
+          "frames": 8,
+          "fps": 16,
+          "loop": false,
+          "hit_frame": 5
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_DBL_SQ_ARCHER/en_dbl_sq_archer_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "death",
+          "file": "enemy/EN_DBL_SQ_ARCHER/en_dbl_sq_archer_death.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ]
+    },
+    {
+      "id": "NPC_PHAM_BACH_HO",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_PHAM_BACH_HO/npc_pham_bach_ho_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "talk",
+          "file": "npc/NPC_PHAM_BACH_HO/npc_pham_bach_ho_talk.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ]
+    },
+    {
+      "id": "NPC_DINH_DIEN_NGUYEN_BAC",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 96,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_DINH_DIEN_NGUYEN_BAC/npc_dinh_dien_nguyen_bac_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "talk",
+          "file": "npc/NPC_DINH_DIEN_NGUYEN_BAC/npc_dinh_dien_nguyen_bac_talk.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ]
+    },
+    {
+      "id": "PORTRAIT_TRAN_LAM",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_TRAN_LAM/portrait_tran_lam_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ]
+    },
+    {
+      "id": "PORTRAIT_PHAM_BACH_HO",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_PHAM_BACH_HO/portrait_pham_bach_ho_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ]
+    },
+    {
+      "id": "PORTRAIT_DINH_DIEN_NGUYEN_BAC",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_DINH_DIEN_NGUYEN_BAC/portrait_dinh_dien_nguyen_bac_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ]
+    },
+    {
+      "id": "OB_DBL_FLAG_PILE",
       "category": "obstacle",
       "priority": "P0",
       "frame_w": 32,
@@ -684,20 +941,26 @@
       "pivot": "bottom-center",
       "facing": "right",
       "status": "IN_GAME",
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
       "animations": [
         {
           "name": "idle",
-          "file": "obstacle/OB_NQ_STAKE_PILE/ob_nq_stake_pile_idle.png",
-          "frames": 1,
-          "fps": null,
-          "loop": false,
+          "file": "obstacle/OB_DBL_FLAG_PILE/ob_dbl_flag_pile_idle.png",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
           "hit_frame": null
         }
       ],
-      "qa_notes": "Chép cùng ID từ manifest_nq.json (chương 7) — DBL-L1. PLACEHOLDER tới DBL_ART_02."
+      "visible_bbox": {
+        "x": 1,
+        "y": 1,
+        "w": 30,
+        "h": 22
+      }
     },
     {
-      "id": "OB_NQ_STAKE_SPOT",
+      "id": "OB_DBL_FLAG_SPOT",
       "category": "obstacle",
       "priority": "P0",
       "frame_w": 16,
@@ -706,10 +969,11 @@
       "pivot": "bottom-center",
       "facing": "right",
       "status": "IN_GAME",
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
       "animations": [
         {
           "name": "spot",
-          "file": "obstacle/OB_NQ_STAKE_SPOT/ob_nq_stake_spot_spot.png",
+          "file": "obstacle/OB_DBL_FLAG_SPOT/ob_dbl_flag_spot_spot.png",
           "frames": 1,
           "fps": null,
           "loop": false,
@@ -717,14 +981,107 @@
         },
         {
           "name": "planted",
-          "file": "obstacle/OB_NQ_STAKE_SPOT/ob_nq_stake_spot_planted.png",
+          "file": "obstacle/OB_DBL_FLAG_SPOT/ob_dbl_flag_spot_planted.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "visible_bbox": {
+        "x": 1,
+        "y": 3,
+        "w": 15,
+        "h": 28
+      }
+    },
+    {
+      "id": "FX_DBL_CO_LAU",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
+      "animations": [
+        {
+          "name": "loop",
+          "file": "fx/FX_DBL_CO_LAU/fx_dbl_co_lau_loop.png",
+          "frames": 6,
+          "fps": 14,
+          "loop": true,
+          "hit_frame": null
+        }
+      ]
+    },
+    {
+      "id": "ICON_BUFF_DBL_BO_HAI",
+      "category": "icon",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "icon/ICON_BUFF_DBL_BO_HAI/icon_buff_dbl_bo_hai_idle.png",
           "frames": 1,
           "fps": null,
           "loop": false,
           "hit_frame": null
         }
-      ],
-      "qa_notes": "Chép cùng ID từ manifest_nq.json (chương 7) — DBL-L1. PLACEHOLDER tới DBL_ART_02."
+      ]
+    },
+    {
+      "id": "ICON_SK_DBL_DANG_CHAU",
+      "category": "icon",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "icon/ICON_SK_DBL_DANG_CHAU/icon_sk_dbl_dang_chau_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ]
+    },
+    {
+      "id": "ICON_SK_DBL_CO_LAU",
+      "category": "icon",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "icon/ICON_SK_DBL_CO_LAU/icon_sk_dbl_co_lau_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ]
     }
   ]
 }
