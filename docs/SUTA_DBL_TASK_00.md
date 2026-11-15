@@ -65,7 +65,7 @@ Mẫu tham chiếu: chương Ngô Quyền ([SUTA_NQ_TASK_00.md](SUTA_NQ_TASK_00.
 | DBL-L1 + `DBL_ART_01` | **Xong 14/11** ([task card](SUTA_DBL_TASK_L1_01.md), [report](REPORT_DBL-L1.md)), người dùng chơi thử ổn. Màn 1 | SKELETON, ENGINE |
 | DBL-L2 + `DBL_ART_02` | **Xong 15/11** ([task card](SUTA_DBL_TASK_L2_01.md), [report](REPORT_DBL-L2.md)), người dùng chơi thử ổn. Màn 2 | L1, mục 4 đã duyệt |
 | DBL-L3 + `DBL_ART_03` | `DBL_ART_03` xong + đã chép 15/11; **xong 15/11**, người dùng chơi thử ổn ([task card](archive/SUTA_DBL_TASK_L3_01.md), [report](archive/REPORT_DBL-L3.md)) | L2 |
-| Nhạc | Prompt Gemini `audio/dinh-bo-linh/level1–3.mp3` | — |
+| Nhạc | Prompt Gemini `audio/dinh-bo-linh/level1–3.mp3` — **xong 15/11**, đã tích hợp ([GEMINI_PROMPT_DBL_MUSIC.md](archive/GEMINI_PROMPT_DBL_MUSIC.md)) | — |
 
 Mỗi giai đoạn: kế hoạch → duyệt → code → `pytest tests` + `/verify-ui` → `/task-report`. Đổi engine thì chơi lại các màn 7 chương trước và các layout thử (`?layout=p2`, `?layout=skills`, `?layout=engine`, `?viewer=1`).
 

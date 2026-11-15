@@ -91,7 +91,7 @@ Harness chưa chơi trọn GĐ 1 không dịch chuyển người chơi (bot khô
 
 ## TODO
 
-- `TODO_MISSING`: nhạc nền riêng chương 8 (đang phát nhạc chương 7).
+- ~~`TODO_MISSING`: nhạc nền riêng chương 8~~ — xong 15/11, [prompt + kết quả kiểm](GEMINI_PROMPT_DBL_MUSIC.md).
 - Câu `TEXT.spikeFell` "Bạn rơi xuống hào chông và mất 1 máu." giữ như đang chạy (người dùng chơi lại không yêu cầu sửa).
 - Dọn `docs/`: task card + report chương 7 (NQ) và DBL-00…L2 vẫn nằm ở `docs/`, chưa chuyển vào `docs/archive/`.
 - Đổi số độ khó (DESIGN_BASELINE) nếu team chơi thử thấy lệch.

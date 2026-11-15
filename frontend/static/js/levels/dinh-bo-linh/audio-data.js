@@ -1,11 +1,11 @@
-// Âm thanh riêng chương Đinh Bộ Lĩnh. TODO_MISSING: nhạc nền riêng chương (prompt
-// Gemini ở bước Nhạc của DBL-00). PLACEHOLDER — tạm phát nhạc chương 7 Ngô Quyền.
+// Âm thanh riêng chương Đinh Bộ Lĩnh. Nhạc nền riêng chương: audio/dinh-bo-linh/
+// (prompt docs/archive/GEMINI_PROMPT_DBL_MUSIC.md).
 // Định dạng: xem engine/sfx-data.js.
 
 export const MUSIC_FILES = {
-  level1: '/static/assets/audio/ngo-quyen/level1.mp3',
-  level2: '/static/assets/audio/ngo-quyen/level2.mp3',
-  level3: '/static/assets/audio/ngo-quyen/level3.mp3'
+  level1: '/static/assets/audio/dinh-bo-linh/level1.mp3',
+  level2: '/static/assets/audio/dinh-bo-linh/level2.mp3',
+  level3: '/static/assets/audio/dinh-bo-linh/level3.mp3'
 };
 
 export const MUSIC = {};
