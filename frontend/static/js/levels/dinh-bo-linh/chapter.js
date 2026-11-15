@@ -1,11 +1,12 @@
 // Định nghĩa chương Đinh Bộ Lĩnh (chương 8) cho engine màn chơi. Hợp đồng các
-// trường: engine/chapter.js. Màn 1 thật (DBL-L1), màn 2 thật (DBL-L2); màn 3 vẫn là
-// khung PLACEHOLDER (DBL-L3).
+// trường: engine/chapter.js. Màn 1 (DBL-L1), màn 2 (DBL-L2), màn 3 trận Đỗ Động +
+// kỹ năng 3 phần thưởng (DBL-L3).
 
 import { CHUNK_W } from '../../engine/config.js';
 import {
   SPRITE_ROOT, SPRITE_MANIFEST_FILE, MAP_ROOT, MAP_MANIFEST_FILE, BORROWED_MAPS, TILES, FAR_HILLS, PORTRAITS, LEVEL_SPRITES, LEVEL_URLS,
   LEVEL1_CHUNKS, LEVEL1_ZONES, LEVEL1_FINISH_X, GUIDE_LOCAL_X, CHASE, LEVEL2_CHUNKS, LEVEL2_ZONES, LEVEL2_FINISH_X, LEVEL2_FAR_HILLS, LEVEL2_STAKES_REQUIRED, ARENA, LEVEL3_ZONES,
+  LEVEL3_FAR_HILLS, LEVEL3_TILES, LEVEL3_TEST_LAYOUT, CARRY,
   OBSTACLE_TYPES, QUIZ_STELE_ID, MAP_PROPS_IN_GAME, HAZARD_SPRITES, ENEMY_SPRITES, PROJECTILE_SPRITES, NPC_SPRITES,
   ITEM, PICKUPS, REWARD_NAMES, TEXT, STAKES, BURDEN_ANIMS, GEAR, SHIELD
 } from './config.js';
@@ -14,7 +15,9 @@ import { NPC_DIALOGUES, CHAPTER_END, STORY_DBL_INTRO } from './dialogue-data.js'
 import { SFX, MUSIC, MUSIC_FILES } from './audio-data.js';
 import { level1Content, level1Events, level1StateFields, onConvert, onChaseEnd, updateBridgeScene } from './level1.js';
 import { level2Content, level2Events, onStakePlanted } from './level2.js';
-import { level3Content, updateArena } from './level3.js';
+import { level3Content } from './level3.js';
+import { updateBattle, updateCutscene, updateBossHud, onThrownHit, ENEMY_KINDS } from './boss.js';
+import { DBL_SKILLS } from './skills.js';
 import { DRAW_LAYERS } from './render-extras.js';
 
 export const DINH_BO_LINH = {
@@ -45,7 +48,11 @@ export const DINH_BO_LINH = {
   gear: GEAR,
   shield: SHIELD,
   stateFields: level1StateFields,
-  hooks: { onConvert, onChaseEnd, onStakePlanted, draw: DRAW_LAYERS },
+  // Màn 3: thùng đuốc mang + ném (MHD-ENGINE E1), kỹ năng, enemy kind của trận.
+  carry: CARRY,
+  skills: DBL_SKILLS,
+  enemyKinds: ENEMY_KINDS,
+  hooks: { onConvert, onChaseEnd, onStakePlanted, onThrownHit, updateHud: updateBossHud, draw: DRAW_LAYERS },
   quizStele: QUIZ_STELE_ID,
   questions: QUESTIONS,
   dialogues: NPC_DIALOGUES,
@@ -89,9 +96,16 @@ export const DINH_BO_LINH = {
       chunks: 1, worldWidth: ARENA.width, zones: LEVEL3_ZONES, finishX: ARENA.width, arena: true,
       playerStartX: ARENA.playerStartX, gate: null,
       sprites: LEVEL_SPRITES[3],
+      // Tường thành che đồi xa: đồi đồng trũng như màn 2; hào chông của chương 6.
+      farHills: LEVEL3_FAR_HILLS,
+      tiles: LEVEL3_TILES,
       content: level3Content,
-      update: updateArena,
+      update: updateBattle,
+      cutscene: updateCutscene,
       introMessage: 'Màn 3: Phá thành Đỗ Động',
+      // Layout thử: ?layout=horse (vào thẳng GĐ 2; thêm ?debug=1 để đủ phần thưởng).
+      testLayout: LEVEL3_TEST_LAYOUT,
+      skills: true,
       summary: state => `Bạn đạt ${state.score} điểm.`
     }
   }

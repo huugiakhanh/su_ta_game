@@ -7,8 +7,11 @@
 // BORROWED_MAPS. Sprite chép cùng ID: EN_PH_BUFFALO (+ strip buck), OB_BOULDER,
 // ITEM_LND_HEAL, PJ_CROSSBOW_BOLT.
 // DBL-L2 (docs/SUTA_DBL_TASK_L2_01.md): asset màn 2 đợt DBL_ART_02 (IN_GAME 14/11/2026);
-// đồi xa đồng trũng chương 2 BG_BT_FAR_PLAIN cho màn 2 (Q3). Màn 3 vẫn là khung
-// PLACEHOLDER (DBL-L3). Không import file nào của chương 1–7. Mọi số DESIGN_BASELINE.
+// đồi xa đồng trũng chương 2 BG_BT_FAR_PLAIN cho màn 2 (Q3).
+// DBL-L3 (docs/archive/SUTA_DBL_TASK_L3_01.md): asset màn 3 đợt DBL_ART_03 (IN_GAME 15/11/2026,
+// số đo ở docs/archive/REPORT_DBL-L3.md mục "Số đo asset"); hào chông PROP_PH_SPIKE_TRENCH
+// của chương 6 qua BORROWED_MAPS; sprite chép cùng ID FX_BT_STUN, FX_BT_ARMOR_SPARK.
+// Không import file nào của chương 1–7. Mọi số DESIGN_BASELINE.
 
 import { CHUNK_W } from '../../engine/config.js';
 
@@ -38,6 +41,10 @@ export const BORROWED_MAPS = [{
   root: '/static/assets/images/mai-hac-de/maps-32bit/',
   manifest: 'maps_mhd.json',
   ids: ['PROP_MHD_CAVE_MOUTH']
+}, {
+  root: '/static/assets/images/phung-hung/maps-32bit/',
+  manifest: 'maps_ph.json',
+  ids: ['PROP_PH_SPIKE_TRENCH']
 }];
 // Mặt nước khe sông `'~'` như chương 7 (ảnh nước PROP_LND_RIVER_WATER, `waterLift`
 // −2 -> mặt nước thấp hơn mép bờ 8 px; thân cây trôi nổi với mặt gỗ ở GROUND_Y + 2).
@@ -51,8 +58,10 @@ export const FAR_HILLS = { id: 'BG_DBL_FAR_HOA_LU', parallax: 0.2, bottomY: 230,
 export const LEVEL2_FAR_HILLS = { id: 'BG_BT_FAR_PLAIN', parallax: 0.2, bottomY: 230, hiddenUnderSky: [] };
 
 // Ảnh DOM riêng chương (chân dung).
+// Icon 3 phần thưởng (DBL_ART_02) cũng là ảnh DOM (ô kỹ năng HUD).
 export const PORTRAITS = [
-  'PORTRAIT_DINH_BO_LINH_YOUNG', 'PORTRAIT_DBL_UNCLE', 'PORTRAIT_TRAN_LAM', 'PORTRAIT_PHAM_BACH_HO', 'PORTRAIT_DINH_DIEN_NGUYEN_BAC'
+  'PORTRAIT_DINH_BO_LINH_YOUNG', 'PORTRAIT_DBL_UNCLE', 'PORTRAIT_TRAN_LAM', 'PORTRAIT_PHAM_BACH_HO', 'PORTRAIT_DINH_DIEN_NGUYEN_BAC',
+  'PORTRAIT_DO_CANH_THAC', 'PORTRAIT_DINH_BO_LINH', 'ICON_BUFF_DBL_BO_HAI', 'ICON_SK_DBL_DANG_CHAU', 'ICON_SK_DBL_CO_LAU'
 ];
 
 // Sprite canvas mỗi màn cần (chỉ nạp ảnh màn đang chơi dùng). ITEM_LND_HEAL ở mọi
@@ -65,7 +74,8 @@ export const LEVEL_SPRITES = {
     'EN_DBL_SB_SPEARMAN', 'EN_DBL_SB_ARCHER', 'PJ_CROSSBOW_BOLT', 'FX_DBL_GOLDEN_DRAGON', 'ITEM_LND_HEAL', ...FLAG_SPRITES],
   2: ['NPC_TRAN_LAM', 'NPC_PHAM_BACH_HO', 'NPC_DINH_DIEN_NGUYEN_BAC', 'EN_DBL_SQ_SPEARMAN', 'EN_DBL_SQ_ARCHER', 'PJ_CROSSBOW_BOLT',
     'OB_DBL_FLOAT_LOG', 'EN_DBL_BOAR', 'ITEM_LND_HEAL', ...FLAG_SPRITES],
-  3: ['EN_DBL_SB_SPEARMAN', 'ITEM_LND_HEAL']
+  3: ['BOSS_DO_CANH_THAC', 'BOSS_DO_CANH_THAC_HORSE', 'EN_DBL_DD_SHIELD_GUARD', 'OB_DBL_GRANARY', 'ITEM_DBL_TORCH_BARREL',
+    'FX_DBL_DANG_CHAU_GUARD', 'FX_DBL_CO_LAU', 'NPC_DINH_BO_LINH', 'PJ_CROSSBOW_BOLT', 'FX_BT_STUN', 'FX_BT_ARMOR_SPARK', 'ITEM_LND_HEAL']
 };
 
 // URL trang từng màn (route ở backend/routes/pages.py).
@@ -248,20 +258,103 @@ export const LEVEL2 = {
   ]
 };
 
-// ---- Màn 3 "Phá thành Đỗ Động" — PLACEHOLDER, thay ở DBL-L3 ----
-// Đấu trường 1 chunk, 3 đợt lính ra từ mép phải; hết đợt 3 + hết quân thì thắng.
-export const ARENA = { width: CHUNK_W, playerStartX: 170, spawnX: CHUNK_W - 60, edge: 40 };
+// ---- Màn 3 "Phá thành Đỗ Động" (DBL-L3, docs/archive/SUTA_DBL_TASK_L3_01.md) ----
+// Đấu trường 1 chunk lúc chạng vạng: giá thùng đuốc → kho 1 → hào chông → kho 2 → đài.
+// Độ khó "vừa" sau chơi thử 15/11 (người dùng: quá dễ): Thạc 12 → 20 máu, nghỉ 1,4 → 1 s,
+// quay 0,9 → 0,55 s; nỏ 3,4 → 2,6 s, 3 → 4 tên; lính 3 → 4 máu, quay 0,7 → 0,5 s;
+// kho 1 → 2 thùng; ngựa 220 → 260 px/s, dụ trong 90 → 70 px.
+// 3 GĐ: đốt 2 kho lương (Thạc trên đài bắn nỏ loạt, lính khiên giáo canh) → Thạc cưỡi
+// ngựa (làm ngựa vấp) → Thạc đánh bộ đại đao (gạt đòn trực diện, đánh sau lưng ×2).
+export const ARENA = { width: CHUNK_W, playerStartX: 40, edge: 24 };
 export const LEVEL3_ZONES = [
-  { id: 'DBL3', x0: 0, x1: ARENA.width, sky: 'BG_TT_SKY_DAY', mid: 'BG_DBL_MID_SACH_BONG' }
+  { id: 'DBL3', x0: 0, x1: ARENA.width, sky: 'BG_DBL_SKY_DUSK', mid: 'BG_DBL_MID_DO_DONG_DUSK' }
 ];
-// Mỗi đợt: quân ra ở giây `at` tính từ đầu đợt, lệch `dx` so với spawnX.
-export const WAVES = {
-  gap: 1.5,
-  groups: [
-    [{ at: 0 }, { at: 1.2, dx: -40 }],
-    [{ at: 0 }, { at: 1, dx: -40 }, { at: 2 }],
-    [{ at: 0 }, { at: .8, dx: -40 }, { at: 1.6 }]
-  ]
+// Tường thành che đồi xa; dùng đồi đồng trũng như màn 2 (mockup Gate D1).
+export const LEVEL3_FAR_HILLS = LEVEL2_FAR_HILLS;
+// Hào chông `'^'` cột 18–21 (x 288–352, 64 px): rơi xuống −1 máu, về chỗ đứng vững.
+export const LEVEL3_TERRAIN = [{ chunk: 1, rows: ['##################^^^^##########################'] }];
+export const LEVEL3_TILES = { spikes: 'PROP_PH_SPIKE_TRENCH' };
+export const TRENCH = { from: 288, to: 352 };
+// Giá thùng đuốc: luôn có 1 thùng nằm ở x này; thùng cũ ném đi/mất thì `respawn` s sau có thùng mới.
+export const TORCH_RACK = { x: 70, respawn: 2 };
+// Thùng đuốc ITEM_DBL_TORCH_BARREL (16×16, visible 12×13): ném vòng cung thấp như hũ dầu
+// chương 5 — đường bay ngang tầm thân lính (gravity thấp) để lính khiên giáo đứng chắn
+// trước kho thì đỡ mất thùng (chơi thử harness: gravity 600 bay vượt đầu lính).
+export const CARRY = {
+  torch: {
+    sprite: 'ITEM_DBL_TORCH_BARREL', anim: 'idle', w: 12, h: 13, pickup: { w: 16, h: 16, life: Infinity },
+    range: 150, flightTime: .6, gravity: 250, damage: 0
+  }
+};
+// Kho lương OB_DBL_GRANARY (64×64, visible 56×49): enemy kind `granary` (chỉ nhận thùng
+// đuốc). Cần `hits` thùng: thùng 1 `ignite` rồi giữ ô cuối (bén lửa ở góc), thùng cuối
+// `burn` lặp (tính là cháy); sang GĐ 3 thì `ash`. Chơi thử 15/11 "quá dễ" -> 2 thùng.
+export const GRANARY = { id: 'OB_DBL_GRANARY', xs: [200, 440], w: 56, h: 49, hits: 2 };
+// Đài PROP_DBL_DO_DONG_TOWER (64×112, sàn 83 logic trên chân, chỉ vẽ). Thạc đứng giữa sàn.
+export const TOWER = { prop: 'PROP_DBL_DO_DONG_TOWER', x: 640, deck: 83 };
+// Nỏ loạt (GĐ 1): mỗi `interval` s, vạch báo `warn` s ở chỗ người chơi rồi phát `volley`;
+// ô hit 5 nhả `count` tên từ đầu nỏ (+23,5; 33,75 trên chân — prompt mục 12) tới các
+// điểm đất cách đích `spread` px. Tên bay `speed` px/s (code chương — đạn engine chỉ
+// bay 276 px, không tới từ đài). Vạch báo rộng `markW`, giữ tới khi tên chạm đất.
+export const VOLLEY = {
+  interval: 2.6, warn: .6, count: 4, spread: 26, speed: 420, muzzle: { dx: 23.5, up: 33.75 },
+  sprite: 'PJ_CROSSBOW_BOLT', w: 12, h: 3, markW: 80
+};
+// Lính khiên giáo Đỗ Động EN_DBL_DD_SHIELD_GUARD (ô 48×48; attack_01 frame_w 128): sọ→chân
+// 34 -> hitbox 20×34. Mũi giáo ô hit 4 +42 logic, cao 21,25 trên chân -> hộp đâm.
+// Số lính = clamp(base − (đồn − minForts), min, base); vào màn bằng URL = minForts.
+// Gác quanh `posts` (lấy `count` vị trí đầu), tâm đi trong [leash] (không tới giá đuốc,
+// không xuống hào). Khiên chặn đòn chém phía
+// trước; người chơi sang sau lưng thì đợi `turnDelay` mới quay. Trúng thùng đuốc: choáng.
+export const SHIELD_GUARD = {
+  id: 'EN_DBL_DD_SHIELD_GUARD', w: 20, h: 34, hp: 4, speed: 30, turnDelay: .5, attackRange: 30, attackCooldown: 1.6,
+  spear: { near: 10, reach: 40, low: 16, high: 27 }, stun: 1.5, base: 4, min: 2, minForts: 3,
+  posts: [{ x: 250, leash: [160, 276] }, { x: 520, leash: [372, 600] }, { x: 400, leash: [364, 600] }, { x: 190, leash: [160, 276] }]
+};
+// Đỗ Cảnh Thạc BOSS_DO_CANH_THAC (64×64; attack_01 frame_w 160): sọ→chân 44 -> hitbox
+// 26×44. Đại đao chạm ô 5, tầm +57,25 logic -> hộp chém. Đi bộ GĐ 3: gạt đòn trực diện,
+// quay chậm `turnDelay`; hết máu `kneel` giữ `kneelHold` s rồi `flee`.
+export const BOSS = {
+  id: 'BOSS_DO_CANH_THAC', w: 26, h: 44, hp: 20, speed: 34, reach: 50, rest: 1, turnDelay: .55,
+  blade: { near: 6, reach: 57, low: 0, high: 40 }, kneelHold: 1.2, fleeSpeed: 200, hintInterval: 3.5, defeatScore: 1500
+};
+// Thạc cưỡi ngựa BOSS_DO_CANH_THAC_HORSE (128×96): hitbox thân ngựa 72×60. Phi `speed`
+// px/s về người chơi, quá `overshoot` px (phi ít nhất `minRun` px) thì `turn`. Ngựa né hào chông, trừ khi người
+// chơi đứng bên kia hào trong `lure` px (dụ) -> lao qua hào thì `stumble`. Ô cuối
+// `stumble` chân Thạc ở (53; 87,25) logic -> lệch `riderDx` −11 từ pivot (quay phải).
+export const HORSE = {
+  id: 'BOSS_DO_CANH_THAC_HORSE', w: 72, h: 60, speed: 260, overshoot: 140, minRun: 160, lure: 70,
+  enterX: ARENA.width + 60, riderDx: -11
+};
+// Chuyển cảnh GĐ 1 -> 2 (giây, người chơi miễn sát thương): lính rút đi chữa cháy.
+export const PHASE2_INTRO = { time: 2, guardRun: 90 };
+// Cutscene (DBL-00 §5.2): Đinh Bộ Lĩnh hiện cạnh người chơi (`dx` sau lưng), mờ dần vào.
+export const DBL_CUTSCENE = { dx: -44, fadeIn: .6, hold: 1, npc: 'NPC_DINH_BO_LINH' };
+// Kỹ năng (DBL-00 §3.4, DESIGN_BASELINE). Icon là ảnh DOM (PORTRAITS).
+export const SKILLS = {
+  BUFF_DBL_BO_HAI: { slot: null, icon: 'ICON_BUFF_DBL_BO_HAI', health: 1, damage: 2 },
+  SK_DBL_DANG_CHAU: {
+    slot: 'skill1', icon: 'ICON_SK_DBL_DANG_CHAU', cooldown: 16, duration: 5, offset: 28, fx: 'FX_DBL_DANG_CHAU_GUARD',
+    shield: { w: 14, h: 34, front: 10 }, stun: 1.5
+  },
+  SK_DBL_CO_LAU: { slot: 'skill2', icon: 'ICON_SK_DBL_CO_LAU', cooldown: 15, duration: 4, factor: 1.4, dodge: .5, fx: 'FX_DBL_CO_LAU' }
+};
+// Layout thử `?layout=horse`: vào thẳng GĐ 2 (kho đã cháy, không còn lính).
+export const LEVEL3_TEST_LAYOUT = 'horse';
+// Câu thông báo trong trận (DBL-L3 §5, Claude soạn — không phải nội dung lịch sử;
+// người dùng duyệt Q4 15/11/2026).
+export const BOSS_TEXT = {
+  phase1: 'Đốt kho lương! Lấy thùng đuốc, ném vào hai kho lương của Đỗ Động.',
+  torch: 'Đã cầm thùng đuốc. Bấm Đánh để ném.',
+  granaryLit: n => `Kho lương bốc cháy! (${n}/2)`,
+  guardBlock: 'Khiên chặn đòn! Lướt ra sau lưng mà đánh.',
+  phase2: 'Đỗ Cảnh Thạc lên ngựa! Lướt để né, dụ ngựa lao qua hào chông.',
+  stumble: 'Ngựa vấp! Đỗ Cảnh Thạc ngã ngựa.',
+  bossGuard: 'Thạc gạt đòn! Lướt qua người hắn rồi đánh sau lưng.',
+  boltHit: 'Bạn trúng tên nỏ!',
+  bladeHit: 'Bạn trúng đại đao!',
+  horseHit: 'Bạn bị ngựa húc!',
+  guardHit: 'Bạn bị lính khiên giáo đâm trúng!'
 };
 
 // Câu hỏi chặn đường (điểm + luật ở engine):
@@ -281,7 +374,8 @@ export const OBSTACLE_TYPES = {};
 export const ITEM = { sprite: 'ITEM_BT_TINH_HOA', fps: 8 };
 export const QUIZ_STELE_ID = 'PROP_TT_QUIZ_STELE';
 export const MAP_PROPS_IN_GAME = [
-  ITEM.sprite, QUIZ_STELE_ID, TILES.water, REED_COVER.prop, CAVE.prop, WATCH.prop, BRIDGE.prop, FORT.prop
+  ITEM.sprite, QUIZ_STELE_ID, TILES.water, REED_COVER.prop, CAVE.prop, WATCH.prop, BRIDGE.prop, FORT.prop,
+  TOWER.prop, LEVEL3_TILES.spikes
 ];
 
 // ---- Quân địch, hazard, đạn ----
@@ -317,8 +411,21 @@ export const ENEMY_SPRITES = {
     ...SQ_ART, rules: { ...GUARD, vision: { front: 150, back: 24 }, turnDelay: .6 }, backstab: 2,
     defeatMessage: 'Đã hạ lính sứ quân.'
   },
-  // Màn 3: lính đấu trường đuổi khắp đấu trường.
-  arena: { ...SOLDIER_ART, rules: { ...GUARD, speed: 70, aggroRange: CHUNK_W }, defeatMessage: 'Đã hạ lính sách Bông.' }
+  // Màn 3 (enemy kind riêng — boss.js lo hành vi + animation). `backstab` 2: đánh sau
+  // lưng (engine E6) — chính khiên/đao chặn đòn từ phía trước (blockStrike).
+  ddGuard: {
+    id: 'EN_DBL_DD_SHIELD_GUARD', backstab: 2,
+    anims: { idle: 'idle', walk: 'walk', attack_01: 'attack_01', blocked: 'blocked', hurt: 'hurt', death: 'death' }
+  },
+  thac: {
+    id: 'BOSS_DO_CANH_THAC', backstab: 2,
+    anims: {
+      idle: 'idle', walk: 'walk', attack_01: 'attack_01', volley: 'volley', blocked: 'blocked', hurt: 'hurt',
+      kneel: 'kneel', flee: 'flee'
+    }
+  },
+  thacHorse: { id: 'BOSS_DO_CANH_THAC_HORSE', anims: { gallop: 'gallop', turn: 'turn', stumble: 'stumble', hurt: 'hurt' } },
+  granary: { id: 'OB_DBL_GRANARY', anims: { idle: 'idle', ignite: 'ignite', burn: 'burn', ash: 'ash' } }
 };
 // Trẻ chăn trâu EN_DBL_HERD_KID (ô 48×48, sọ→chân 27): tay nhả bùn ô 5 ở (+11; 24,25 trên chân).
 const KID = {
@@ -413,7 +520,9 @@ export const NPC_SPRITES = {
   phamBachHo: { id: 'NPC_PHAM_BACH_HO', portrait: 'PORTRAIT_PHAM_BACH_HO', anims: NPC_ANIMS },
   dinhDienNguyenBac: {
     id: 'NPC_DINH_DIEN_NGUYEN_BAC', portrait: 'PORTRAIT_DINH_DIEN_NGUYEN_BAC', anims: NPC_ANIMS, holdGap: 40
-  }
+  },
+  // Màn 3: Đinh Bộ Lĩnh trưởng thành (cutscene, vẽ ở render-extras.js — không phải NPC gặp).
+  dinhBoLinhAdult: { id: 'NPC_DINH_BO_LINH', portrait: 'PORTRAIT_DINH_BO_LINH', anims: { ...NPC_ANIMS, victory: 'victory' } }
 };
 // Bình hồi máu (chương 3).
 export const PICKUPS = { heal: { id: 'ITEM_LND_HEAL', anim: 'idle' } };
@@ -457,5 +566,7 @@ export const TEXT = {
   pileGuarded: 'Hạ hết quân giữ đồn rồi mới lấy cờ lau.',
   burdenHint: 'Đang vác cờ lau, chưa đánh được. Tới mốc trước đồn bấm Đánh để cắm.',
   // DBL-L1 (câu kỹ thuật).
-  tameBonus: score => `Thuần phục trâu mộng: +${score} điểm!`
+  tameBonus: score => `Thuần phục trâu mộng: +${score} điểm!`,
+  // DBL-L3 (câu kỹ thuật): rơi xuống hào chông màn 3.
+  spikeFell: 'Bạn rơi xuống hào chông và mất 1 máu.'
 };

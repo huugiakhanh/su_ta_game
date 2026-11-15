@@ -219,6 +219,67 @@
       "tileable_x": true,
       "parallax_hint": 0.5,
       "transition_width": 192
+    },
+    {
+      "id": "BG_DBL_SKY_DUSK",
+      "category": "parallax",
+      "file": "bg/BG_DBL_SKY_DUSK/bg_dbl_sky_dusk.png",
+      "w": 480,
+      "h": 270,
+      "density": 4,
+      "transparent": false,
+      "anchor": "canvas-origin",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_DBL_32.md",
+      "tileable_x": true,
+      "parallax_hint": 0.05
+    },
+    {
+      "id": "BG_DBL_MID_DO_DONG_DUSK",
+      "category": "parallax",
+      "file": "bg/BG_DBL_MID_DO_DONG_DUSK/bg_dbl_mid_do_dong_dusk.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_DBL_32.md",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192
+    },
+    {
+      "id": "PROP_DBL_DO_DONG_TOWER",
+      "category": "prop",
+      "file": "props/PROP_DBL_DO_DONG_TOWER/prop_dbl_do_dong_tower.png",
+      "w": 64,
+      "h": 112,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-center-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_DBL_32.md",
+      "platform_y": 83.0,
+      "visible_bbox": {
+        "x": 2,
+        "y": 14,
+        "w": 60,
+        "h": 98
+      },
+      "pivot": {
+        "x": 32,
+        "y": 112
+      }
     }
   ]
 }

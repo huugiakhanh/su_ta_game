@@ -110,6 +110,18 @@ export const STORY_DBL_DRAGON = {
   lines: ['Cầu Đàm Gia gãy, Bộ Lĩnh rơi xuống bùn. Tương truyền có hai con rồng vàng hiện lên che chở, người chú sợ hãi lạy rồi lui quân.']
 };
 
+// Cutscene màn 3 (DBL-00 §5.2, nguyên văn, duyệt 14/11/2026). Câu là lời kể nên khung
+// ghi "Sử chép", không chân dung (DBL-L3 Q1, người dùng chốt 15/11/2026).
+export const STORY_DBL_VICTORY = {
+  memorial: false,
+  name: 'Sử chép',
+  lines: [
+    'Kho lương bốc cháy, quân Đỗ Động rối loạn. Sau hơn một năm vây đánh, thành Đỗ Động thất thủ.',
+    'Sứ quân Đỗ Cảnh Thạc bị dẹp yên.',
+    'Năm 967, các sứ quân đều bị dẹp yên. Đinh Bộ Lĩnh được tôn là Vạn Thắng Vương.'
+  ]
+};
+
 // Panel kết chương (DBL-00 §5.3, duyệt 14/11/2026).
 export const CHAPTER_END = {
   title: 'Hoàn thành chương Đinh Bộ Lĩnh',

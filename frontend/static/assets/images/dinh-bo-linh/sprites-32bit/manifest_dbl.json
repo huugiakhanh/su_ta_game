@@ -1082,6 +1082,448 @@
           "hit_frame": null
         }
       ]
+    },
+    {
+      "id": "BOSS_DO_CANH_THAC",
+      "category": "boss",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "boss/BOSS_DO_CANH_THAC/boss_do_canh_thac_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "attack_01",
+          "file": "boss/BOSS_DO_CANH_THAC/boss_do_canh_thac_attack_01.png",
+          "frames": 9,
+          "fps": 14,
+          "loop": false,
+          "hit_frame": 5,
+          "frame_w": 160
+        },
+        {
+          "name": "volley",
+          "file": "boss/BOSS_DO_CANH_THAC/boss_do_canh_thac_volley.png",
+          "frames": 8,
+          "fps": 14,
+          "loop": false,
+          "hit_frame": 5
+        },
+        {
+          "name": "walk",
+          "file": "boss/BOSS_DO_CANH_THAC/boss_do_canh_thac_walk.png",
+          "frames": 8,
+          "fps": 11,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "blocked",
+          "file": "boss/BOSS_DO_CANH_THAC/boss_do_canh_thac_blocked.png",
+          "frames": 4,
+          "fps": 20,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "hurt",
+          "file": "boss/BOSS_DO_CANH_THAC/boss_do_canh_thac_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "kneel",
+          "file": "boss/BOSS_DO_CANH_THAC/boss_do_canh_thac_kneel.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "flee",
+          "file": "boss/BOSS_DO_CANH_THAC/boss_do_canh_thac_flee.png",
+          "frames": 8,
+          "fps": 16,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "EN_DBL_DD_SHIELD_GUARD",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_DBL_DD_SHIELD_GUARD/en_dbl_dd_shield_guard_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "blocked",
+          "file": "enemy/EN_DBL_DD_SHIELD_GUARD/en_dbl_dd_shield_guard_blocked.png",
+          "frames": 4,
+          "fps": 20,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "walk",
+          "file": "enemy/EN_DBL_DD_SHIELD_GUARD/en_dbl_dd_shield_guard_walk.png",
+          "frames": 8,
+          "fps": 11,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "attack_01",
+          "file": "enemy/EN_DBL_DD_SHIELD_GUARD/en_dbl_dd_shield_guard_attack_01.png",
+          "frames": 9,
+          "fps": 18,
+          "loop": false,
+          "hit_frame": 4,
+          "frame_w": 128
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_DBL_DD_SHIELD_GUARD/en_dbl_dd_shield_guard_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "death",
+          "file": "enemy/EN_DBL_DD_SHIELD_GUARD/en_dbl_dd_shield_guard_death.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "BOSS_DO_CANH_THAC_HORSE",
+      "category": "boss",
+      "priority": "P0",
+      "frame_w": 128,
+      "frame_h": 96,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "gallop",
+          "file": "boss/BOSS_DO_CANH_THAC_HORSE/boss_do_canh_thac_horse_gallop.png",
+          "frames": 8,
+          "fps": 18,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "turn",
+          "file": "boss/BOSS_DO_CANH_THAC_HORSE/boss_do_canh_thac_horse_turn.png",
+          "frames": 6,
+          "fps": 14,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "stumble",
+          "file": "boss/BOSS_DO_CANH_THAC_HORSE/boss_do_canh_thac_horse_stumble.png",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "hurt",
+          "file": "boss/BOSS_DO_CANH_THAC_HORSE/boss_do_canh_thac_horse_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "NPC_DINH_BO_LINH",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_DINH_BO_LINH/npc_dinh_bo_linh_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "talk",
+          "file": "npc/NPC_DINH_BO_LINH/npc_dinh_bo_linh_talk.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "victory",
+          "file": "npc/NPC_DINH_BO_LINH/npc_dinh_bo_linh_victory.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "FX_DBL_DANG_CHAU_GUARD",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "raise",
+          "file": "fx/FX_DBL_DANG_CHAU_GUARD/fx_dbl_dang_chau_guard_raise.png",
+          "frames": 4,
+          "fps": 16,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "hold",
+          "file": "fx/FX_DBL_DANG_CHAU_GUARD/fx_dbl_dang_chau_guard_hold.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "block",
+          "file": "fx/FX_DBL_DANG_CHAU_GUARD/fx_dbl_dang_chau_guard_block.png",
+          "frames": 3,
+          "fps": 20,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "leave",
+          "file": "fx/FX_DBL_DANG_CHAU_GUARD/fx_dbl_dang_chau_guard_leave.png",
+          "frames": 5,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "OB_DBL_GRANARY",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "obstacle/OB_DBL_GRANARY/ob_dbl_granary_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "ignite",
+          "file": "obstacle/OB_DBL_GRANARY/ob_dbl_granary_ignite.png",
+          "frames": 5,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "burn",
+          "file": "obstacle/OB_DBL_GRANARY/ob_dbl_granary_burn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "ash",
+          "file": "obstacle/OB_DBL_GRANARY/ob_dbl_granary_ash.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
+      "visible_bbox": {
+        "x": 4,
+        "y": 14,
+        "w": 56,
+        "h": 49
+      }
+    },
+    {
+      "id": "ITEM_DBL_TORCH_BARREL",
+      "category": "item",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "item/ITEM_DBL_TORCH_BARREL/item_dbl_torch_barrel_idle.png",
+          "frames": 4,
+          "fps": 10,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
+      "visible_bbox": {
+        "x": 2,
+        "y": 2,
+        "w": 12,
+        "h": 13
+      }
+    },
+    {
+      "id": "PORTRAIT_DO_CANH_THAC",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_DO_CANH_THAC/portrait_do_canh_thac_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "PORTRAIT_DINH_BO_LINH",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_DINH_BO_LINH/portrait_dinh_bo_linh_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_DBL_32.md"
+    },
+    {
+      "id": "FX_BT_STUN",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "loop",
+          "file": "fx/FX_BT_STUN/fx_bt_stun_loop.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "Copied without redraw or recolor from assets/sprites-32bit/ba-trieu; SHA256 exact source match, see meta/gate_c2/copy_hashes.json.",
+      "source_chapter": "ba-trieu"
+    },
+    {
+      "id": "FX_BT_ARMOR_SPARK",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "impact",
+          "file": "fx/FX_BT_ARMOR_SPARK/fx_bt_armor_spark_impact.png",
+          "frames": 4,
+          "fps": 20,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "Copied without redraw or recolor from assets/sprites-32bit/ba-trieu; SHA256 exact source match, see meta/gate_c2/copy_hashes.json.",
+      "source_chapter": "ba-trieu"
     }
   ]
 }

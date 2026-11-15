@@ -1,5 +1,5 @@
 {% extends "gameplay/base.html" %}
-{# Chương Đinh Bộ Lĩnh — dùng chung 3 màn. Khung chung ở gameplay/base.html. DBL-SKELETON: chưa có khe kỹ năng (DBL-L3). #}
+{# Chương Đinh Bộ Lĩnh — dùng chung 3 màn. Khung chung ở gameplay/base.html. Khe kỹ năng màn 3 (DBL-L3). #}
 
 {% block chapter_name %}Đinh Bộ Lĩnh{% endblock %}
 {% block brand %}SUTA · ĐINH BỘ LĨNH{% endblock %}
@@ -7,11 +7,30 @@
 {% block item_label %}Quyển Sách Tinh Hoa đã thu thập{% endblock %}
 {% block item_glyph %}📖{% endblock %}
 
-{% block skill_slots %}{% endblock %}
+{% block skill_slots %}
+        <div class="skill" data-skill="SK_DBL_DANG_CHAU" hidden>
+          <img class="skill__icon" alt="Thần Tướng Đằng Châu" width="64" height="64">
+          <i class="skill__cd"></i><span class="skill__time"></span><kbd class="skill__key">K</kbd>
+        </div>
+        <div class="skill" data-skill="SK_DBL_CO_LAU" hidden>
+          <img class="skill__icon" alt="Kỵ Binh Cờ Lau" width="64" height="64">
+          <i class="skill__cd"></i><span class="skill__time"></span><kbd class="skill__key">L</kbd>
+        </div>
+        <div class="skill skill--buff" data-skill="BUFF_DBL_BO_HAI" hidden>
+          <img class="skill__icon" alt="Binh Lực Bố Hải" width="64" height="64">
+          <i class="skill__cd"></i><span class="skill__time"></span>
+        </div>
+{% endblock %}
 
-{% block skill_controls %}{% endblock %}
+{% block skill_controls %}
+          <button class="control control--skill control--skill-1" data-control="skill1" data-skill="SK_DBL_DANG_CHAU" aria-label="Thần Tướng Đằng Châu" hidden><img class="control__icon" alt="" hidden><span class="control__label">VIỆN</span></button>
+          <button class="control control--skill control--skill-2" data-control="skill2" data-skill="SK_DBL_CO_LAU" aria-label="Kỵ Binh Cờ Lau" hidden><img class="control__icon" alt="" hidden><span class="control__label">CỜ</span></button>
+{% endblock %}
 
-{% block skill_help %}{% endblock %}
+{% block skill_help %}
+      <span data-skill="SK_DBL_DANG_CHAU" hidden><kbd>K</kbd> Thần Tướng Đằng Châu</span>
+      <span data-skill="SK_DBL_CO_LAU" hidden><kbd>L</kbd> Kỵ Binh Cờ Lau</span>
+{% endblock %}
 
 {% block chapter_script %}
   <script type="module" src="{{ url_for('static', filename='js/levels/dinh-bo-linh/main.js') }}"></script>
