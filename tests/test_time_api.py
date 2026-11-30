@@ -88,6 +88,7 @@ def test_save_time_passes_stats(client):
     {"level_id": 604, "clear_time": 60},          # chương 6 chỉ có 601–603
     {"level_id": 704, "clear_time": 60},          # chương 7 chỉ có 701–703
     {"level_id": 804, "clear_time": 60},          # chương 8 chỉ có 801–803
+    {"level_id": 904, "clear_time": 60},          # chương 9 chỉ có 901–903
     {"level_id": "101", "clear_time": 60},        # sai kiểu
     {"level_id": 101, "clear_time": 0},
     {"level_id": 101, "clear_time": -5},
@@ -321,6 +322,52 @@ def test_dinh_bo_linh_achievement_rules():
     assert not rules["NQ_SPEED"](ctx(fast))
 
 
+# LH-SKELETON: 3 màn Lê Hoàn đi qua render_chapter_level().
+@pytest.mark.parametrize("url, level", [
+    ("/gameplay/levels/le-hoan", 1),
+    ("/gameplay/levels/le-hoan/2", 2),
+    ("/gameplay/levels/le-hoan/3", 3),
+])
+def test_le_hoan_level_routes(client, url, level):
+    response = client.get(url)
+    assert response.status_code == 200
+    page = response.get_data(as_text=True)
+    assert f'data-level="{level}"' in page
+    assert "js/levels/le-hoan/main.js" in page
+    assert "dinh-bo-linh/main.js" not in page
+
+
+@pytest.mark.parametrize("level_id", [901, 902, 903])
+def test_save_time_accepts_le_hoan_levels(client, level_id):
+    login(client)
+    response = client.post("/api/game/save-time", json={"level_id": level_id, "clear_time": 60})
+    assert response.status_code == 200
+    assert client.saved[-1][1] == level_id
+
+
+def test_progress_put_chapter_9(client, monkeypatch):
+    monkeypatch.setattr(api, "known_reward_ids", lambda chapter_id: {"SK_LH_TAM_LY"} if chapter_id == 9 else set())
+    login(client)
+    data = {**GOOD_PROGRESS, "rewards": ["SK_LH_TAM_LY"]}
+    assert client.put("/api/game/progress/9", json=data).status_code == 200
+    assert client.progress_saved == [(USER["id"], 9, data)]
+
+
+# LH-SKELETON: luật thành tựu chương 9 (migration 015, LH-00 mục 8).
+def test_le_hoan_achievement_rules():
+    from backend.services.game_service import ACHIEVEMENT_RULES as rules
+
+    def ctx(best_times):
+        return {"best_times": best_times, "stats": {}}
+
+    fast = {901: 200.0, 902: 300.0, 903: 399.0}
+    assert rules["LH_CLEAR_1"](ctx({901: 90.0})) and not rules["LH_CLEAR_2"](ctx({901: 90.0}))
+    assert rules["LH_CHAPTER"](ctx({903: 300.0}))
+    assert rules["LH_SPEED"](ctx(fast))                        # 899 s < 15 phút
+    assert not rules["LH_SPEED"](ctx({**fast, 903: 400.0}))    # đúng 900 s -> chưa đạt
+    assert not rules["DBL_SPEED"](ctx(fast))
+
+
 # ---- Tiến trình chương (SUTA-DB-01) ----
 
 GOOD_PROGRESS = {"score": 2500, "books": 5, "rescued": 0, "stakes": 0, "level1Complete": True, "level2Complete": False,
@@ -347,7 +394,7 @@ def test_progress_requires_session(client, method):
 
 def test_progress_unknown_chapter(client):
     login(client)
-    assert client.get("/api/game/progress/9").status_code == 404
+    assert client.get("/api/game/progress/10").status_code == 404
 
 
 # BT-SKELETON: chương 2 (Bà Triệu) nhận tiến trình với phần thưởng của chương 2.
@@ -357,7 +404,7 @@ def test_progress_put_chapter_2(client, monkeypatch):
     data = {**GOOD_PROGRESS, "rewards": ["BUFF_BT_CRIT"]}
     assert client.put("/api/game/progress/2", json=data).status_code == 200
     assert client.progress_saved == [(USER["id"], 2, data)]
-    assert client.get("/api/game/progress/9").status_code == 404
+    assert client.get("/api/game/progress/10").status_code == 404
 
 
 def test_progress_put_normalizes(client):
@@ -410,6 +457,8 @@ def test_progress_put_rejects_bad_payload(client, patch):
     ("level-703", (None, 703)),
     ("chapter-8", (8, None)),
     ("level-803", (None, 803)),
+    ("chapter-9", (9, None)),
+    ("level-903", (None, 903)),
 ])
 def test_leaderboard_scope(client, monkeypatch, scope, expected):
     calls = []
@@ -421,7 +470,7 @@ def test_leaderboard_scope(client, monkeypatch, scope, expected):
     assert calls == [(*expected, USER["id"])]
 
 
-@pytest.mark.parametrize("scope", ["chapter-9", "level-104", "level-204", "level-304", "level-404", "level-504", "level-604", "level-704", "level-804", "level-", "level-abc", "foo", "chapter-1x"])
+@pytest.mark.parametrize("scope", ["chapter-10", "level-104", "level-204", "level-304", "level-404", "level-504", "level-604", "level-704", "level-804", "level-904", "level-", "level-abc", "foo", "chapter-1x"])
 def test_leaderboard_bad_scope(client, scope):
     assert client.get(f"/api/game/leaderboard?scope={scope}").status_code == 400
 

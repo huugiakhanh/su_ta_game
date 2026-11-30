@@ -202,3 +202,19 @@ def dinh_bo_linh_level_2():
 @pages_bp.get("/gameplay/levels/dinh-bo-linh/3")
 def dinh_bo_linh_level_3():
     return render_chapter_level("dinh-bo-linh", 3, "Màn 3: Phá thành Đỗ Động")
+
+
+# Chương Lê Hoàn (LH-SKELETON): khung 3 màn bằng asset mượn, chưa mở trên trang chủ.
+@pages_bp.get("/gameplay/levels/le-hoan")
+def le_hoan():
+    return render_chapter_level("le-hoan", 1, "Màn 1: Thập đạo tướng quân")
+
+
+@pages_bp.get("/gameplay/levels/le-hoan/2")
+def le_hoan_level_2():
+    return render_chapter_level("le-hoan", 2, "Màn 2: Chiêu mộ hiền tài")
+
+
+@pages_bp.get("/gameplay/levels/le-hoan/3")
+def le_hoan_level_3():
+    return render_chapter_level("le-hoan", 3, "Màn 3: Phá Tống")

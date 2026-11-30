@@ -40,6 +40,8 @@ const QUIZ_BANKS = {
     'ngo-quyen': { url: '/static/assets/question/ngo-quyen-question.json', excluded: [] },
     // Đinh Bộ Lĩnh: 50 câu, đối chiếu ở docs/RESEARCH_DBL_QUESTIONS.md (người dùng duyệt 14/11).
     'dinh-bo-linh': { url: '/static/assets/question/dinh-bo-linh-question.json', excluded: [] },
+    // Lê Hoàn: 50 câu viết lại cho trẻ 4–12 tuổi, docs/RESEARCH_LH_QUESTIONS.md (người dùng duyệt 30/11).
+    'le-hoan': { url: '/static/assets/question/le-hoan-question.json', excluded: [] },
 };
 const DEFAULT_CHAPTER = 'trung-trac';
 let currentChapter = null;

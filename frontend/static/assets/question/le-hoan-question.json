@@ -1,0 +1,602 @@
+[
+  {
+    "id": 1,
+    "question": "Lê Hoàn sinh năm 941. Khi đó nước ta do nhà nào trị vì?",
+    "options": [
+      "Nhà Ngô",
+      "Nhà Đinh",
+      "Nhà Lý",
+      "Nhà Trần"
+    ],
+    "correct": 0,
+    "explanation": "Năm 941, vua Ngô Quyền đang trị vì đất nước."
+  },
+  {
+    "id": 2,
+    "question": "Dưới thời vua Đinh, Lê Hoàn được giữ chức gì?",
+    "options": [
+      "Huyện lệnh",
+      "Thập đạo tướng quân",
+      "Thái thú",
+      "Tiết độ sứ"
+    ],
+    "correct": 1,
+    "explanation": "Năm 971, ông làm Thập đạo tướng quân, chỉ huy cả quân đội."
+  },
+  {
+    "id": 3,
+    "question": "Vì sao năm 980 quân sĩ muốn Lê Hoàn lên làm vua?",
+    "options": [
+      "Vì ông muốn được giàu sang",
+      "Vì vua Đinh Toàn còn nhỏ mà giặc Tống sắp sang",
+      "Vì nhà Lý bắt ông làm vua",
+      "Vì nước ta đang thái bình"
+    ],
+    "correct": 1,
+    "explanation": "Đất nước gặp nguy, cần một người giỏi đứng ra chống giặc."
+  },
+  {
+    "id": 4,
+    "question": "Ai đã khoác áo long bào cho Lê Hoàn trước ba quân?",
+    "options": [
+      "Phạm Cự Lượng",
+      "Thái hậu Dương Vân Nga",
+      "Thiền sư Khuông Việt",
+      "Vua Đinh Toàn"
+    ],
+    "correct": 1,
+    "explanation": "Thái hậu Dương Vân Nga trao áo long bào vì việc lớn của đất nước."
+  },
+  {
+    "id": 5,
+    "question": "Lê Hoàn lên ngôi vua năm nào?",
+    "options": [
+      "Năm 968",
+      "Năm 980",
+      "Năm 981",
+      "Năm 1005"
+    ],
+    "correct": 1,
+    "explanation": "Ông lên ngôi năm 980 để chuẩn bị đánh giặc Tống."
+  },
+  {
+    "id": 6,
+    "question": "Triều đại do Lê Hoàn lập ra gọi là gì?",
+    "options": [
+      "Nhà Lý",
+      "Nhà Tiền Lê",
+      "Nhà Hậu Lê",
+      "Nhà Trần"
+    ],
+    "correct": 1,
+    "explanation": "\"Tiền\" nghĩa là trước, để phân biệt với nhà Lê của vua Lê Lợi sau này."
+  },
+  {
+    "id": 7,
+    "question": "Niên hiệu đầu tiên của vua Lê Hoàn là gì?",
+    "options": [
+      "Thái Bình",
+      "Thiên Phúc",
+      "Thuận Thiên",
+      "Thiệu Phong"
+    ],
+    "correct": 1,
+    "explanation": "Niên hiệu đầu tiên của ông là Thiên Phúc."
+  },
+  {
+    "id": 8,
+    "question": "Quân Tống tiến vào nước ta vào năm nào?",
+    "options": [
+      "Năm 938",
+      "Năm 968",
+      "Năm 981",
+      "Năm 1075"
+    ],
+    "correct": 2,
+    "explanation": "Đầu năm 981, quân Tống kéo sang cả đường thủy lẫn đường bộ."
+  },
+  {
+    "id": 9,
+    "question": "Tướng Tống nào bị quân ta đánh bại ở Chi Lăng năm 981?",
+    "options": [
+      "Lưu Hoằng Tháo",
+      "Hầu Nhân Bảo",
+      "Quách Quỳ",
+      "Mã Viện"
+    ],
+    "correct": 1,
+    "explanation": "Hầu Nhân Bảo bị dụ vào trận mai phục ở Chi Lăng và tử trận."
+  },
+  {
+    "id": 10,
+    "question": "Năm 981, thủy quân Tống theo đường biển tiến vào con sông nào?",
+    "options": [
+      "Sông Hồng",
+      "Sông Lô",
+      "Sông Bạch Đằng",
+      "Sông Tô Lịch"
+    ],
+    "correct": 2,
+    "explanation": "Thủy quân Tống tiến vào sông Bạch Đằng, nhưng không vào sâu được."
+  },
+  {
+    "id": 11,
+    "question": "Quân ta thắng lớn ở Tây Kết. Vùng đất này nay thuộc tỉnh nào?",
+    "options": [
+      "Hưng Yên",
+      "Lạng Sơn",
+      "Thanh Hóa",
+      "Quảng Ninh"
+    ],
+    "correct": 0,
+    "explanation": "Tây Kết ở vùng Khoái Châu, nay thuộc tỉnh Hưng Yên. Ở đây quân ta bắt sống tướng Tống."
+  },
+  {
+    "id": 12,
+    "question": "Ở Chi Lăng, Lê Hoàn dùng mưu gì để thắng giặc?",
+    "options": [
+      "Đóng chặt cổng thành",
+      "Đầu hàng thật",
+      "Giả vờ xin hàng, dụ giặc vào chỗ mai phục",
+      "Đốt rừng"
+    ],
+    "correct": 2,
+    "explanation": "Quân ta giả thua, giặc đuổi theo thì rơi vào trận phục kích."
+  },
+  {
+    "id": 13,
+    "question": "Đánh thắng quân Tống xong, Lê Hoàn phải đối phó với nước nào ở phía Nam?",
+    "options": [
+      "Chân Lạp",
+      "Nam Chiếu",
+      "Chiêm Thành",
+      "Mông Cổ"
+    ],
+    "correct": 2,
+    "explanation": "Chiêm Thành giữ sứ giả của ta, nên vua đem quân đi đánh."
+  },
+  {
+    "id": 14,
+    "question": "Lê Hoàn đem quân đánh Chiêm Thành vào năm nào?",
+    "options": [
+      "Năm 981",
+      "Năm 982",
+      "Năm 990",
+      "Năm 1000"
+    ],
+    "correct": 1,
+    "explanation": "Năm 982, vua tự mình dẫn quân đi đánh Chiêm Thành."
+  },
+  {
+    "id": 15,
+    "question": "Năm 982, quân ta tiến vào kinh đô của Chiêm Thành tên là gì?",
+    "options": [
+      "Thăng Long",
+      "Hoa Lư",
+      "Indrapura",
+      "Cổ Loa"
+    ],
+    "correct": 2,
+    "explanation": "Kinh đô Chiêm Thành lúc ấy là Indrapura (vùng Đồng Dương). Ba tên còn lại là kinh đô của nước ta."
+  },
+  {
+    "id": 16,
+    "question": "Lê Hoàn là vị vua đầu tiên tự xuống ruộng cày trong lễ gì?",
+    "options": [
+      "Lễ Tịch điền",
+      "Lễ tế Nam Giao",
+      "Lễ hội Đền Hùng",
+      "Lễ hội Chùa Hương"
+    ],
+    "correct": 0,
+    "explanation": "Vua cày ruộng làm gương để khuyến khích mọi người trồng lúa."
+  },
+  {
+    "id": 17,
+    "question": "Năm 987, vua Lê Hoàn cày ruộng Tịch điền ở ngọn núi nào?",
+    "options": [
+      "Núi Đọi",
+      "Núi Ba Vì",
+      "Núi Sóc",
+      "Núi Bà Đen"
+    ],
+    "correct": 0,
+    "explanation": "Vua cày ruộng ở núi Đọi (Duy Tiên), nay thuộc tỉnh Ninh Bình."
+  },
+  {
+    "id": 18,
+    "question": "Vua Lê Hoàn cho đào kênh ở Thanh Hóa để làm gì?",
+    "options": [
+      "Để nuôi cá sấu",
+      "Để thuyền đi lại, chở lương thực dễ hơn",
+      "Để ngăn không cho dân đi lại",
+      "Để làm hồ bơi"
+    ],
+    "correct": 1,
+    "explanation": "Kênh đào giúp thuyền bè đi lại thuận tiện, chở lương và hành quân nhanh hơn."
+  },
+  {
+    "id": 19,
+    "question": "Vị sư nào được vua Lê Hoàn rất tin dùng, thường hỏi ý kiến việc nước?",
+    "options": [
+      "Khuông Việt",
+      "Huyền Quang",
+      "Từ Đạo Hạnh",
+      "Mãn Giác"
+    ],
+    "correct": 0,
+    "explanation": "Thiền sư Khuông Việt (Ngô Chân Lưu) là người vua rất tin cậy."
+  },
+  {
+    "id": 20,
+    "question": "Vị sư nào đóng giả người lái đò để đón sứ thần nhà Tống Lý Giác?",
+    "options": [
+      "Huyền Quang",
+      "Khuông Việt",
+      "Pháp Thuận",
+      "Từ Đạo Hạnh"
+    ],
+    "correct": 2,
+    "explanation": "Thiền sư Pháp Thuận làm thơ đối đáp, cho sứ Tống thấy người Việt rất giỏi."
+  },
+  {
+    "id": 21,
+    "question": "Khi đón sứ Tống, sư Pháp Thuận làm thơ đối đáp về con vật nào?",
+    "options": [
+      "Con rồng",
+      "Con rùa",
+      "Con ngỗng",
+      "Con trâu"
+    ],
+    "correct": 2,
+    "explanation": "Thấy đàn ngỗng bơi trên sông, sứ Tống đọc thơ, sư Pháp Thuận đọc tiếp rất hay."
+  },
+  {
+    "id": 22,
+    "question": "Sau chuyến đi sứ, sứ thần Tống Lý Giác nghĩ gì về nước ta?",
+    "options": [
+      "Tức giận đòi đánh nhau",
+      "Coi thường",
+      "Nể phục và làm thơ khen ngợi",
+      "Bắt nước ta nộp vàng"
+    ],
+    "correct": 2,
+    "explanation": "Lý Giác làm thơ tặng, tỏ lòng nể trọng nước ta."
+  },
+  {
+    "id": 23,
+    "question": "Đồng tiền do vua Lê Hoàn cho đúc tên là gì?",
+    "options": [
+      "Thái Bình hưng bảo",
+      "Thiên Phúc trấn bảo",
+      "Quang Trung thông bảo",
+      "Bảo Đại thông bảo"
+    ],
+    "correct": 1,
+    "explanation": "Tiền Thiên Phúc trấn bảo được dùng để mua bán trong nước."
+  },
+  {
+    "id": 24,
+    "question": "Năm 993, nhà Tống phải phong cho Lê Hoàn tước hiệu gì?",
+    "options": [
+      "Giao Chỉ quận vương",
+      "An Nam đô hộ",
+      "Nam Việt đế",
+      "Thái thú Giao Châu"
+    ],
+    "correct": 0,
+    "explanation": "Nhà Tống phải công nhận Lê Hoàn là người đứng đầu nước ta."
+  },
+  {
+    "id": 25,
+    "question": "Ở kinh đô Hoa Lư, vua Lê Hoàn cho xây cung điện nào lợp ngói bạc?",
+    "options": [
+      "Điện Thái Hòa",
+      "Điện Kính Thiên",
+      "Điện Bách Bảo Thiên Tuế",
+      "Chùa Một Cột"
+    ],
+    "correct": 2,
+    "explanation": "Điện Bách Bảo Thiên Tuế dát vàng bạc, cho thấy đất nước giàu mạnh."
+  },
+  {
+    "id": 26,
+    "question": "Vua Lê Hoàn chăm lo nhất cho nghề nào để dân có đủ gạo ăn?",
+    "options": [
+      "Nghề trồng lúa",
+      "Nghề săn cá voi",
+      "Nghề đào mỏ vàng",
+      "Nghề nuôi ngựa đua"
+    ],
+    "correct": 0,
+    "explanation": "Vua tự xuống cày ruộng làm gương, khuyến khích dân trồng lúa."
+  },
+  {
+    "id": 27,
+    "question": "Hồi trẻ, Lê Hoàn theo giúp vị hoàng tử nào của nhà Đinh?",
+    "options": [
+      "Đinh Toàn",
+      "Đinh Hạng Lang",
+      "Đinh Liễn",
+      "Ngô Xương Văn"
+    ],
+    "correct": 2,
+    "explanation": "Ông theo Nam Việt Vương Đinh Liễn và lập nhiều công."
+  },
+  {
+    "id": 28,
+    "question": "Hồi trẻ theo Đinh Liễn, Lê Hoàn được giao trông coi bao nhiêu quân?",
+    "options": [
+      "10 quân",
+      "100 quân",
+      "1.000 quân",
+      "100.000 quân"
+    ],
+    "correct": 2,
+    "explanation": "Ông giỏi giang nên được giao cai quản 1.000 quân."
+  },
+  {
+    "id": 29,
+    "question": "Sau khi vua Lê Hoàn mất, các hoàng tử đã làm gì?",
+    "options": [
+      "Cùng nhau giữ nước thái bình",
+      "Cùng nhau làm giàu cho đất nước",
+      "Tranh nhau ngôi vua",
+      "Cùng đi đánh giặc"
+    ],
+    "correct": 2,
+    "explanation": "Các hoàng tử tranh ngôi, đất nước rối ren. Đó là bài học về đoàn kết."
+  },
+  {
+    "id": 30,
+    "question": "Vua Lê Hoàn mất năm nào?",
+    "options": [
+      "Năm 1005",
+      "Năm 1009",
+      "Năm 981",
+      "Năm 1010"
+    ],
+    "correct": 0,
+    "explanation": "Ông mất năm 1005, sau 25 năm làm vua."
+  },
+  {
+    "id": 31,
+    "question": "Vị vua nối ngôi Lê Hoàn chỉ ở ngôi được 3 ngày là ai?",
+    "options": [
+      "Lê Long Đĩnh",
+      "Lê Trung Tông",
+      "Lê Lợi",
+      "Lý Thái Tổ"
+    ],
+    "correct": 1,
+    "explanation": "Lê Trung Tông vừa lên ngôi 3 ngày thì bị em trai cướp ngôi."
+  },
+  {
+    "id": 32,
+    "question": "Sau nhà Tiền Lê, triều đại nào lên thay?",
+    "options": [
+      "Nhà Đinh",
+      "Nhà Lý",
+      "Nhà Ngô",
+      "Nhà Nguyễn"
+    ],
+    "correct": 1,
+    "explanation": "Năm 1009, Lý Công Uẩn lên ngôi, mở ra nhà Lý."
+  },
+  {
+    "id": 33,
+    "question": "Vì sao người đời sau gọi ông là \"Lê Đại Hành\"?",
+    "options": [
+      "Vì đó là tên một ngọn núi",
+      "Vì ông chạy rất nhanh",
+      "Vì \"Đại Hành\" là cách gọi vua vừa mất, gọi mãi thành tên",
+      "Vì đó là tên ông lúc nhỏ"
+    ],
+    "correct": 2,
+    "explanation": "Sau khi vua mất, người ta tạm gọi là \"Đại Hành hoàng đế\", lâu dần thành tên."
+  },
+  {
+    "id": 34,
+    "question": "Hai chiến công lớn của Lê Hoàn thường được gọi gọn là gì?",
+    "options": [
+      "Phá Tống, bình Chiêm",
+      "Dời đô, đắp đê",
+      "Đánh Nguyên, đuổi Minh",
+      "Mở cõi, lấn biển"
+    ],
+    "correct": 0,
+    "explanation": "Ông đánh tan quân Tống (981) và đánh Chiêm Thành (982)."
+  },
+  {
+    "id": 35,
+    "question": "Theo nhiều sách sử, Lê Hoàn quê ở đâu?",
+    "options": [
+      "Ái Châu (Thanh Hóa)",
+      "Lạng Sơn",
+      "Cà Mau",
+      "Lâm Đồng"
+    ],
+    "correct": 0,
+    "explanation": "Nhiều sách ghi ông quê Ái Châu (Thanh Hóa); cũng có ý kiến cho là Ninh Bình."
+  },
+  {
+    "id": 36,
+    "question": "Lê Hoàn mồ côi cha mẹ từ nhỏ. Ai đã nhận nuôi ông?",
+    "options": [
+      "Một vị quan họ Lê",
+      "Vua Đinh Tiên Hoàng",
+      "Một nhà sư",
+      "Một thương nhân nhà Tống"
+    ],
+    "correct": 0,
+    "explanation": "Một vị quan họ Lê nhận nuôi ông, vì thế ông mang họ Lê."
+  },
+  {
+    "id": 37,
+    "question": "Truyền thuyết kể khi Lê Hoàn ngủ, cha nuôi thấy điều kỳ lạ gì?",
+    "options": [
+      "Rồng vàng che ấp",
+      "Chim hạc múa",
+      "Hổ trắng canh gác",
+      "Rùa vàng bò ra"
+    ],
+    "correct": 0,
+    "explanation": "Tương truyền có rồng vàng che cho cậu bé ngủ trong đêm rét."
+  },
+  {
+    "id": 38,
+    "question": "Thái hậu Dương Vân Nga có điều gì đặc biệt?",
+    "options": [
+      "Cưỡi voi đánh giặc",
+      "Là hoàng hậu của hai nhà Đinh và Tiền Lê",
+      "Là nữ vua đầu tiên",
+      "Viết sách dạy đánh trận"
+    ],
+    "correct": 1,
+    "explanation": "Bà là hoàng hậu của vua Đinh Tiên Hoàng, sau là hoàng hậu của vua Lê Đại Hành."
+  },
+  {
+    "id": 39,
+    "question": "Trước Lê Hoàn, vị anh hùng nào đã đánh tan giặc trên sông Bạch Đằng năm 938?",
+    "options": [
+      "Ngô Quyền",
+      "Lý Thường Kiệt",
+      "Quang Trung",
+      "Lê Lợi"
+    ],
+    "correct": 0,
+    "explanation": "Năm 938, Ngô Quyền cắm cọc trên sông Bạch Đằng, đánh tan quân Nam Hán."
+  },
+  {
+    "id": 40,
+    "question": "Đánh Chiêm Thành năm 982, quân ta đưa về một nhà sư đến từ nước nào?",
+    "options": [
+      "Nhật Bản",
+      "Ấn Độ (Thiên Trúc)",
+      "Nước Pháp",
+      "Nước Nga"
+    ],
+    "correct": 1,
+    "explanation": "Nhà sư Thiên Trúc (Ấn Độ) góp phần làm đạo Phật nước ta phát triển."
+  },
+  {
+    "id": 41,
+    "question": "Quân đội thời Tiền Lê được chia thành mấy đạo?",
+    "options": [
+      "5 đạo",
+      "10 đạo",
+      "12 đạo",
+      "8 đạo"
+    ],
+    "correct": 1,
+    "explanation": "Quân chia thành 10 đạo, nên tướng chỉ huy gọi là Thập đạo tướng quân."
+  },
+  {
+    "id": 42,
+    "question": "Thời vua Lê Hoàn, nước ta có tên là gì?",
+    "options": [
+      "Văn Lang",
+      "Đại Cồ Việt",
+      "Đại Nam",
+      "Âu Lạc"
+    ],
+    "correct": 1,
+    "explanation": "Lê Hoàn giữ tên nước Đại Cồ Việt do vua Đinh đặt."
+  },
+  {
+    "id": 43,
+    "question": "Sứ Tống trách vua không quỳ nhận chiếu. Vua Lê Hoàn đáp thế nào?",
+    "options": [
+      "Xin lỗi và quỳ ngay",
+      "Đuổi sứ về",
+      "Nói mình bị ngã ngựa đau chân, không quỳ được",
+      "Cãi nhau với sứ"
+    ],
+    "correct": 2,
+    "explanation": "Vua khéo léo viện cớ đau chân để giữ thể diện cho đất nước."
+  },
+  {
+    "id": 44,
+    "question": "Ngôi chùa nào ở Hoa Lư được dựng thời vua Lê Đại Hành?",
+    "options": [
+      "Chùa Nhất Trụ",
+      "Chùa Hương",
+      "Chùa Thiên Mụ",
+      "Chùa Trấn Quốc"
+    ],
+    "correct": 0,
+    "explanation": "Chùa Nhất Trụ có cột kinh bằng đá dựng năm 995, nay là bảo vật quốc gia."
+  },
+  {
+    "id": 45,
+    "question": "Nghe tin Hầu Nhân Bảo thua trận, đạo quân Tống còn lại đã làm gì?",
+    "options": [
+      "Chiếm được Hoa Lư",
+      "Hoảng sợ rút chạy về nước",
+      "Xây thành ở lại",
+      "Đi đánh Chiêm Thành"
+    ],
+    "correct": 1,
+    "explanation": "Quân Tống tan vỡ, vội vã rút về nước."
+  },
+  {
+    "id": 46,
+    "question": "Vua Lê Hoàn đóng đô ở đâu?",
+    "options": [
+      "Hoa Lư",
+      "Thăng Long",
+      "Cổ Loa",
+      "Phú Xuân"
+    ],
+    "correct": 0,
+    "explanation": "Lê Hoàn tiếp tục đóng đô ở Hoa Lư (Ninh Bình) như nhà Đinh."
+  },
+  {
+    "id": 47,
+    "question": "Lễ Tịch điền Đọi Sơn ngày nay được công nhận là gì?",
+    "options": [
+      "Di sản thiên nhiên",
+      "Di sản văn hóa phi vật thể quốc gia",
+      "Di tích quân sự",
+      "Làng nghề truyền thống"
+    ],
+    "correct": 1,
+    "explanation": "Năm 2017, Lễ Tịch điền Đọi Sơn được ghi danh là Di sản văn hóa phi vật thể quốc gia."
+  },
+  {
+    "id": 48,
+    "question": "Cuộc kháng chiến chống Tống năm 981 thắng lợi trong khoảng bao lâu?",
+    "options": [
+      "Chưa đầy nửa năm",
+      "Khoảng 5 năm",
+      "Hơn 10 năm",
+      "Đúng 1 năm"
+    ],
+    "correct": 0,
+    "explanation": "Quân Tống sang đầu năm 981, chỉ vài tháng sau đã thua chạy."
+  },
+  {
+    "id": 49,
+    "question": "Sử cũ chép, khi vua cày ruộng ở núi Đọi, vua tìm được gì?",
+    "options": [
+      "Một hũ vàng nhỏ",
+      "Một thanh kiếm thần",
+      "Một con rùa vàng",
+      "Một viên ngọc rồng"
+    ],
+    "correct": 0,
+    "explanation": "Sử chép vua cày ở núi Đọi được một chĩnh (hũ) vàng nhỏ."
+  },
+  {
+    "id": 50,
+    "question": "Vua Lê Hoàn ở ngôi khoảng bao nhiêu năm?",
+    "options": [
+      "5 năm",
+      "10 năm",
+      "25 năm",
+      "50 năm"
+    ],
+    "correct": 2,
+    "explanation": "Ông làm vua từ năm 980 đến năm 1005, khoảng 25 năm."
+  }
+]
