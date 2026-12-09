@@ -93,6 +93,7 @@ export function respawnAfterFall() {
   p.dashing = false;
   p.dashTimer = 0;
   p.vx = 0;
+  p.pull = null;
   p.vy = 0;
   p.invulnerable = 1.5;
   showMessage((holeHere?.spikes && CHAPTER.text.spikeFell) || CHAPTER.text.fell);

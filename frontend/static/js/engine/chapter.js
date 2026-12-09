@@ -78,6 +78,10 @@
 //                 `tossMessage?`, anims.buck? (E2 — cần `ride`: đứng trên lưng đủ `time` giây thì cưỡi).
 //                 enemies[…]: `backstab` (bội số đánh sau lưng, cả boss/đã phát hiện — E6),
 //                 rules.vision { front, back } (E3), rules.turnDelay (giây — E6).
+//                 LH-ENGINE: lurker cờ sprite `lurkThrow` + `throwAt?` (phần `upTime`, mặc định .5)
+//                 + anims.throw? (E1 — nổi tại chỗ, thân vô hại, ném `projectile` 1 lần mỗi lần nổi;
+//                 dựng bằng makeHazard('lurker', …, { projectile, aim? })); projectiles[…].pull
+//                 { dist, time } (E1 — trúng thì −máu + kéo người chơi về phía người ném, dừng ở mép hố).
 //   shield?       { sprite?, anim?, blockAnim?, w, h, offsetX, offsetY, fx?: { id, anim, w, h, time } }
 //                 — khiên trên tay khi `p.shield` (DBL-ENGINE E1; thiếu ảnh = bầu dục lá)
 //   gear?         { kind: { sprite, anim?, w, h, picked? } } — đồ nhặt được (content.gear — makeGear)

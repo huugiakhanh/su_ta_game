@@ -1,0 +1,19 @@
+/* Chương Lê Hoàn — huy hiệu thăng chức trên HUD màn 1 (LH-L1, docs/SUTA_LH_TASK_L1_01.md).
+   Nằm cạnh ô Lướt trong .skill-bar (Q4); level1.js gán ảnh ICON_LH_RANK_1..3 và bỏ
+   `hidden` khi có bậc 1. Cùng khung với ô kỹ năng nhưng KHÔNG dùng class .skill
+   (ui.js quản ô kỹ năng). */
+.rank-badge {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border: 2px solid #c9a15a;
+  border-radius: 6px;
+  background: #1d100a;
+}
+.rank-badge[hidden] { display: none; }
+.rank-badge img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.rank-badge img.img--hibit { image-rendering: auto; }
+@media (max-width: 540px) {
+  .rank-badge { width: 28px; height: 28px; }
+}

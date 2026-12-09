@@ -1,18 +1,18 @@
 // Định nghĩa chương Lê Hoàn (chương 9) cho engine màn chơi. Hợp đồng các
-// trường: engine/chapter.js. LH-SKELETON: 3 màn tối giản bằng asset mượn
-// (PLACEHOLDER) — LH-ENGINE + LH-L1/L2/L3 thay nội dung.
+// trường: engine/chapter.js. Màn 1 thật (LH-L1); màn 2–3 còn khung LH-SKELETON
+// (PLACEHOLDER) — LH-L2/L3 thay nội dung.
 
 import { CHUNK_W } from '../../engine/config.js';
 import {
   SPRITE_ROOT, SPRITE_MANIFEST_FILE, MAP_ROOT, MAP_MANIFEST_FILE, BORROWED_MAPS, TILES, FAR_HILLS, PORTRAITS, LEVEL_SPRITES, LEVEL_URLS,
   LEVEL1_CHUNKS, LEVEL1_ZONES, LEVEL1_FINISH_X, LEVEL2_CHUNKS, LEVEL2_ZONES, LEVEL2_FINISH_X, ARENA, LEVEL3_ZONES,
   OBSTACLE_TYPES, QUIZ_STELE_ID, MAP_PROPS_IN_GAME, HAZARD_SPRITES, ENEMY_SPRITES, PROJECTILE_SPRITES, NPC_SPRITES,
-  ITEM, PICKUPS, REWARD_NAMES, TEXT
+  ITEM, PICKUPS, REWARD_NAMES, TEXT, GUIDE_LOCAL_X
 } from './config.js';
 import { QUESTIONS } from './questions-data.js';
-import { NPC_DIALOGUES, CHAPTER_END } from './dialogue-data.js';
+import { NPC_DIALOGUES, CHAPTER_END, STORY_LH_INTRO } from './dialogue-data.js';
 import { SFX, MUSIC, MUSIC_FILES } from './audio-data.js';
-import { level1Content } from './level1.js';
+import { level1Content, level1Events, updateFinale, level1StateFields, LEVEL1_DRAW } from './level1.js';
 import { level2Content } from './level2.js';
 import { level3Content, updateArena } from './level3.js';
 
@@ -44,6 +44,9 @@ export const LE_HOAN = {
   chapterEnd: CHAPTER_END,
   text: TEXT,
   audio: { sfx: SFX, music: MUSIC, musicFiles: MUSIC_FILES },
+  // Trường state riêng màn 1 (thăng chức, cảnh cuối — LH-L1); lớp vẽ Lê Hoàn chờ trước đích.
+  stateFields: level1StateFields,
+  hooks: { draw: LEVEL1_DRAW },
   // Tên màn + câu mô tả màn 1: LH-00 §5.1 (duyệt 30/11/2026).
   levels: {
     1: {
@@ -51,6 +54,13 @@ export const LE_HOAN = {
       chunks: LEVEL1_CHUNKS, worldWidth: CHUNK_W * LEVEL1_CHUNKS, zones: LEVEL1_ZONES, finishX: LEVEL1_FINISH_X, gate: null,
       sprites: LEVEL_SPRITES[1],
       content: level1Content,
+      events: level1Events,
+      // Cảnh cuối: Lê Hoàn giơ đao + thăng chức Thập đạo tướng quân (LH-L1 Q1).
+      cutscene: updateFinale,
+      // Lê Hoàn chờ người chơi ở đầu màn (thoại LH-00 §5.1).
+      guide: { npc: 'leHoan', localX: GUIDE_LOCAL_X, story: STORY_LH_INTRO },
+      // Layout thử cơ chế LH-ENGINE: ?layout=engine.
+      testLayout: 'engine',
       introMessage: 'Màn 1: Thập đạo tướng quân — Cậu bé Lê Hoàn mồ côi cha mẹ, được một vị quan họ Lê nhận nuôi. Lớn lên, chàng theo Đinh Liễn đi dẹp loạn. Hãy cùng chàng thu đủ 5 Quyển Sách Tinh Hoa.',
       introMessageTime: 4200,
       summary: state => `Bạn thu thập ${state.itemsCollected}/5 Quyển Sách Tinh Hoa và đạt ${state.score} điểm.`

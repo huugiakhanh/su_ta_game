@@ -17,6 +17,8 @@
 //             thì trôi hết quãng `travel`, nghỉ `gap` giây rồi trôi lại.
 //   lurker  — vật ngoi lên từ khe nước (cá sấu — TQP-ENGINE E3): báo bọt -> ngoi
 //             đớp (chỉ lúc này gây sát thương + chém được) -> lặn, nghỉ `rest`.
+//             Sprite `lurkThrow` (LH-ENGINE E1 — lính thủy): nổi tại chỗ, thân vô hại,
+//             ném `hazard.projectile` 1 lần mỗi lần nổi rồi lặn.
 //   pounce  — thú vồ từ chỗ ẩn (hổ — MHD-ENGINE E2): báo trước -> bay vòng cung tới
 //             chỗ người chơi -> đứng nghỉ -> vồ tiếp nếu người chơi còn trong tầm.
 //             Có mồi nhử trong tầm (PH-ENGINE E4) thì vồ mồi, trúng thì khựng `stuck`.
@@ -155,7 +157,8 @@ function updateHazardAnimation(hazard, dt) {
   else if (hazard.kind === 'vent') next = hazard.ventState === 'off' ? 'idle' : hazard.ventState;
   else if (hazard.kind === 'snare') next = hazard.snareState;
   else if (hazard.kind === 'drift') next = 'move';
-  else if (hazard.kind === 'lurker') next = hazard.lurkState;
+  // Lính thủy (LH-ENGINE E1): lúc nổi phát `throw` (thiếu thì `attack`).
+  else if (hazard.kind === 'lurker') next = hazard.lurkState === 'attack' && spriteOf(hazard)?.lurkThrow && anims.throw ? 'throw' : hazard.lurkState;
   else if (hazard.kind === 'pounce') next = hazard.pounceState === 'stuck' && !anims.stuck ? 'recover' : hazard.pounceState;
   else if (hazard.kind === 'patrol') next = hazard.walking ? 'move' : 'idle';
   else if (hazard.kind === 'gust') next = hazard.gustState === 'off' ? 'idle' : hazard.gustState;
@@ -276,8 +279,10 @@ function updateLurker(hazard, dt, playerCenter) {
   const spec = spriteOf(hazard) || {};
   hazard.lurkTimer -= dt;
   // Lúc đớp chồm lên theo nửa sóng sin, cao nhất `leap` px (sprite) giữa `upTime`.
+  // Lính thủy `lurkThrow` (LH-ENGINE E1) nổi tại chỗ (lift 0).
   const upTime = spec.upTime ?? 1;
-  hazard.lift = hazard.lurkState === 'attack'
+  if (spec.lurkThrow && hazard.lurkState === 'attack') updateLurkThrow(hazard, spec, upTime, playerCenter);
+  hazard.lift = hazard.lurkState === 'attack' && !spec.lurkThrow
     ? (spec.leap ?? 0) * Math.sin(Math.PI * Math.min(1, Math.max(0, 1 - hazard.lurkTimer / upTime)))
     : 0;
   hazard.y = hazard.baseY - hazard.lift - hazard.h;
@@ -291,9 +296,10 @@ function updateLurker(hazard, dt, playerCenter) {
   } else if (hazard.lurkState === 'warn' && hazard.lurkTimer <= 0) {
     hazard.lurkState = 'attack';
     hazard.lurkTimer = spec.upTime ?? 1;
-    hazard.harmful = true;
+    hazard.harmful = !spec.lurkThrow;
     hazard.exposed = true;
-    playSfx('trap');
+    hazard.thrownThisRise = false;
+    if (!spec.lurkThrow) playSfx('trap');
   } else if (hazard.lurkState === 'attack' && hazard.lurkTimer <= 0) {
     hazard.lurkState = 'dive';
     hazard.lurkTimer = spec.diveTime ?? .3;
@@ -308,6 +314,19 @@ function updateLurker(hazard, dt, playerCenter) {
     return;
   }
   hazard.anim.time = 0;
+}
+
+// Lính thủy nổi (LH-ENGINE E1): quay về người chơi, đạn rời tay 1 lần ở hit_frame
+// của `throw` (manifest, trải trên `durations.throw` nếu có), không có animation
+// thì ở `throwAt × upTime` (mặc định .5).
+function updateLurkThrow(hazard, spec, upTime, playerCenter) {
+  hazard.facing = Math.sign(playerCenter - (hazard.x + hazard.w / 2)) || hazard.facing || -1;
+  if (hazard.thrownThisRise || !hazard.projectile) return;
+  const { meta, duration } = hazardAnim(hazard, 'throw');
+  const releaseAt = meta ? hitTime(meta, duration) : (spec.throwAt ?? .5) * upTime;
+  if (upTime - hazard.lurkTimer < releaseAt) return;
+  hazard.thrownThisRise = true;
+  fireProjectile(hazard);
 }
 
 // Điểm rơi của cú vồ (tâm): về phía người chơi, xa nhất `leapRange`, kẹp trong
@@ -670,7 +689,7 @@ export function updateHazards(dt) {
     // tầm) để cú ném không bị cắt ngang giữa chừng.
     if (hazard.action) {
       advanceAction(hazard, dt);
-    } else if (hazard.projectile && !hazard.converted && distance <= hazard.fireRange && !playerHidden(player)) {
+    } else if (hazard.projectile && hazard.kind !== 'lurker' && !hazard.converted && distance <= hazard.fireRange && !playerHidden(player)) {
       // Người chơi đang ẩn trong lau sậy (TQP-ENGINE E7) thì không bắn.
       hazard.fireTimer -= dt;
       if (hazard.fireTimer <= 0) {
@@ -750,7 +769,26 @@ function hitPlayer(projectile) {
     stunPlayer(message, spec.stun);
     return;
   }
+  const before = state.health;
   hurtPlayer(message, spec?.damage ?? 1);
+  if (spec?.pull && state.health < before && state.health > 0) startPull(projectile, spec.pull);
+}
+
+// Lao móc (LH-ENGINE E1 — `projectiles[…].pull { dist, time }`): kéo người chơi
+// `dist` px trong `time` giây về phía người ném (không có thì ngược hướng bay), dừng
+// cách người ném 8 px; player.js limitPull kẹp ở mép hố. Không kéo lúc cưỡi/trên thuyền.
+const PULL_STOP_GAP = 8;
+function startPull(projectile, pull) {
+  const p = state.player;
+  if (p.mounted || p.platform?.attached?.kind === 'boat') return;
+  const owner = projectile.owner;
+  const center = p.x + p.w / 2;
+  const flight = Math.sign(projectile.lob ? projectile.lob.vx : projectile.vx) || 1;
+  const dir = owner ? Math.sign(owner.x + owner.w / 2 - center) || -flight : -flight;
+  const stopX = owner
+    ? (dir > 0 ? owner.x - PULL_STOP_GAP : owner.x + owner.w + PULL_STOP_GAP)
+    : dir * Infinity;
+  p.pull = { dir, speed: pull.dist / pull.time, left: pull.dist, stopX };
 }
 
 // Khiên (DBL-ENGINE E1 — `p.shield`, nhặt ở level-flow.js): đỡ được khi đứng đất,

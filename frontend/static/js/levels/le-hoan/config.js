@@ -1,21 +1,21 @@
 // Hằng số RIÊNG chương Lê Hoàn (chương 9) — không chứa logic. Hằng số chung
 // mọi chương ở engine/config.js. Mọi toạ độ/kích thước/tốc độ là pixel logic.
 //
-// LH-SKELETON (docs/SUTA_LH_TASK_SKELETON_01.md): khung 3 màn chạy bằng asset
-// MƯỢN — toàn bộ PLACEHOLDER, thay ở LH-L1/L2/L3 khi có đợt Codex LH_ART_01–03.
-// Sprite + nền của chương Đinh Bộ Lĩnh (trỏ thẳng manifest chương 8, không chép
-// ảnh); trời, tile, bia câu hỏi của chương 1, sách của chương 2 qua BORROWED_MAPS.
+// LH-L1 (docs/SUTA_LH_TASK_L1_01.md): asset riêng images/le-hoan/ (đợt LH_ART_01);
+// sprite chép cùng ID từ chương 7–8 nằm trong manifest_lh.json. Trời, tile, bia câu
+// hỏi của chương 1, sách của chương 2, nền Hoa Lư + đồi xa của chương 8 qua
+// BORROWED_MAPS. Màn 2–3 vẫn là khung LH-SKELETON (PLACEHOLDER tới LH-L2/L3).
 // Không import file nào của chương 1–8. Mọi số DESIGN_BASELINE.
 
 import { CHUNK_W } from '../../engine/config.js';
 
 // ---- Asset ----
-// PLACEHOLDER — asset chương 8, thay ở LH-L1 (đợt LH_ART_01 tạo images/le-hoan/).
-export const SPRITE_ROOT = '/static/assets/images/dinh-bo-linh/sprites-32bit/';
-export const SPRITE_MANIFEST_FILE = 'manifest_dbl.json';
-export const MAP_ROOT = '/static/assets/images/dinh-bo-linh/maps-32bit/';
-export const MAP_MANIFEST_FILE = 'maps_dbl.json';
-// Asset map chương 1–2 (engine assets.js addBorrowedMaps).
+export const SPRITE_ROOT = '/static/assets/images/le-hoan/sprites-32bit/';
+export const SPRITE_MANIFEST_FILE = 'manifest_lh.json';
+export const MAP_ROOT = '/static/assets/images/le-hoan/maps-32bit/';
+export const MAP_MANIFEST_FILE = 'maps_lh.json';
+// Asset map mượn (engine assets.js addBorrowedMaps): chương 1–2 + chương 8 (núi đá
+// vôi Hoa Lư giữa màn 1, đồi xa; nền tạm màn 2–3 — PLACEHOLDER tới LH-L2/L3).
 export const BORROWED_MAPS = [{
   root: '/static/assets/images/trung-trac/maps-32bit/',
   manifest: 'maps_tt.json',
@@ -24,18 +24,24 @@ export const BORROWED_MAPS = [{
   root: '/static/assets/images/ba-trieu/maps-32bit/',
   manifest: 'maps_bt.json',
   ids: ['ITEM_BT_TINH_HOA']
+}, {
+  root: '/static/assets/images/dinh-bo-linh/maps-32bit/',
+  manifest: 'maps_dbl.json',
+  ids: ['BG_DBL_MID_HOA_LU_KARST', 'BG_DBL_FAR_HOA_LU', 'BG_DBL_MID_HOA_LU_CAMP', 'BG_DBL_MID_DANG_CHAU']
 }];
 export const TILES = { ground: 'TILESET_TT_GROUND', groundRegion: 'Z1', terrain: 'TILESET_TT_TERRAIN' };
-// PLACEHOLDER — đồi xa đá vôi Hoa Lư của chương 8 (ảnh 960×120, đáy y 230).
+// Đồi xa đá vôi Hoa Lư mượn chương 8 (ảnh 960×120, đáy y 230).
 export const FAR_HILLS = { id: 'BG_DBL_FAR_HOA_LU', parallax: 0.2, bottomY: 230, hiddenUnderSky: [] };
 
-// Ảnh DOM riêng chương (chân dung) — chưa có (LH_ART_01).
-export const PORTRAITS = [];
+// Ảnh DOM riêng chương: chân dung + 3 huy hiệu thăng chức (HUD màn 1).
+export const RANK_ICONS = ['ICON_LH_RANK_1', 'ICON_LH_RANK_2', 'ICON_LH_RANK_3'];
+export const PORTRAITS = ['PORTRAIT_LE_HOAN_YOUNG', ...RANK_ICONS];
 
 // Sprite canvas mỗi màn cần. ITEM_LND_HEAL ở mọi màn: engine drawPickups tra ảnh
 // bình máu mỗi frame kể cả khi chưa có bình nào.
 export const LEVEL_SPRITES = {
-  1: ['EN_DBL_SQ_SPEARMAN', 'OB_BOULDER', 'ITEM_LND_HEAL'],
+  1: ['NPC_LE_HOAN_YOUNG', 'EN_LH_WOLF', 'EN_DBL_SQ_SPEARMAN', 'EN_DBL_SQ_ARCHER', 'OB_BOULDER', 'PJ_CROSSBOW_BOLT',
+    'FX_NQ_GUST', 'ITEM_LND_HEAL'],
   2: ['EN_DBL_SQ_SPEARMAN', 'ITEM_LND_HEAL'],
   3: ['EN_DBL_SQ_SPEARMAN', 'ITEM_LND_HEAL']
 };
@@ -47,19 +53,71 @@ export const LEVEL_URLS = {
   3: '/gameplay/levels/le-hoan/3'
 };
 
-// ---- Màn 1 "Thập đạo tướng quân" — PLACEHOLDER, thay ở LH-L1 ----
-// 6 chunk nền phẳng, 1 vùng. Đích cuối chunk 6, không cổng.
-export const LEVEL1_CHUNKS = 6;
+// ---- Màn 1 "Thập đạo tướng quân" (LH-L1, docs/SUTA_LH_TASK_L1_01.md) ----
+// 12 chunk ĐẶT CỐ ĐỊNH (Q5), 3 vùng: rừng Thanh Hóa 1–4, núi đá vôi Hoa Lư 5–8,
+// châu thổ có trại tàn quân sứ quân 9–12. Hoà chéo 2 vùng kề nhau do engine.
+export const LEVEL1_CHUNKS = 12;
 export const LEVEL1_ZONES = [
-  { id: 'LH1', x0: 0, x1: CHUNK_W * LEVEL1_CHUNKS, sky: 'BG_TT_SKY_DAY', mid: 'BG_DBL_MID_HOA_LU_KARST' }
+  { id: 'LH1A', x0: 0, x1: CHUNK_W * 4, sky: 'BG_TT_SKY_DAY', mid: 'BG_LH_MID_THANH_HOA_FOREST' },
+  { id: 'LH1B', x0: CHUNK_W * 4, x1: CHUNK_W * 8, sky: 'BG_TT_SKY_DAY', mid: 'BG_DBL_MID_HOA_LU_KARST' },
+  { id: 'LH1C', x0: CHUNK_W * 8, x1: CHUNK_W * LEVEL1_CHUNKS, sky: 'BG_TT_SKY_DAY', mid: 'BG_LH_MID_DELTA_CAMP' }
 ];
-export const LEVEL1_FINISH_X = CHUNK_W * 5 + 672;
-// Điểm cố định [chunk, localX]; sách [chunk, localX, độ cao trên mặt đất].
+export const LEVEL1_FINISH_X = CHUNK_W * 11 + 672;
+// Lê Hoàn đứng chờ ở đầu màn (guide).
+export const GUIDE_LOCAL_X = 190;
+// Địa hình (48 cột × 16 px; hàng cuối = GROUND_Y; mỗi hàng '#' trên = cao thêm 16 px):
+//   chunk 3 cột 21–26 (x 336–432) — hố 96 px giữa vùng gió 1;
+//   chunk 4 cột 16–23 (x 256–384) — bậc đất cao 16 chia hai sói;
+//   chunk 5, 7 — gờ đá vôi cao 32 cho cung thủ (nhảy lên được, tầm nhảy ~83);
+//   chunk 6 — bậc đất 2 tầng (16 / 32) dưới dốc đá lăn;
+//   chunk 10 — gò đất cao 16 cho cung thủ 3.
+export const LEVEL1_TERRAIN = [
+  { chunk: 3, rows: ['#####################......#####################'] },
+  { chunk: 4, rows: ['................########........................', '################################################'] },
+  { chunk: 5, rows: [
+    '........................########................',
+    '........................########................',
+    '################################################'
+  ] },
+  { chunk: 6, rows: [
+    '............................########............',
+    '....................################............',
+    '################################################'
+  ] },
+  { chunk: 7, rows: [
+    '..............................########..........',
+    '..............................########..........',
+    '################################################'
+  ] },
+  { chunk: 10, rows: ['..........................########..............', '################################################'] }
+];
+// Các điểm cố định màn 1 ([chunk, localX]; sách [chunk, localX, độ cao trên mặt đất]).
 export const LEVEL1 = {
-  soldiers: [[2, 520], [4, 380], [5, 560]],
-  boulder: [3, 700],
-  books: [[1, 480, 40], [2, 260, 40], [3, 660, 40], [4, 620, 40], [5, 260, 40]]
+  soldiers: [[1, 420], [9, 300], [9, 600], [10, 200], [11, 200], [11, 620]],
+  wolves: [[2, 450], [4, 140], [4, 600], [8, 300]],
+  gusts: [[3, 384], [7, 200], [11, 400]],
+  archers: [[5, 448], [7, 544], [10, 480]],
+  boulders: [[6, 720], [8, 650]],
+  books: [[2, 220, 40], [4, 320, 48], [6, 200, 40], [8, 140, 40], [10, 330, 40]],
+  rest: [7, 40],
+  // Thăng chức (mục 3.1): người chơi qua x thì mở panel bậc 1 / bậc 2.
+  promotions: [CHUNK_W * 4 - 40, CHUNK_W * 8 - 40],
+  tips: [
+    [2, 200, 'Sói rình trong rừng! Thấy sói gầm gừ thì lướt né cú vồ, rồi chém.'],
+    [5, 200, 'Cung thủ nỏ trên vách đá! Nhảy lên gờ mà chém, hoặc chạy nhanh qua.'],
+    [6, 380, 'Đá lăn từ sườn núi! Nhảy hoặc lướt để né.'],
+    [9, 100, 'Tàn quân sứ quân còn đóng trại. Hạ chúng để mở đường!']
+  ]
 };
+// Cảnh cuối (mục 3.2, Q1): Lê Hoàn đứng `before` px trước đích; người chơi tới cách
+// ≤ `reach` px thì dừng điều khiển, Lê Hoàn phát `victory`, giữ `hold` s rồi panel
+// thăng chức bậc 3. NPC_LE_HOAN_YOUNG vẽ ở lớp beforePlayer (level1.js).
+export const FINALE = { id: 'NPC_LE_HOAN_YOUNG', before: 96, reach: 40, hold: .5 };
+// Sói EN_LH_WOLF (ô 64×48, thân ~38×23 logic bỏ đuôi): `pounce` như hổ chương 5,
+// nhỏ hơn. `span` = đoạn đất phẳng chứa sói, kẹp thêm ±spanMax px.
+export const WOLF = { hp: 2, triggerRange: 200, spanMax: 200 };
+// Cung thủ nỏ sứ quân trên gờ đá / gò đất (đứng trên địa hình, không cần đài).
+export const ARCHER = { hp: 1, fireInterval: 2.4, fireRange: 240 };
 // Đá lăn tới từ phải khi người chơi cách `trigger` px (số chép từ chương 8).
 export const BOULDER = { speed: -150, trigger: 440, hp: 1 };
 
@@ -96,7 +154,7 @@ export const WAVES = {
 //                Vân Nga -> Khuông Việt (LH-00 §3.3).
 export const QUIZ = {
   level1Count: 4,
-  level1Spots: [[1, 700], [3, 160], [4, 160], [6, 160]],
+  level1Spots: [[1, 620], [4, 700], [7, 690], [10, 680]],
   level2Spots: { phamCuLuong: [1, 420], duongVanNga: [2, 420], khuongViet: [3, 420] }
 };
 
@@ -131,11 +189,69 @@ export const HAZARD_SPRITES = {
   boulder: {
     id: 'OB_BOULDER', w: 18, h: 18, anims: { move: 'roll', idle: 'roll', death: 'break' },
     hitMessage: 'Bạn bị đá lăn trúng!', breakMessage: 'Đá tảng vỡ tan!'
+  },
+  // Sói rừng EN_LH_WOLF (LH-L1): `pounce` — warn -> vồ vòng cung (strip `pounce`,
+  // code nâng) -> nghỉ `idle`. Hitbox 36×20 quanh pivot.
+  wolf: {
+    id: 'EN_LH_WOLF', w: 36, h: 20, warnTime: .6, leapTime: .6, leapHeight: 50, leapRange: 160, recoverTime: .8,
+    anims: { idle: 'idle', warn: 'warn', leap: 'pounce', recover: 'idle', hurt: 'hurt', death: 'death' },
+    hitMessage: 'Bạn bị sói vồ trúng!', breakMessage: 'Đã hạ sói rừng!'
+  },
+  // Cung thủ nỏ sứ quân EN_DBL_SQ_ARCHER (chép cùng ID, số đo chép từ chương 8).
+  archer: {
+    id: 'EN_DBL_SQ_ARCHER', w: 20, h: 34, muzzle: 20, muzzleX: 13,
+    anims: { idle: 'idle', throw: 'throw', hurt: 'hurt', death: 'death' },
+    hitMessage: 'Bạn va phải cung thủ sứ quân!', breakMessage: 'Đã hạ cung thủ sứ quân!'
+  },
+  // Lính thủy Chiêm (LH-ENGINE E1, Q2): lurker `lurkThrow` — bọt (vẽ bằng code) -> nổi
+  // tại chỗ ném 1 lao móc ở hit_frame của `throw` -> lặn. PLACEHOLDER ảnh cung thủ
+  // EN_DBL_SQ_ARCHER (muzzle chép từ dinh-bo-linh/config.js) tới LH_ART_02.
+  waterSoldier: {
+    id: 'EN_DBL_SQ_ARCHER', w: 20, h: 34, muzzle: 20, muzzleX: 13,
+    lurkThrow: true, warnTime: .6, upTime: 1.2, diveTime: .3,
+    anims: { attack: 'idle', throw: 'throw', dive: 'idle', hurt: 'hurt', death: 'death' },
+    breakMessage: 'Đã hạ lính thủy!'
+  },
+  // Gió chướng (NQ-ENGINE E3) FX_NQ_GUST (chép cùng ID chương 7, ô 256×96): vùng đẩy
+  // rộng bằng ô FX, đẩy ngược (sang trái) cả lúc đang nhảy.
+  gust: {
+    id: 'FX_NQ_GUST', w: 256, h: 90, dir: -1, force: 100, cycle: { off: 1.4, warn: .6, active: 2 },
+    anims: { idle: 'idle', warn: 'warn', active: 'active' }
   }
 };
-export const PROJECTILE_SPRITES = {};
-export const NPC_SPRITES = {};
-// Bình hồi máu (chương 3, chép cùng ID ở chương 8) — chưa có quân nào rơi.
+
+// ---- Layout thử `?layout=engine` màn 1 (LH-ENGINE, docs/SUTA_LH_TASK_ENGINE_01.md) ----
+// [chunk, localX]; mọi số DESIGN_BASELINE. Ô địa hình 16 px, 48 ô / chunk.
+export const ENGINE_TEST = {
+  terrain: [
+    // chunk 1: khe sông local 256–512.
+    { chunk: 1, rows: ['################~~~~~~~~~~~~~~~~################'] },
+    // chunk 2: bờ trái cao 1 bậc (local 128–256) sát khe sông 256–512.
+    { chunk: 2, rows: ['........########................................', '################~~~~~~~~~~~~~~~~################'] },
+    // chunk 3: hố 96 px (local 336–432) giữa vùng gió.
+    { chunk: 3, rows: ['#####################......#####################'] }
+  ],
+  // Lính thủy nổi giữa sông (floatY: đáy chìm dưới mặt đất).
+  waterSoldiers: [[1, 384, false], [2, 384, true]],
+  waterFloatY: 18,
+  waterTrigger: 220,
+  gust: [3, 384],
+  // chunk 4: sói vồ (LH-L1 — rắn hang chương 8 không có trong manifest_lh.json).
+  wolf: [4, 400]
+};
+export const PROJECTILE_SPRITES = {
+  // Lao móc lính thủy Chiêm (LH-ENGINE E1): trúng −1 máu + kéo 64 px trong .25 s về
+  // phía người ném (Q1). PLACEHOLDER ảnh PJ_CROSSBOW_BOLT (chương 8) tới LH_ART_02.
+  hookSpear: {
+    id: 'PJ_CROSSBOW_BOLT', anim: 'idle', w: 12, h: 3, speed: 300,
+    pull: { dist: 64, time: .25 }, hitMessage: 'Bạn bị lao móc kéo về phía mép nước!'
+  },
+  crossbowBolt: { id: 'PJ_CROSSBOW_BOLT', anim: 'idle', w: 12, h: 3, hitMessage: 'Bạn trúng tên nỏ!' }
+};
+export const NPC_SPRITES = {
+  leHoan: { id: 'NPC_LE_HOAN_YOUNG', portrait: 'PORTRAIT_LE_HOAN_YOUNG', anims: { idle: 'idle', talk: 'talk' } }
+};
+// Bình hồi máu (chương 3, chép cùng ID) — điểm nghỉ chân màn 1.
 export const PICKUPS = { heal: { id: 'ITEM_LND_HEAL', anim: 'idle' } };
 
 // ---- Phần thưởng màn 2 (id khớp seed backend/migrations/015_le_hoan.sql) ----
@@ -161,5 +277,7 @@ export const TEXT = {
   itemPicked: (count, total) => `Đã thu thập Quyển Sách Tinh Hoa ${count}/${total}`,
   itemsMissing: count => `Bạn còn thiếu ${count} Quyển Sách Tinh Hoa.`,
   rescueHint: name => `Hãy hạ quân giặc đang vây ${name}!`,
-  npcLocked: (requires, have) => `Cần ${requires} Quyển Sách Tinh Hoa (đã có ${have}).`
+  npcLocked: (requires, have) => `Cần ${requires} Quyển Sách Tinh Hoa (đã có ${have}).`,
+  // LH-L1 (câu kỹ thuật, chốt nguyên văn ở report LH-L1).
+  gustWarn: 'Gió chướng sắp thổi! Canh lúc gió lặng mà nhảy.'
 };

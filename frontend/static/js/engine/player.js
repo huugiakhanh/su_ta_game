@@ -605,6 +605,26 @@ export function updatePlayerAnimation(dt) {
   if (p.anim.name === 'attack' || p.anim.name === 'chargeStrike') p.anim.time = ATTACK_COOLDOWN - p.attackCooldown;
 }
 
+// Lao móc kéo (LH-ENGINE E1 — `p.pull` do hazards.js hitPlayer đặt): bước kéo
+// frame này kẹp theo quãng còn lại `left`, điểm dừng `stopX` (cách người ném) và
+// mép hố/khe sông phía trước (không kéo rơi xuống nước). Hết quãng thì thả.
+function limitPull(p, dt) {
+  const pull = p.pull;
+  const lead = pull.dir > 0 ? p.x + p.w : p.x;
+  let room = Math.min(pull.left, pull.dir > 0 ? pull.stopX - lead : lead - pull.stopX);
+  state.holes.forEach(hole => {
+    const gap = pull.dir > 0 ? hole.x - lead : lead - (hole.x + hole.w);
+    // Mép trước đã ở trong hố (gap < 0 và còn trong lòng hố) thì đứng yên.
+    const inside = lead > hole.x && lead < hole.x + hole.w;
+    if (inside) room = 0;
+    else if (gap >= 0) room = Math.min(room, gap - 1);
+  });
+  const step = Math.max(0, Math.min(pull.speed * dt, room));
+  p.vx = pull.dir * step / dt;
+  pull.left -= step;
+  if (pull.left <= .5 || step < pull.speed * dt) p.pull = null;
+}
+
 // Rơi xuống đỉnh vật: đứng lên.
 function standOn(p, body) {
   p.y = body.y - p.h;
@@ -643,8 +663,9 @@ export function updatePlayerControl(dt) {
   p.pushing = false;
   state.enemies.forEach(enemy => { enemy.hitTimer = Math.max(0, enemy.hitTimer - dt); });
 
-  // Đang choáng (BT-L3 E2 — damage.js stunPlayer): bỏ qua phím, vẫn rơi theo trọng lực.
-  if (p.stun > 0) {
+  // Đang choáng (BT-L3 E2 — damage.js stunPlayer) hoặc đang bị lao móc kéo
+  // (LH-ENGINE E1 — hazards.js hitPlayer): bỏ qua phím, vẫn rơi theo trọng lực.
+  if (p.stun > 0 || p.pull) {
     pressed.dash = false;
     pressed.jump = false;
     pressed.attack = false;
@@ -654,7 +675,7 @@ export function updatePlayerControl(dt) {
     pressed.dash = false;
     pressed.attack = false;
   }
-  const move = p.stun > 0 || p.mounted ? 0 : Number(keys.right) - Number(keys.left);
+  const move = p.stun > 0 || p.mounted || p.pull ? 0 : Number(keys.right) - Number(keys.left);
   if (!p.dashing && move !== 0) p.facing = move;
   // Đứng trên thuyền lái (NQ-ENGINE E1): ←/→ lái thuyền (hazards.js updateBoat),
   // người đứng yên trên boong; không lướt.
@@ -687,8 +708,10 @@ export function updatePlayerControl(dt) {
     p.vx = move * MOVE_SPEED * (inMudNow ? mud.speed : 1) * (p.burden ? state.burden.speed : 1) * chargeSlow * skillSpeed;
   }
   // Gió ngược (NQ-ENGINE E3 — hazards.js updateGust cộng từ frame trước).
-  if (!p.mounted) p.vx += p.windVx || 0;
+  // Lao móc đang kéo (LH-ENGINE E1) thì không cộng gió.
+  if (!p.mounted && !p.pull) p.vx += p.windVx || 0;
   p.windVx = 0;
+  if (p.pull) p.vx = p.pull.dir * p.pull.speed;
 
   if (pressed.jump && p.grounded && !p.dashing) {
     p.vy = -JUMP_FORCE * (inMudNow ? mud.jump : 1) * (p.burden ? state.burden.jump : 1);
@@ -720,6 +743,7 @@ export function updatePlayerControl(dt) {
       p.vx *= .5;
     }
   }
+  if (p.pull) limitPull(p, dt);
   p.x += p.vx * dt;
   p.y += p.vy * dt;
   // Đấu trường: tường vô hình ở 0 và worldWidth.

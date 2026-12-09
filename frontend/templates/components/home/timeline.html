@@ -135,11 +135,12 @@
                     <div class="t-year">Năm 968</div>
                 </div>
 
-                <div class="t-item t-bottom">
+                {# HOME-UNLOCK: mở khi đã qua chương 8 (LH-L1). #}
+                <div class="t-item t-bottom" data-unlock-after="8" data-hero="Lê Hoàn" data-route="/gameplay/levels/le-hoan">
                     <div class="t-year">Năm 980</div>
                     <div class="t-dot"></div>
                     <div class="t-card locked">
-                        <div class="lock-overlay">🔒 Chờ mở khóa</div>
+                        <div class="lock-overlay">🔒 Qua chương Đinh Bộ Lĩnh</div>
                         <img src="{{ url_for('static', filename='assets/images/characters/avatar/thumb/le_hoan.webp') }}" alt="Lê Hoàn" loading="lazy" decoding="async">
                         <div class="t-info">
                             <h4>Lê Hoàn</h4>

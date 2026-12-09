@@ -1,5 +1,10 @@
 {% extends "gameplay/base.html" %}
-{# Chương Lê Hoàn — dùng chung 3 màn. Khung chung ở gameplay/base.html. LH-SKELETON: chưa có khe kỹ năng (LH-L3). #}
+{# Chương Lê Hoàn — dùng chung 3 màn. Khung chung ở gameplay/base.html. Chưa có khe kỹ năng (LH-L3).
+   Huy hiệu thăng chức màn 1 (LH-L1) nằm trong hàng ô kỹ năng, level1.js bật/tắt. #}
+
+{% block chapter_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/le-hoan.css') }}">
+{% endblock %}
 
 {% block chapter_name %}Lê Hoàn{% endblock %}
 {% block brand %}SUTA · LÊ HOÀN{% endblock %}
@@ -7,7 +12,11 @@
 {% block item_label %}Quyển Sách Tinh Hoa đã thu thập{% endblock %}
 {% block item_glyph %}📖{% endblock %}
 
-{% block skill_slots %}{% endblock %}
+{% block skill_slots %}
+        <div id="rankBadge" class="rank-badge" role="img" hidden>
+          <img alt="" width="32" height="32">
+        </div>
+{% endblock %}
 
 {% block skill_controls %}{% endblock %}
 

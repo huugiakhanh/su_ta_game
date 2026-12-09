@@ -1,0 +1,52 @@
+{
+  "chapter": "le-hoan",
+  "version": "32.LH_ART_01.A2",
+  "stage": {
+    "canvas_w": 480,
+    "canvas_h": 270,
+    "stage_length": 9216,
+    "ground_y": 248,
+    "tile_size": 16
+  },
+  "assets": [
+    {
+      "id": "BG_LH_MID_THANH_HOA_FOREST",
+      "category": "parallax",
+      "file": "bg/BG_LH_MID_THANH_HOA_FOREST/bg_lh_mid_thanh_hoa_forest.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_LH_32.md: LH_ART_01 — Gate A1-R",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192,
+      "prompt": "raw/a1r_forest.prompt.txt",
+      "pipeline_scope": "background-only A1 plate, no playable map integration"
+    },
+    {
+      "id": "BG_LH_MID_DELTA_CAMP",
+      "category": "parallax",
+      "file": "bg/BG_LH_MID_DELTA_CAMP/bg_lh_mid_delta_camp.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_LH_32.md: LH_ART_01 — Gate A2-R",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192,
+      "prompt": "raw/a2r_camp.prompt.txt"
+    }
+  ]
+}

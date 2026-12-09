@@ -113,6 +113,8 @@ export function createLevelState(options = {}) {
       invulnerable: 0,
       // Giây choáng còn lại (BT-L3 E2 — damage.js stunPlayer).
       stun: 0,
+      // Lao móc đang kéo { dir, speed, left, stopX } (LH-ENGINE E1 — hazards.js startPull).
+      pull: null,
       // Đang gánh (MHD-ENGINE E4) / loại vật đang cầm trên tay (E1).
       burden: Boolean(burdenSpec),
       carrying: null,
