@@ -118,6 +118,14 @@ export function drawExtras(time) {
     const y = Math.round(item.y) + Math.round(Math.sin(time * 4 + index) * ITEM_BOB_AMPLITUDE);
     const spec = CHAPTER.extraItems[item.kind];
     const prop = images.maps.props[spec.sprite];
+    // Ảnh nằm trong manifest sprite (LH-L2 — ITEM_LH_RICE_BAG): vẽ strip `spec.anim`
+    // (mặc định idle) theo nhịp manifest, tâm ô tại (x, y).
+    const meta = prop ? null : getAnimMeta(spec.sprite, spec.anim || 'idle');
+    const image = meta && spriteImage(spec.sprite, spec.anim || 'idle');
+    if (image) {
+      drawSprite(image, meta, frameIndex(meta, time + index * .1), x, y + meta.frame_h / 2 - 1, 1);
+      return;
+    }
     if (!prop) {
       ctx.fillStyle = '#c9a0ff';
       ctx.fillRect(x - 8, y - 8, 16, 16);

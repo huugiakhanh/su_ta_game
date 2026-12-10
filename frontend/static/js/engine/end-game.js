@@ -38,8 +38,10 @@ export function endGame(won) {
   } else if (won) {
     progress = saveProgress({
       score: state.score, [`level${LEVEL.id}Complete`]: true, times: { ...readProgress().times, [LEVEL.id]: seconds },
-      // Màn có mốc cắm cọc (NQ-ENGINE E5) ghi số cọc; màn khác giữ giá trị cũ.
-      ...(state.stakeSpots.length ? { stakes: state.stakesPlanted } : {})
+      // Màn có mốc cắm cọc (NQ-ENGINE E5) ghi số cọc; màn tự khai báo số cần lưu
+      // `LEVEL.saveStakes(state)` (LH-L2 E2 — bao lương thảo); màn khác giữ giá trị cũ.
+      ...(LEVEL.saveStakes ? { stakes: LEVEL.saveStakes(state) }
+        : state.stakeSpots.length ? { stakes: state.stakesPlanted } : {})
     });
   }
   ui.next.hidden = !toNextLevel;

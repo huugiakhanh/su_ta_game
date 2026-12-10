@@ -113,6 +113,15 @@ Task card [SUTA_LH_TASK_ENGINE_01.md](../../docs/SUTA_LH_TASK_ENGINE_01.md), rep
 - **Lính thủy ném** (E1, cờ sprite lurker `lurkThrow`, dựng `makeHazard('lurker', …, { projectile, aim? })`): `warn` như cũ → `attack` nổi tại chỗ (`lift` 0), thân vô hại (`harmful` false), chém được (`exposed`), quay về người chơi, ném **1** viên mỗi lần nổi ở hit_frame của `anims.throw` (thiếu thì `throwAt × upTime`, mặc định .5) qua `fireProjectile` → `dive`. Lurker không đi nhánh ném chung của thrower (`hazard.kind !== 'lurker'`).
 - **Đạn kéo** (E1, `projectiles[…].pull { dist, time }`): `hitPlayer` trừ máu xong (máu thật sự giảm, chưa thua) thì `startPull` đặt `p.pull { dir, speed, left, stopX }` về phía `owner` (không có thì ngược hướng bay), dừng cách người ném 8 px. `player.js limitPull`: bỏ qua phím (như choáng), không cộng gió, bước kẹp theo `left`, `stopX` và mép hố/khe sông phía trước (không kéo rơi xuống nước). Không kéo lúc cưỡi/trên thuyền; `respawnAfterFall` xoá `p.pull`.
 
+## Bổ sung LH-L2 (chỉ bật khi chương khai báo)
+
+Task card [SUTA_LH_TASK_L2_01.md](../../docs/SUTA_LH_TASK_L2_01.md), report [REPORT_LH-L2.md](../../docs/REPORT_LH-L2.md).
+
+- **Lính gọi viện** (E1, `ENEMY_SPRITES[art].callHelp { after, message? }` + `anims.signal`): lính `guard` bị thấy (`alerted`) **liên tục** `after` giây → đứng lại phát `signal` 1 lượt (không đánh), `playSfx('alarm')`, câu `message`, gọi `CHAPTER.hooks.onCallHelp(enemy)`. 1 lần/lính. Engine **không** tự sinh lính — chương sinh trong hook (chỗ xuất hiện là luật riêng của chương). Khác `callHelp` của hazard (theo khoảng cách, engine sinh lính ở `spawnAt`).
+- **Lưu số khác vào `stakes`** (E2): `LEVEL.saveStakes(state)` trả số → ghi `stakes` khi qua màn, ưu tiên hơn số mốc cắm cọc.
+- **Đổi chân dung theo dòng thoại** (E3): `dialogues[id].lines[i]` là chuỗi hoặc `{ text, portrait }` (NPC đôi). Bước câu hỏi/giải thích/thưởng dùng chân dung mặc định của NPC.
+- **Vật phẩm phụ lấy ảnh sprite** (E4): `extraItems[kind].sprite` không phải prop map thì vẽ strip `anim` (mặc định `idle`) của manifest sprite (sprite phải có trong `LEVEL.sprites`); icon HUD lấy strip đầu. Prop map vẫn ưu tiên.
+
 ## Khe kỹ năng
 
 Engine lo phần chung:

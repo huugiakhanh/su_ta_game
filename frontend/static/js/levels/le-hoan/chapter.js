@@ -1,19 +1,19 @@
 // Định nghĩa chương Lê Hoàn (chương 9) cho engine màn chơi. Hợp đồng các
-// trường: engine/chapter.js. Màn 1 thật (LH-L1); màn 2–3 còn khung LH-SKELETON
-// (PLACEHOLDER) — LH-L2/L3 thay nội dung.
+// trường: engine/chapter.js. Màn 1 (LH-L1), màn 2 (LH-L2) thật; màn 3 còn khung
+// LH-SKELETON (PLACEHOLDER) — LH-L3 thay nội dung.
 
 import { CHUNK_W } from '../../engine/config.js';
 import {
   SPRITE_ROOT, SPRITE_MANIFEST_FILE, MAP_ROOT, MAP_MANIFEST_FILE, BORROWED_MAPS, TILES, FAR_HILLS, PORTRAITS, LEVEL_SPRITES, LEVEL_URLS,
   LEVEL1_CHUNKS, LEVEL1_ZONES, LEVEL1_FINISH_X, LEVEL2_CHUNKS, LEVEL2_ZONES, LEVEL2_FINISH_X, ARENA, LEVEL3_ZONES,
   OBSTACLE_TYPES, QUIZ_STELE_ID, MAP_PROPS_IN_GAME, HAZARD_SPRITES, ENEMY_SPRITES, PROJECTILE_SPRITES, NPC_SPRITES,
-  ITEM, PICKUPS, REWARD_NAMES, TEXT, GUIDE_LOCAL_X
+  ITEM, PICKUPS, REWARD_NAMES, TEXT, GUIDE_LOCAL_X, LEVEL2_TIDE, EXTRA_ITEMS
 } from './config.js';
 import { QUESTIONS } from './questions-data.js';
 import { NPC_DIALOGUES, CHAPTER_END, STORY_LH_INTRO } from './dialogue-data.js';
 import { SFX, MUSIC, MUSIC_FILES } from './audio-data.js';
 import { level1Content, level1Events, updateFinale, level1StateFields, LEVEL1_DRAW } from './level1.js';
-import { level2Content } from './level2.js';
+import { level2Content, level2Events, level2StateFields, onCallHelp, LEVEL2_DRAW } from './level2.js';
 import { level3Content, updateArena } from './level3.js';
 
 export const LE_HOAN = {
@@ -44,9 +44,13 @@ export const LE_HOAN = {
   chapterEnd: CHAPTER_END,
   text: TEXT,
   audio: { sfx: SFX, music: MUSIC, musicFiles: MUSIC_FILES },
-  // Trường state riêng màn 1 (thăng chức, cảnh cuối — LH-L1); lớp vẽ Lê Hoàn chờ trước đích.
-  stateFields: level1StateFields,
-  hooks: { draw: LEVEL1_DRAW },
+  // Bao lương thảo màn 2 (LH-L2, PH-ENGINE E6) — HUD #extraHud.
+  extraItems: EXTRA_ITEMS,
+  // Trường state riêng: màn 1 thăng chức + cảnh cuối (LH-L1), màn 2 bồ câu (LH-L2).
+  stateFields: () => ({ ...level1StateFields(), ...level2StateFields() }),
+  // Lớp vẽ: Lê Hoàn chờ trước đích (màn 1), bồ câu thám báo (màn 2). Thám báo gọi viện
+  // -> chương sinh lính giáo Tống sau lưng người chơi (LH-L2 E1).
+  hooks: { draw: { ...LEVEL1_DRAW, ...LEVEL2_DRAW }, onCallHelp },
   // Tên màn + câu mô tả màn 1: LH-00 §5.1 (duyệt 30/11/2026).
   levels: {
     1: {
@@ -70,8 +74,13 @@ export const LE_HOAN = {
       chunks: LEVEL2_CHUNKS, worldWidth: CHUNK_W * LEVEL2_CHUNKS, zones: LEVEL2_ZONES, finishX: LEVEL2_FINISH_X, gate: null,
       sprites: LEVEL_SPRITES[2],
       content: level2Content,
+      events: level2Events,
+      // Thủy triều bãi cửa biển chunk 4–6 (NQ-ENGINE E2).
+      tide: LEVEL2_TIDE,
+      // Số bao lương thảo ghi vào cột `stakes` (LH-L2 E2) -> bình máu rơi thêm ở màn 3.
+      saveStakes: state => state.extraCollected.rice || 0,
       introMessage: 'Màn 2: Chiêu mộ hiền tài',
-      summary: state => `Bạn đạt ${state.score} điểm.`
+      summary: state => `Bạn thu thập ${state.itemsCollected}/10 Quyển Sách Tinh Hoa, ${state.extraCollected.rice || 0}/6 bao lương thảo và đạt ${state.score} điểm.`
     },
     3: {
       id: 3, title: 'Màn 3: Phá Tống', url: LEVEL_URLS[3],

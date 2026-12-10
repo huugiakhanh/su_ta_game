@@ -11,6 +11,7 @@ import { setAnim, tickAnim, getAnimMeta, hitTime, animLength } from './animation
 import { CHAPTER, LEVEL } from './chapter.js';
 import { playSfx } from './audio.js';
 import { hurtPlayer, playerImmune, playerHidden } from './damage.js';
+import { showMessage } from './ui.js';
 
 // Mũi kích/giáo của lính: dải rộng `reach` ngay trước mặt, cao boxH từ
 // boxY tính từ đỉnh hitbox.
@@ -66,9 +67,38 @@ function seesPlayer(enemy, rules, toPlayer) {
   return distance <= (ahead ? front : vision.back ?? 0);
 }
 
+// Lính gọi viện (LH-L2 E1 — art `callHelp { after, message? }`): thấy người chơi
+// (`alerted`) LIÊN TỤC `after` giây thì đứng lại phát strip `signal` hết 1 lượt
+// (không đánh, không đi), tiếng báo động + `message`, gọi
+// `CHAPTER.hooks.onCallHelp(enemy)` — chương sinh lính viện + hình tín hiệu. 1 lần.
+// Trả true khi đang phát tín hiệu (bỏ qua hành vi thường frame này).
+function updateEnemyCallHelp(enemy, dt, art) {
+  const help = art.callHelp;
+  if (!help) return false;
+  if (enemy.signal) {
+    enemy.walking = false;
+    enemy.signal.time += dt;
+    const meta = getAnimMeta(art.id, art.anims.signal);
+    if (!meta || enemy.signal.time >= animLength(meta)) enemy.signal = null;
+    return true;
+  }
+  if (enemy.helpCalled) return false;
+  enemy.helpTimer = enemy.alerted ? (enemy.helpTimer || 0) + dt : 0;
+  if (enemy.helpTimer < help.after) return false;
+  enemy.helpCalled = true;
+  enemy.action = null;
+  enemy.walking = false;
+  enemy.signal = { time: 0 };
+  playSfx('alarm');
+  if (help.message) showMessage(help.message, 2600);
+  CHAPTER.hooks?.onCallHelp?.(enemy);
+  return true;
+}
+
 function updateGuard(enemy, dt, art) {
   const rules = art.rules;
   enemy.attackCooldown = Math.max(0, enemy.attackCooldown - dt);
+  if (updateEnemyCallHelp(enemy, dt, art)) return;
   if (enemy.action) {
     enemy.walking = false;
     advanceMeleeAttack(enemy, dt, art, () => { enemy.attackCooldown = rules.attackCooldown; });
@@ -186,6 +216,7 @@ export function updateEnemies(dt) {
     // Vừa gạt đòn chém ngang (plungeOnly — player.js blockedByGuard).
     else if (enemy.blockTimer > 0 && art.anims.blocked) next = 'blocked';
     else if (enemy.hitTimer > 0 && art.anims.hurt) next = 'hurt';
+    else if (enemy.signal && art.anims.signal) next = 'signal';
     else if (enemy.action && art.anims.attack) next = 'attack';
     else if (enemy.walking && art.anims.walk) next = 'walk';
     setAnim(enemy, next);

@@ -82,6 +82,8 @@
 //                 + anims.throw? (E1 — nổi tại chỗ, thân vô hại, ném `projectile` 1 lần mỗi lần nổi;
 //                 dựng bằng makeHazard('lurker', …, { projectile, aim? })); projectiles[…].pull
 //                 { dist, time } (E1 — trúng thì −máu + kéo người chơi về phía người ném, dừng ở mép hố).
+//                 LH-L2: enemies[…].callHelp { after, message? } + anims.signal (E1 — lính thấy người
+//                 chơi liên tục `after` giây thì phát `signal` 1 lượt + báo động, gọi hooks.onCallHelp).
 //   shield?       { sprite?, anim?, blockAnim?, w, h, offsetX, offsetY, fx?: { id, anim, w, h, time } }
 //                 — khiên trên tay khi `p.shield` (DBL-ENGINE E1; thiếu ảnh = bầu dục lá)
 //   gear?         { kind: { sprite, anim?, w, h, picked? } } — đồ nhặt được (content.gear — makeGear)
@@ -97,6 +99,7 @@
 //   quizStele?    ID prop bia câu hỏi chặn đường
 //   questions     bộ câu hỏi (stt -> câu); dialogues: thoại NPC (id -> thoại; `memorial: true`
 //                 = chân dung trắng đen — hồi tưởng, NQ-L2; sprites.npcs[id].memorial = vẽ NPC xám mờ)
+//                 dòng `lines[i]` là chuỗi hoặc { text, portrait } — đổi chân dung theo dòng (LH-L2 E3)
 //   rewards       id phần thưởng -> tên (nhận khi trả lời đúng câu NPC)
 //   chapterEnd    { title, text(score) } — panel hết chương
 //   text          câu chữ thông báo chung (xem TEXT trong config.js của chương)
@@ -124,6 +127,7 @@
 //                 onChargedHit?(target), onPushHit?(body, enemy) -> true = chương đã xử lý (PH-ENGINE),
 //                 onStakePlanted?(spot) (NQ-ENGINE E5),
 //                 onShieldBlock?(projectile), onConvert?(hazard), onChaseStart?(), onChaseEnd?() (DBL-ENGINE),
+//                 onCallHelp?(enemy) — lính gọi viện (LH-L2 E1: chương sinh lính viện, vẽ tín hiệu),
 //                 debugEntities?() -> [hộp], draw?: { beforeNpcs?(time) (vd. rồng sau lưng NPC — TQP-L2), beforeEnemies?(time),
 //                 beforePlayer?(time), afterPlayer?(time) } }
 //   levels        { [id]: LEVEL } — mỗi màn:
@@ -161,6 +165,7 @@
 //     tide?        { low, warn, high, rise, offset? } — thủy triều (NQ-ENGINE E2 — tide.js): giây
 //                  nước ròng / báo trước / nước lớn, px mặt nước hạ lúc ròng; ô HUD #tideHud
 //     stakesRequired? số cọc tối thiểu phải cắm mới về đích (NQ-ENGINE E5; `stakes` ghi vào tiến trình)
+//     saveStakes?(state) -> số ghi vào tiến trình `stakes` khi qua màn (LH-L2 E2 — bao lương thảo)
 //     chase?       { startX, endX, speed, gap?, catchGap?, stagger?, w?, h?, sprite?, anims?: { run,
 //                  stagger?, idle? }, caughtMessage? } — rượt đuổi (DBL-ENGINE E5 — level-flow.js);
 //                  text.chaseStart / chaseCaught

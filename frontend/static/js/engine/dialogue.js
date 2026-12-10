@@ -80,6 +80,7 @@ function open(next) {
   // Chân dung theo manifest (bản 32-bit nếu đã chọn); thiếu -> ẩn (TODO_MISSING).
   const id = portraitId(next.portraitNpc, next.portraitId);
   el.portrait.hidden = !(id && setSpriteImage(el.portrait, id));
+  next.shownPortrait = id;
   // Cốt truyện mặc định chân dung trắng đen (Thi Sách); `memorial: false` = màu.
   // Thoại NPC thì ngược lại: chỉ trắng đen khi `memorial: true` (hồi tưởng — NQ-L2).
   const memorial = next.kind === 'story' ? next.data.memorial !== false : next.kind === 'npc' && next.data.memorial === true;
@@ -155,8 +156,18 @@ function render() {
   el.next.hidden = step === 'question';
   el.next.textContent = 'Tiếp ▸';
 
+  // Dòng thoại là chuỗi, hoặc `{ text, portrait }` để đổi chân dung theo người nói
+  // (LH-L2 E3 — NPC đôi); các bước khác dùng lại chân dung mặc định của khung.
+  const line = step === 'line' ? data.lines[current.lineIndex] : null;
+  const linePortrait = typeof line === 'object' && line?.portrait;
+  const portrait = linePortrait || portraitId(current.portraitNpc, current.portraitId);
+  if (portrait !== current.shownPortrait) {
+    current.shownPortrait = portrait;
+    el.portrait.hidden = !(portrait && setSpriteImage(el.portrait, portrait));
+  }
+
   if (step === 'line') {
-    setText(null, data.lines[current.lineIndex]);
+    setText(null, typeof line === 'object' ? line.text : line);
     const last = current.lineIndex === data.lines.length - 1;
     if (!isNpc && last) el.next.textContent = 'Đóng';
   } else if (step === 'question') {

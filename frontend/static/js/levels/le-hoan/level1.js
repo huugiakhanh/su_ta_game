@@ -53,7 +53,7 @@ function makeArcher(chunk, localX) {
   });
 }
 
-const makeGust = (chunk, localX) => makeHazard('gust', 'gust', chunk, localX);
+export const makeGust = (chunk, localX) => makeHazard('gust', 'gust', chunk, localX);
 
 // Mỗi lượt rút QUIZ.level1Count câu KHÔNG trùng, đặt lần lượt vào level1Spots.
 function level1Quizzes() {

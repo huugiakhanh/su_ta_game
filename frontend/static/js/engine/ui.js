@@ -168,9 +168,11 @@ function replayAnimation(node, className) {
 function updateItemIcon(icon, spriteId) {
   if (icon.dataset.ready) return;
   const prop = images.maps.props[spriteId];
-  if (!prop?.image) return;
-  const frames = prop.asset?.frames || 1;
-  icon.style.backgroundImage = `url("${prop.image.src}")`;
+  // Không phải prop map thì thử strip đầu của manifest sprite (LH-L2 — bao lương thảo).
+  const src = prop?.image?.src || spriteUrl(spriteId);
+  if (!src) return;
+  const frames = prop ? prop.asset?.frames || 1 : getAsset(spriteId)?.animations?.[0]?.frames || 1;
+  icon.style.backgroundImage = `url("${src}")`;
   icon.style.backgroundSize = `${frames * 100}% 100%`;
   icon.textContent = '';
   icon.classList.add('status-bar__item-icon--image');

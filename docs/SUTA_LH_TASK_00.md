@@ -66,7 +66,7 @@ Mẫu tham chiếu: chương Đinh Bộ Lĩnh ([SUTA_DBL_TASK_00.md](SUTA_DBL_TA
 | LH-SKELETON | **Xong 30/11** ([task card](SUTA_LH_TASK_SKELETON_01.md), [report](REPORT_LH-SKELETON.md)). Thư mục chương, template, route `pages.py`, migration `015` (skill `/add-migration`), `VALID_*` trong `api.py`, `game_service.py` (`CHAPTER_LH_LEVELS`), thẻ trang chủ, JSON câu hỏi + script, `QUIZ_BANKS`, rule `.claude/rules/le-hoan-gameplay.md` (+ bảng rule `CLAUDE.md`, `history-content.md`, `paths` các rule liên quan), test | LH-00 |
 | LH-ENGINE ([task card](SUTA_LH_TASK_ENGINE_01.md), [report](REPORT_LH-ENGINE.md) — xong 30/11/2026) | E1–E2 (mục 3.5) + `?layout=engine` màn 1 | SKELETON |
 | LH-L1 + `LH_ART_01` ([task card](SUTA_LH_TASK_L1_01.md), [report](REPORT_LH-L1.md) — xong 30/11/2026, người dùng chơi thử ổn 09/12) | Màn 1 | SKELETON, ENGINE |
-| LH-L2 + `LH_ART_02` | Màn 2 | L1, mục 4 đã duyệt |
+| LH-L2 + `LH_ART_02` ([task card](SUTA_LH_TASK_L2_01.md), [report](REPORT_LH-L2.md) — code xong 09/12/2026, chờ người dùng chơi thử) | Màn 2 | L1, mục 4 đã duyệt |
 | LH-L3 + `LH_ART_03` | Màn 3 (cắm cọc, đoàn thuyền, Hầu Nhân Bảo) | L2 |
 | Nhạc | Prompt Gemini `audio/le-hoan/level1–3.mp3` | — |
 
