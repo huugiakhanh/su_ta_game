@@ -138,6 +138,8 @@
 //     content(options): options = { layout, score, rewards, stakes (số cọc tiến trình — NQ-L3) }
 //     (khe kỹ năng) CHAPTER.skills.moveFactor?() -> hệ số tốc độ chạy + chèo thuyền (NQ-L3)
 //     arena?       true = đấu trường: tường 2 đầu, không về đích, camera neo tâm
+//                  `state.arenaBounds = { x0, x1 }` (content trả về, chương đổi giữa trận — LH-L3 E1):
+//                  kẹp camera + người chơi trong 1 trận địa của đấu trường; không có = cả màn
 //     playerStartX? mép trái hitbox người chơi lúc vào màn (mặc định PLAYER_START_X)
 //     tiles?       ghi đè từng khoá của CHAPTER.tiles cho riêng màn này (vd. ảnh nước — TQP-L2)
 //     farHills?    đồi xa riêng màn (cùng dạng CHAPTER.farHills, thay cho bản của chương)

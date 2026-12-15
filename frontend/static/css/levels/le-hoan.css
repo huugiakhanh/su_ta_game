@@ -17,3 +17,8 @@
 @media (max-width: 540px) {
   .rank-badge { width: 28px; height: 28px; }
 }
+
+/* Chân dung Hầu Nhân Bảo trong ô boss HUD màn 3 (LH-L3, boss.js updateBossHud). */
+.boss-hud__portrait { width: 28px; height: 28px; border-radius: 4px; image-rendering: pixelated; }
+.boss-hud__portrait.img--hibit { image-rendering: auto; }
+.boss-hud__portrait[hidden] { display: none; }

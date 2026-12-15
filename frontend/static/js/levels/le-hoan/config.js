@@ -5,7 +5,7 @@
 // sprite chép cùng ID từ chương 7–8 nằm trong manifest_lh.json. Trời, tile, bia câu
 // hỏi của chương 1, sách của chương 2, nước chương 3, bãi triều chương 7, nền Hoa Lư +
 // đồi xa của chương 8 qua BORROWED_MAPS. LH-L2 (docs/SUTA_LH_TASK_L2_01.md): màn 2
-// thật (đợt LH_ART_02). Màn 3 vẫn là khung LH-SKELETON (PLACEHOLDER tới LH-L3).
+// (đợt LH_ART_02). LH-L3 (docs/SUTA_LH_TASK_L3_01.md): màn 3 (đợt LH_ART_03).
 // Không import file nào của chương 1–8. Mọi số DESIGN_BASELINE.
 
 import { CHUNK_W } from '../../engine/config.js';
@@ -16,8 +16,7 @@ export const SPRITE_MANIFEST_FILE = 'manifest_lh.json';
 export const MAP_ROOT = '/static/assets/images/le-hoan/maps-32bit/';
 export const MAP_MANIFEST_FILE = 'maps_lh.json';
 // Asset map mượn (engine assets.js addBorrowedMaps): chương 1–2, nước chương 3, bãi
-// triều chương 7, chương 8 (núi đá vôi Hoa Lư giữa màn 1, đồi xa; nền tạm màn 3 —
-// PLACEHOLDER tới LH-L3).
+// triều chương 7, chương 8 (núi đá vôi Hoa Lư giữa màn 1, đồi xa).
 export const BORROWED_MAPS = [{
   root: '/static/assets/images/trung-trac/maps-32bit/',
   manifest: 'maps_tt.json',
@@ -37,7 +36,7 @@ export const BORROWED_MAPS = [{
 }, {
   root: '/static/assets/images/dinh-bo-linh/maps-32bit/',
   manifest: 'maps_dbl.json',
-  ids: ['BG_DBL_MID_HOA_LU_KARST', 'BG_DBL_FAR_HOA_LU', 'BG_DBL_MID_DANG_CHAU']
+  ids: ['BG_DBL_MID_HOA_LU_KARST', 'BG_DBL_FAR_HOA_LU']
 }];
 // Mặt nước khe sông `'~'` (ảnh nước PROP_LND_RIVER_WATER: 6 hàng trên trong suốt, số
 // chép chương 7) + bãi triều `','` lúc nước ròng (PROP_NQ_TIDAL_FLAT, đỉnh ở GROUND_Y).
@@ -50,12 +49,13 @@ export const TILES = {
 export const FAR_HILLS = { id: 'BG_DBL_FAR_HOA_LU', parallax: 0.2, bottomY: 230, hiddenUnderSky: [] };
 
 // Ảnh DOM riêng chương: chân dung + 3 huy hiệu thăng chức (HUD màn 1) + chân dung 4 NPC
-// màn 2 + icon 3 phần thưởng (LH-L2; tác dụng ở LH-L3).
+// màn 2 + icon 3 phần thưởng + chân dung Hầu Nhân Bảo (ô boss HUD) và Lê Hoàn làm vua.
 export const RANK_ICONS = ['ICON_LH_RANK_1', 'ICON_LH_RANK_2', 'ICON_LH_RANK_3'];
 export const PORTRAITS = [
   'PORTRAIT_LE_HOAN_YOUNG', ...RANK_ICONS,
   'PORTRAIT_PHAM_CU_LUONG', 'PORTRAIT_DUONG_VAN_NGA', 'PORTRAIT_KHUONG_VIET', 'PORTRAIT_PHAP_THUAN',
-  'ICON_BUFF_LH_CHI_KHI', 'ICON_BUFF_LH_LUONG_THAO', 'ICON_SK_LH_TAM_LY'
+  'ICON_BUFF_LH_CHI_KHI', 'ICON_BUFF_LH_LUONG_THAO', 'ICON_SK_LH_TAM_LY',
+  'PORTRAIT_HAU_NHAN_BAO', 'PORTRAIT_LE_HOAN_KING'
 ];
 
 // Sprite canvas mỗi màn cần. ITEM_LND_HEAL ở mọi màn: engine drawPickups tra ảnh
@@ -67,7 +67,9 @@ export const LEVEL_SPRITES = {
   2: ['NPC_PHAM_CU_LUONG', 'NPC_DUONG_VAN_NGA', 'NPC_KHUONG_VIET_PHAP_THUAN', 'EN_SONG_SPEARMAN', 'EN_SONG_SCOUT',
     'FX_SONG_PIGEON', 'EN_CHAM_MARINE', 'PJ_CHAM_HOOK_SPEAR', 'TR_LH_ROCKFALL', 'ITEM_LH_RICE_BAG', 'FX_NQ_GUST',
     'ITEM_LND_HEAL'],
-  3: ['EN_SONG_SPEARMAN', 'ITEM_LND_HEAL']
+  3: ['OB_NQ_STAKE_PILE', 'OB_NQ_STAKE_SPOT', 'OB_NQ_HIDDEN_STAKE', 'OB_NQ_BOAT', 'OB_SONG_WARSHIP', 'PJ_FIRE_ARROW',
+    'FX_NQ_WOOD_SPLINTER', 'FX_NQ_SPLASH', 'BOSS_HAU_NHAN_BAO_HORSE', 'BOSS_HAU_NHAN_BAO', 'PJ_LH_BLADE_WAVE',
+    'FX_LH_ARROW_RAIN', 'FX_BT_STUN', 'FX_BT_ARMOR_SPARK', 'NPC_LE_HOAN_KING', 'OB_LH_DAI_CO_VIET_FLAG', 'ITEM_LND_HEAL']
 };
 
 // URL trang từng màn (route ở backend/routes/pages.py).
@@ -221,20 +223,88 @@ export const EXTRA_ITEMS = {
   }
 };
 
-// ---- Màn 3 "Phá Tống" — PLACEHOLDER, thay ở LH-L3 ----
-// Đấu trường 1 chunk, 3 đợt lính ra từ mép phải; hết đợt 3 + hết quân thì thắng.
-export const ARENA = { width: CHUNK_W, playerStartX: 170, spawnX: CHUNK_W - 60, edge: 40 };
+// ---- Màn 3 "Phá Tống" (LH-L3, docs/SUTA_LH_TASK_L3_01.md) ----
+// 2 trận địa nối nhau trong 1 thế giới 3 chunk: cửa sông Bạch Đằng rồi ải Chi Lăng.
+// `state.arenaBounds` (engine E1) giữ camera + người chơi trong trận địa đang đánh.
+export const LEVEL3_CHUNKS = 3;
+export const LEVEL3_START_X = 24;
+export const BACH_DANG = { x0: 0, x1: CHUNK_W };
+export const CHI_LANG = { x0: CHUNK_W, x1: CHUNK_W * 3 };
+// Ranh giới vùng nền 900 (không phải 768): tâm khung ở Bạch Đằng ≤ 528, ở Chi Lăng ≥
+// 1008, dải hoà cảnh 192 px trước ranh giới không lọt vào trận địa nào.
 export const LEVEL3_ZONES = [
-  { id: 'LH3', x0: 0, x1: ARENA.width, sky: 'BG_TT_SKY_DAY', mid: 'BG_DBL_MID_DANG_CHAU' }
+  { id: 'LH3A', x0: 0, x1: 900, sky: 'BG_TT_SKY_DAY', mid: 'BG_LH_MID_BACH_DANG_ESTUARY', midAlt: 'BG_LH_MID_BACH_DANG_HIGH_TIDE' },
+  { id: 'LH3B', x0: 900, x1: CHUNK_W * 3, sky: 'BG_TT_SKY_DAY', mid: 'BG_LH_MID_CHI_LANG_GORGE' }
 ];
-// Mỗi đợt: quân ra ở giây `at` tính từ đầu đợt, lệch `dx` so với spawnX.
-export const WAVES = {
-  gap: 1.5,
-  groups: [
-    [{ at: 0 }, { at: 1.2, dx: -40 }],
-    [{ at: 0 }, { at: 1, dx: -40 }, { at: 2 }],
-    [{ at: 0 }, { at: .8, dx: -40 }, { at: 1.6 }]
-  ]
+// Bờ đất x 0–96, bãi triều 96–768; Chi Lăng là đất phẳng.
+export const LEVEL3_TERRAIN = [{ chunk: 1, rows: ['######' + ','.repeat(42)] }];
+// Nhịp triều GĐ 0; từ GĐ 1 trận ép nước lớn (forceTide).
+export const LEVEL3_TIDE = { low: 14, warn: 3, high: 6, rise: 0 };
+// Mặt nước dưới GROUND_Y bao nhiêu px (6 hàng trống của ảnh nước − waterLift).
+export const WATER_SURFACE = 8;
+// GĐ 0: đống cọc trên bờ, 6 mốc trên bãi, cần ít nhất `required`; kiểm ở lần báo triều
+// thứ `tides` trở đi.
+export const STAKE_FIELD = { pileX: 72, spots: [200, 290, 380, 470, 560, 650], required: 3, tides: 2 };
+// Thuyền nhỏ người chơi lái: đáy ảnh chìm `float` dưới mặt đất (số chép chương 7);
+// nước ròng thì nhấc `beach` px nằm trên bãi; người chơi cách quá `alone` px
+// thì thuyền trôi về `x`.
+export const PLAYER_BOAT = { x: 130, float: 14, beach: 12, alone: 70 };
+// Mốc cắm cọc OB_NQ_STAKE_SPOT + cọc ngầm vẽ mờ dưới nước (chân cọc dưới GROUND_Y `sink`).
+export const STAKES = { sprite: 'OB_NQ_STAKE_SPOT', w: 8, h: 28 };
+export const HIDDEN_STAKE = { id: 'OB_NQ_HIDDEN_STAKE', sink: 25, alpha: .6 };
+export const BURDEN_ANIMS = { idle: 'stake_idle', run: 'stake_run' };
+// GĐ 1: chiến thuyền Tống OB_SONG_WARSHIP (ô 128×64, mũi quay phải -> vẽ lật). Vạch nước
+// ở 14 logic trên đáy ô -> đáy ô dưới mặt nước 14. `bow` = mép mũi, `muzzle` = đầu tên ở
+// ô hit của `shoot` (đo trên ảnh, từ pivot). Giữ `keep` px với người chơi.
+export const WARSHIP = {
+  id: 'OB_SONG_WARSHIP', count: 3, spawnX: 840, maxX: 704, speed: 60, keep: 200, sink: 14,
+  bow: 56, muzzle: { dx: 55, up: 33.5 }, shootInterval: 2.6, warn: .6, firstShot: 1, shootFrom: 730, next: 2, first: 1
+};
+// Cảnh chuyển trận địa: giữ `hold` s, câu §5.2-1, tối `fade` s rồi sáng lại.
+export const CROSSING = { hold: .6, fade: .6 };
+
+// GĐ 2–3 Chi Lăng: hẻm núi 768–1440, vùng phục kích giữa hẻm, đồng trống bên phải.
+export const GORGE = {
+  x1: 1440, cliff: 'PROP_LH_GORGE_CLIFF', cliffs: [1000, 1300], ambush: { x0: 1056, x1: 1248 }, playerX: 1500, healX: 1560
+};
+export const RAIN = { id: 'FX_LH_ARROW_RAIN', anim: 'fall', w: 96, time: 1.2 };
+// Bảo cưỡi ngựa BOSS_HAU_NHAN_BAO_HORSE (ô 128×96). `wait`/`engage`: sau khi lên ngựa lại
+// thì về đồng trống chờ người chơi tới gần. `fallDx` = chân Bảo ở ô cuối `panic` so với
+// pivot ngựa (đo trên ảnh) -> đặt sprite đi bộ đúng chỗ đó.
+export const HORSE = {
+  id: 'BOSS_HAU_NHAN_BAO_HORSE', w: 72, h: 60, enterX: 2360, edge: 40, speed: 200, overshoot: 140,
+  slashRange: 160, slashMin: 30, rest: 2.2, firstRest: 1, waitX: 1760, engage: 420, push: { dist: 80, speed: 400 },
+  fallDx: 26.75, fade: .35
+};
+// Sóng xung kích PJ_LH_BLADE_WAVE: rời lưỡi đao cách pivot `from`, bò sát đất.
+export const BLADE_WAVE = { id: 'PJ_LH_BLADE_WAVE', anim: 'loop', w: 40, h: 14, from: 36.5, speed: 260, range: 420 };
+// Bảo đánh bộ BOSS_HAU_NHAN_BAO (ô 64×64) lúc ngã ngựa: chỉ trúng đòn khi choáng.
+// Liên hoàn đao: nhát thứ k gây min(1 + floor((k − 1) / 2), comboMax).
+export const BOSS = { id: 'BOSS_HAU_NHAN_BAO', w: 26, h: 44, hp: 36, stun: 4, comboMax: 3, hintInterval: 3.5, defeatScore: 1500 };
+// Cutscene kết chương: Lê Hoàn đi vào đứng cách người chơi `kingDx`, cờ ở giữa.
+export const LH_CUTSCENE = { king: 'NPC_LE_HOAN_KING', flag: 'OB_LH_DAI_CO_VIET_FLAG', kingDx: 72, flagDx: 38, walk: 90, hold: 1.2, fallHold: .8 };
+// Phần thưởng màn 2 thành kỹ năng (LH-00 §3.4).
+export const SKILLS = {
+  BUFF_LH_CHI_KHI: { slot: null, damage: 1, icon: 'ICON_BUFF_LH_CHI_KHI' },
+  BUFF_LH_LUONG_THAO: { slot: null, interval: 20, icon: 'ICON_BUFF_LH_LUONG_THAO' },
+  SK_LH_TAM_LY: { slot: 'skill1', cooldown: 16, freeze: 3, icon: 'ICON_SK_LH_TAM_LY' }
+};
+// Câu thông báo trong trận: câu cắm cọc là LH-00 §5.1 nguyên văn; còn lại là câu kỹ
+// thuật duyệt 10/12/2026 (task card LH-L3 §6, Q5).
+export const BOSS_TEXT = {
+  stakes: 'Nước đang ròng. Mau cắm cọc chặn cửa sông trước khi thủy triều lên!',
+  tideRising: 'Nước triều sắp lên! Lên bờ hoặc xuống thuyền.',
+  needStakes: 'Chưa đủ 3 cọc. Nước lại ròng, cắm tiếp!',
+  ships: 'Thuyền Tống tới! Lái thuyền lùi về phía bờ, dụ chúng đi qua bãi cọc.',
+  impaled: count => `Thuyền Tống mắc cọc! (${count}/3)`,
+  lure: 'Hầu Nhân Bảo đuổi tới! Giả thua, chạy vào hẻm núi để dụ hắn.',
+  parry: 'Bảo gạt đòn! Đừng đánh thẳng, dụ hắn vào hẻm.',
+  ambush: 'Phục binh bắn tên! Hầu Nhân Bảo ngã ngựa — đánh liên tiếp!',
+  combo: count => `Liên hoàn đao ×${count}!`,
+  remount: 'Bảo lên ngựa lại! Dụ hắn vào hẻm lần nữa.',
+  waveHit: 'Bạn trúng sóng đao!',
+  horseHit: 'Bạn bị ngựa húc!',
+  noEnemy: 'Chưa có quân Tống để dùng mưu.'
 };
 
 // Câu hỏi chặn đường (điểm + luật ở engine):
@@ -253,7 +323,7 @@ export const OBSTACLE_TYPES = {};
 // Quyển Sách Tinh Hoa — sprite chương 2 (strip 4 ô 16×16 logic).
 export const ITEM = { sprite: 'ITEM_BT_TINH_HOA', fps: 8 };
 export const QUIZ_STELE_ID = 'PROP_TT_QUIZ_STELE';
-export const MAP_PROPS_IN_GAME = [ITEM.sprite, QUIZ_STELE_ID, TILES.water, TILES.flat, TIDE_POST.sprite];
+export const MAP_PROPS_IN_GAME = [ITEM.sprite, QUIZ_STELE_ID, TILES.water, TILES.flat, TIDE_POST.sprite, GORGE.cliff];
 
 // ---- Quân địch, hazard, đạn ----
 // PLACEHOLDER — lính sứ quân chương 8 EN_DBL_SQ_SPEARMAN, số đo chép từ
@@ -297,8 +367,13 @@ export const ENEMY_SPRITES = {
     attackMessage: 'Bạn bị thám báo Tống chém trúng!', contactMessage: 'Bạn va phải thám báo Tống!',
     defeatMessage: 'Đã hạ thám báo Tống.'
   },
-  // Màn 3: lính đấu trường đuổi khắp đấu trường (khung tạm — quân Tống).
-  arena: { ...SONG_ART, rules: { ...SONG_GUARD, speed: 70, aggroRange: CHUNK_W }, defeatMessage: 'Đã đánh bại lính Tống.' }
+  // Màn 3: Hầu Nhân Bảo (boss.js — enemy kind `bao`, đổi `art` khi lên/xuống ngựa).
+  baoHorse: {
+    id: HORSE.id, anims: { idle: 'gallop', gallop: 'gallop', turn: 'turn', slash: 'slash', parry: 'parry', panic: 'panic' }
+  },
+  bao: {
+    id: BOSS.id, anims: { idle: 'stunned', fall: 'fall', stunned: 'stunned', hurt: 'hurt', rise: 'rise', defeat: 'defeat' }
+  }
 };
 export const HAZARD_SPRITES = {
   // Đá lăn OB_BOULDER (chép cùng ID ở chương 8), số đo chép từ dinh-bo-linh/config.js.
@@ -335,6 +410,16 @@ export const HAZARD_SPRITES = {
     anims: { idle: 'idle', warn: 'warn', fall: 'fall', landed: 'landed' },
     springMessage: 'Đá trên vách đang rung!', hitMessage: 'Bạn bị đá lở rơi trúng!'
   },
+  // Màn 3 (LH-L3) — đống cọc, thuyền nhỏ, số chép từ ngo-quyen/config.js.
+  stakePile: { id: 'OB_NQ_STAKE_PILE', w: 30, h: 20, burdenSource: {}, anims: { idle: 'idle' } },
+  boat: {
+    id: 'OB_NQ_BOAT', w: 64, h: 16, ride: { top: 4, inset: 6 }, boat: { speed: 140, drag: 3 },
+    anims: { idle: 'idle', move: 'move' }
+  },
+  // Chiến thuyền Tống: hazard `prop` (không va chạm, không đứng lên được), boss.js lái.
+  warship: {
+    id: WARSHIP.id, w: 110, h: 28, anims: { idle: 'move', move: 'move', shoot: 'shoot', impale: 'impale', sink: 'sink' }
+  },
   // Gió chướng (NQ-ENGINE E3) FX_NQ_GUST (chép cùng ID chương 7, ô 256×96): vùng đẩy
   // rộng bằng ô FX, đẩy ngược (sang trái) cả lúc đang nhảy.
   gust: {
@@ -369,7 +454,9 @@ export const PROJECTILE_SPRITES = {
     id: 'PJ_CHAM_HOOK_SPEAR', anim: 'idle', w: 24, h: 4, speed: 300,
     pull: { dist: 64, time: .25 }, hitMessage: 'Bạn bị lao móc kéo về phía mép nước!'
   },
-  crossbowBolt: { id: 'PJ_CROSSBOW_BOLT', anim: 'idle', w: 12, h: 3, hitMessage: 'Bạn trúng tên nỏ!' }
+  crossbowBolt: { id: 'PJ_CROSSBOW_BOLT', anim: 'idle', w: 12, h: 3, hitMessage: 'Bạn trúng tên nỏ!' },
+  // Tên lửa chiến thuyền Tống màn 3 (PJ_FIRE_ARROW ô 24×8).
+  fireArrow: { id: 'PJ_FIRE_ARROW', anim: 'loop', w: 14, h: 4, speed: 240, hitMessage: 'Bạn trúng tên lửa!' }
 };
 const NPC_ANIMS = { idle: 'idle', talk: 'talk' };
 // NPC màn 2 (LH_ART_02). NPC_KHUONG_VIET_PHAP_THUAN: 2 thiền sư trong ô 96×48 (−12 / +12
@@ -384,7 +471,7 @@ export const NPC_SPRITES = {
 export const PICKUPS = { heal: { id: 'ITEM_LND_HEAL', anim: 'idle' } };
 
 // ---- Phần thưởng màn 2 (id khớp seed backend/migrations/015_le_hoan.sql) ----
-// Tên theo docs/SUTA_LH_TASK_00.md §3.4 (duyệt 30/11/2026); cơ chế ở LH-L3.
+// Tên theo docs/SUTA_LH_TASK_00.md §3.4 (duyệt 30/11/2026); tác dụng ở SKILLS (màn 3).
 export const REWARD_NAMES = {
   BUFF_LH_CHI_KHI: 'Gia Tăng Chí Khí',
   BUFF_LH_LUONG_THAO: 'Lương Thảo Dồi Dào',
@@ -412,5 +499,10 @@ export const TEXT = {
   // LH-L2: thủy triều cửa biển (Q6), lương thảo (LH-00 §5.1, nhặt bao đầu tiên).
   tideRising: 'Nước triều sắp lên! Mau lên cọc gỗ.',
   tideFalling: 'Nước triều đang rút.',
-  riceFirst: 'Lương thảo cho đại quân! Mang càng nhiều, trận đánh càng có sức.'
+  riceFirst: 'Lương thảo cho đại quân! Mang càng nhiều, trận đánh càng có sức.',
+  // LH-L3: cắm cọc (câu kỹ thuật dùng lại của chương 7; `stakePlanted` ở task card §6).
+  stakePicked: 'Đã vác cọc. Ra bãi bùn lúc nước ròng để cắm.',
+  stakePlanted: count => `Đã cắm cọc ${count}/6`,
+  stakeFlooded: 'Nước đang lớn, chưa cắm cọc được.',
+  burdenHint: 'Đang vác cọc: tới mốc trên bãi bùn rồi bấm Đánh để cắm.'
 };

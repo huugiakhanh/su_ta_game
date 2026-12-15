@@ -72,8 +72,12 @@ export function updateCamera(dt) {
   // Đấu trường: neo tâm người chơi (địch đến từ cả 2 phía); màn thường nhìn
   // xa phía trước. Cùng kẹp [0, worldWidth − VIEW_W].
   const targetCamera = LEVEL.arena ? p.x + p.w / 2 - VIEW_W / 2 : p.x - VIEW_W * .34;
-  const maxCamera = LEVEL.worldWidth - VIEW_W;
-  state.cameraX += (Math.max(0, Math.min(maxCamera, targetCamera)) - state.cameraX) * Math.min(1, dt * 6);
+  // Nhiều trận địa trong 1 đấu trường (LH-L3 E1): chương đặt `state.arenaBounds` thì
+  // camera chỉ chạy trong trận địa đang đánh, không lộ trận địa kia.
+  const bounds = state.arenaBounds;
+  const minCamera = bounds ? bounds.x0 : 0;
+  const maxCamera = (bounds ? bounds.x1 : LEVEL.worldWidth) - VIEW_W;
+  state.cameraX += (Math.max(minCamera, Math.min(maxCamera, targetCamera)) - state.cameraX) * Math.min(1, dt * 6);
   // Rượt đuổi (DBL-ENGINE E5): camera không lùi, mép trái bám theo kẻ đuổi; người
   // chơi không lùi ra khỏi mép trái khung.
   const chase = state.chase;

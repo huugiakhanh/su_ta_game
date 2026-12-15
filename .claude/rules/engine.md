@@ -122,6 +122,10 @@ Task card [SUTA_LH_TASK_L2_01.md](../../docs/SUTA_LH_TASK_L2_01.md), report [REP
 - **Đổi chân dung theo dòng thoại** (E3): `dialogues[id].lines[i]` là chuỗi hoặc `{ text, portrait }` (NPC đôi). Bước câu hỏi/giải thích/thưởng dùng chân dung mặc định của NPC.
 - **Vật phẩm phụ lấy ảnh sprite** (E4): `extraItems[kind].sprite` không phải prop map thì vẽ strip `anim` (mặc định `idle`) của manifest sprite (sprite phải có trong `LEVEL.sprites`); icon HUD lấy strip đầu. Prop map vẫn ưu tiên.
 
+## Bổ sung LH-L3 (chỉ bật khi chương khai báo)
+
+- **Nhiều trận địa trong 1 đấu trường** (E1): `state.arenaBounds = { x0, x1 }` (content trả về, chương đổi giữa trận) kẹp camera (`level-flow.js updateCamera`) và người chơi (`player.js`) trong trận địa đang đánh; không đặt = cả `worldWidth`. Chỉ có tác dụng ở màn `arena`.
+
 ## Khe kỹ năng
 
 Engine lo phần chung:

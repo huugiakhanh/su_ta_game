@@ -1,5 +1,5 @@
 {% extends "gameplay/base.html" %}
-{# Chương Lê Hoàn — dùng chung 3 màn. Khung chung ở gameplay/base.html. Chưa có khe kỹ năng (LH-L3).
+{# Chương Lê Hoàn — dùng chung 3 màn. Khung chung ở gameplay/base.html. Khe kỹ năng màn 3 (LH-L3).
    Huy hiệu thăng chức màn 1 (LH-L1) nằm trong hàng ô kỹ năng, level1.js bật/tắt. #}
 
 {% block chapter_css %}
@@ -16,11 +16,27 @@
         <div id="rankBadge" class="rank-badge" role="img" hidden>
           <img alt="" width="32" height="32">
         </div>
+        <div class="skill" data-skill="SK_LH_TAM_LY" hidden>
+          <img class="skill__icon" alt="Đánh Đòn Tâm Lý" width="64" height="64">
+          <i class="skill__cd"></i><span class="skill__time"></span><kbd class="skill__key">K</kbd>
+        </div>
+        <div class="skill skill--buff" data-skill="BUFF_LH_CHI_KHI" hidden>
+          <img class="skill__icon" alt="Gia Tăng Chí Khí" width="64" height="64">
+          <i class="skill__cd"></i><span class="skill__time"></span>
+        </div>
+        <div class="skill skill--buff" data-skill="BUFF_LH_LUONG_THAO" hidden>
+          <img class="skill__icon" alt="Lương Thảo Dồi Dào" width="64" height="64">
+          <i class="skill__cd"></i><span class="skill__time"></span>
+        </div>
 {% endblock %}
 
-{% block skill_controls %}{% endblock %}
+{% block skill_controls %}
+          <button class="control control--skill control--skill-1" data-control="skill1" data-skill="SK_LH_TAM_LY" aria-label="Đánh Đòn Tâm Lý" hidden><img class="control__icon" alt="" hidden><span class="control__label">MƯU</span></button>
+{% endblock %}
 
-{% block skill_help %}{% endblock %}
+{% block skill_help %}
+      <span data-skill="SK_LH_TAM_LY" hidden><kbd>K</kbd> Đánh Đòn Tâm Lý</span>
+{% endblock %}
 
 {% block chapter_script %}
   <script type="module" src="{{ url_for('static', filename='js/levels/le-hoan/main.js') }}"></script>

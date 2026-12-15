@@ -1,6 +1,6 @@
 // Thoại chương Lê Hoàn. Nội dung đã duyệt 30/11/2026 (docs/SUTA_LH_TASK_00.md
 // §4–5) là Source of Truth, chép NGUYÊN VĂN, không tự sửa. Thoại dẫn + thăng chức
-// màn 1 (LH-L1), 3 NPC màn 2 (LH-L2); cutscene màn 3 đưa vào ở LH-L3.
+// màn 1 (LH-L1), 3 NPC màn 2 (LH-L2), cutscene màn 3 (LH-L3).
 
 // Màn 2 — 3 NPC (LH-00 §4.1–4.3, duyệt nguyên văn 30/11/2026; LH-L2 Q4, Q7 duyệt
 // 09/12/2026): đáp án đúng đứng đầu (engine tự xáo khi hiện). Bỏ các ghi chú trong
@@ -98,6 +98,22 @@ export const STORY_LH_RANKS = [
 ];
 // Tên bậc cho `title`/`aria-label` của huy hiệu HUD.
 export const RANK_NAMES = ['Thuộc tướng của Đinh Liễn', 'Chỉ huy 1.000 quân', 'Thập đạo tướng quân'];
+
+// Màn 3 — 3 câu cutscene LH-00 §5.2. Lời kể ngôi thứ ba: khung "Sử chép", không chân
+// dung (LH-L3 Q4). Câu 1 sau trận Bạch Đằng, câu 2–3 khi kết trận Chi Lăng.
+export const STORY_LH_BACH_DANG = {
+  memorial: false,
+  name: 'Sử chép',
+  lines: ['Thủy quân Tống bị chặn ở cửa sông, không tiến sâu được.']
+};
+export const STORY_LH_VICTORY = {
+  memorial: false,
+  name: 'Sử chép',
+  lines: [
+    'Ở Chi Lăng, quân ta giả thua, dụ Hầu Nhân Bảo vào trận mai phục. Hầu Nhân Bảo tử trận, quân Tống tan vỡ.',
+    'Năm 981, Lê Hoàn đánh tan quân Tống, giữ vững nền độc lập của Đại Cồ Việt.'
+  ]
+};
 
 // Panel kết chương (LH-00 §5.3, duyệt 30/11/2026).
 export const CHAPTER_END = {

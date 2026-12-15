@@ -1,11 +1,11 @@
 // Định nghĩa chương Lê Hoàn (chương 9) cho engine màn chơi. Hợp đồng các
-// trường: engine/chapter.js. Màn 1 (LH-L1), màn 2 (LH-L2) thật; màn 3 còn khung
-// LH-SKELETON (PLACEHOLDER) — LH-L3 thay nội dung.
+// trường: engine/chapter.js. Màn 1 (LH-L1), màn 2 (LH-L2), màn 3 (LH-L3).
 
 import { CHUNK_W } from '../../engine/config.js';
 import {
   SPRITE_ROOT, SPRITE_MANIFEST_FILE, MAP_ROOT, MAP_MANIFEST_FILE, BORROWED_MAPS, TILES, FAR_HILLS, PORTRAITS, LEVEL_SPRITES, LEVEL_URLS,
-  LEVEL1_CHUNKS, LEVEL1_ZONES, LEVEL1_FINISH_X, LEVEL2_CHUNKS, LEVEL2_ZONES, LEVEL2_FINISH_X, ARENA, LEVEL3_ZONES,
+  LEVEL1_CHUNKS, LEVEL1_ZONES, LEVEL1_FINISH_X, LEVEL2_CHUNKS, LEVEL2_ZONES, LEVEL2_FINISH_X, LEVEL3_CHUNKS, LEVEL3_ZONES,
+  LEVEL3_START_X, LEVEL3_TIDE, STAKES, BURDEN_ANIMS,
   OBSTACLE_TYPES, QUIZ_STELE_ID, MAP_PROPS_IN_GAME, HAZARD_SPRITES, ENEMY_SPRITES, PROJECTILE_SPRITES, NPC_SPRITES,
   ITEM, PICKUPS, REWARD_NAMES, TEXT, GUIDE_LOCAL_X, LEVEL2_TIDE, EXTRA_ITEMS
 } from './config.js';
@@ -14,7 +14,16 @@ import { NPC_DIALOGUES, CHAPTER_END, STORY_LH_INTRO } from './dialogue-data.js';
 import { SFX, MUSIC, MUSIC_FILES } from './audio-data.js';
 import { level1Content, level1Events, updateFinale, level1StateFields, LEVEL1_DRAW } from './level1.js';
 import { level2Content, level2Events, level2StateFields, onCallHelp, LEVEL2_DRAW } from './level2.js';
-import { level3Content, updateArena } from './level3.js';
+import { level3Content } from './level3.js';
+import { updateBattle, updateCutscene, updateBossHud, ENEMY_KINDS } from './boss.js';
+import { LH_SKILLS } from './skills.js';
+import { LEVEL3_DRAW } from './render-extras.js';
+
+// Gộp lớp vẽ của 3 màn: trùng tên lớp thì vẽ lần lượt (lớp của màn khác tự thoát).
+function mergeLayers(...layers) {
+  const names = new Set(layers.flatMap(Object.keys));
+  return Object.fromEntries([...names].map(name => [name, time => layers.forEach(layer => layer[name]?.(time))]));
+}
 
 export const LE_HOAN = {
   id: 9,
@@ -50,7 +59,13 @@ export const LE_HOAN = {
   stateFields: () => ({ ...level1StateFields(), ...level2StateFields() }),
   // Lớp vẽ: Lê Hoàn chờ trước đích (màn 1), bồ câu thám báo (màn 2). Thám báo gọi viện
   // -> chương sinh lính giáo Tống sau lưng người chơi (LH-L2 E1).
-  hooks: { draw: { ...LEVEL1_DRAW, ...LEVEL2_DRAW }, onCallHelp },
+  // Màn 3 (LH-L3): lớp vẽ trận + ô boss trên HUD.
+  hooks: { draw: mergeLayers(LEVEL1_DRAW, LEVEL2_DRAW, LEVEL3_DRAW), onCallHelp, updateHud: updateBossHud },
+  // Màn 3: Hầu Nhân Bảo, kỹ năng từ phần thưởng màn 2, cắm cọc (NQ-ENGINE E5).
+  enemyKinds: ENEMY_KINDS,
+  skills: LH_SKILLS,
+  stakes: STAKES,
+  burdenAnims: BURDEN_ANIMS,
   // Tên màn + câu mô tả màn 1: LH-00 §5.1 (duyệt 30/11/2026).
   levels: {
     1: {
@@ -84,11 +99,15 @@ export const LE_HOAN = {
     },
     3: {
       id: 3, title: 'Màn 3: Phá Tống', url: LEVEL_URLS[3],
-      chunks: 1, worldWidth: ARENA.width, zones: LEVEL3_ZONES, finishX: ARENA.width, arena: true,
-      playerStartX: ARENA.playerStartX, gate: null,
+      chunks: LEVEL3_CHUNKS, worldWidth: CHUNK_W * LEVEL3_CHUNKS, zones: LEVEL3_ZONES, finishX: CHUNK_W * LEVEL3_CHUNKS,
+      arena: true, playerStartX: LEVEL3_START_X, gate: null,
       sprites: LEVEL_SPRITES[3],
+      // Layout thử: ?layout=ships, ?layout=chilang (level3.js; thêm ?debug=1 để đủ phần thưởng).
       content: level3Content,
-      update: updateArena,
+      update: updateBattle,
+      cutscene: updateCutscene,
+      tide: LEVEL3_TIDE,
+      skills: true,
       introMessage: 'Màn 3: Phá Tống',
       summary: state => `Bạn đạt ${state.score} điểm.`
     }

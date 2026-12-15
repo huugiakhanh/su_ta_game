@@ -746,9 +746,12 @@ export function updatePlayerControl(dt) {
   if (p.pull) limitPull(p, dt);
   p.x += p.vx * dt;
   p.y += p.vy * dt;
-  // Đấu trường: tường vô hình ở 0 và worldWidth.
-  if (LEVEL.arena) p.x = Math.max(0, Math.min(LEVEL.worldWidth - p.w, p.x));
-  else p.x = Math.max(12, Math.min(state.finishX + 96, p.x));
+  // Đấu trường: tường vô hình ở 0 và worldWidth, hoặc 2 đầu trận địa đang đánh
+  // (`state.arenaBounds` — LH-L3 E1).
+  if (LEVEL.arena) {
+    const bounds = state.arenaBounds;
+    p.x = Math.max(bounds ? bounds.x0 : 0, Math.min((bounds ? bounds.x1 : LEVEL.worldWidth) - p.w, p.x));
+  } else p.x = Math.max(12, Math.min(state.finishX + 96, p.x));
   // Đã rơi xuống dưới mặt đất trong hố: kẹp giữa 2 vách hố (không đi xuyên
   // vào lòng đất) tới khi rơi hết và respawnAfterFall().
   if (previousBottom > GROUND_Y + GROUND_SNAP_DISTANCE) {

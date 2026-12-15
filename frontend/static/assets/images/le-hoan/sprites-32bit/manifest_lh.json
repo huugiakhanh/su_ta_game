@@ -415,536 +415,1060 @@
           "hit_frame": null
         }
       ]
+    },
+    {
+      "id": "NPC_PHAM_CU_LUONG",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_PHAM_CU_LUONG/npc_pham_cu_luong_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "talk",
+          "file": "npc/NPC_PHAM_CU_LUONG/npc_pham_cu_luong_talk.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B1"
+    },
+    {
+      "id": "NPC_DUONG_VAN_NGA",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_DUONG_VAN_NGA/npc_duong_van_nga_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "talk",
+          "file": "npc/NPC_DUONG_VAN_NGA/npc_duong_van_nga_talk.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B1"
+    },
+    {
+      "id": "NPC_KHUONG_VIET_PHAP_THUAN",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 96,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_KHUONG_VIET_PHAP_THUAN/npc_khuong_viet_phap_thuan_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "talk",
+          "file": "npc/NPC_KHUONG_VIET_PHAP_THUAN/npc_khuong_viet_phap_thuan_talk.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B1"
+    },
+    {
+      "id": "EN_SONG_SPEARMAN",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_SONG_SPEARMAN/en_song_spearman_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "walk",
+          "file": "enemy/EN_SONG_SPEARMAN/en_song_spearman_walk.png",
+          "frames": 8,
+          "fps": 11,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "attack_01",
+          "file": "enemy/EN_SONG_SPEARMAN/en_song_spearman_attack_01.png",
+          "frames": 9,
+          "fps": 18,
+          "loop": false,
+          "hit_frame": 4,
+          "frame_w": 128
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_SONG_SPEARMAN/en_song_spearman_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "death",
+          "file": "enemy/EN_SONG_SPEARMAN/en_song_spearman_death.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02R"
+    },
+    {
+      "id": "EN_CHAM_MARINE",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_CHAM_MARINE/en_cham_marine_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "throw",
+          "file": "enemy/EN_CHAM_MARINE/en_cham_marine_throw.png",
+          "frames": 8,
+          "fps": 16,
+          "loop": false,
+          "hit_frame": 5
+        },
+        {
+          "name": "dive",
+          "file": "enemy/EN_CHAM_MARINE/en_cham_marine_dive.png",
+          "frames": 3,
+          "fps": 10,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_CHAM_MARINE/en_cham_marine_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "death",
+          "file": "enemy/EN_CHAM_MARINE/en_cham_marine_death.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B1"
+    },
+    {
+      "id": "EN_SONG_SCOUT",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_SONG_SCOUT/en_song_scout_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "walk",
+          "file": "enemy/EN_SONG_SCOUT/en_song_scout_walk.png",
+          "frames": 8,
+          "fps": 11,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "attack_01",
+          "file": "enemy/EN_SONG_SCOUT/en_song_scout_attack_01.png",
+          "frames": 6,
+          "fps": 14,
+          "loop": false,
+          "hit_frame": 3,
+          "frame_w": 80
+        },
+        {
+          "name": "signal",
+          "file": "enemy/EN_SONG_SCOUT/en_song_scout_signal.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_SONG_SCOUT/en_song_scout_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "death",
+          "file": "enemy/EN_SONG_SCOUT/en_song_scout_death.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02R"
+    },
+    {
+      "id": "PORTRAIT_PHAM_CU_LUONG",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_PHAM_CU_LUONG/portrait_pham_cu_luong_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
+    },
+    {
+      "id": "PORTRAIT_DUONG_VAN_NGA",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_DUONG_VAN_NGA/portrait_duong_van_nga_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
+    },
+    {
+      "id": "PORTRAIT_KHUONG_VIET",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_KHUONG_VIET/portrait_khuong_viet_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
+    },
+    {
+      "id": "PORTRAIT_PHAP_THUAN",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_PHAP_THUAN/portrait_phap_thuan_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
+    },
+    {
+      "id": "ICON_BUFF_LH_CHI_KHI",
+      "category": "icon",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "icon/ICON_BUFF_LH_CHI_KHI/icon_buff_lh_chi_khi_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
+    },
+    {
+      "id": "ICON_BUFF_LH_LUONG_THAO",
+      "category": "icon",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "icon/ICON_BUFF_LH_LUONG_THAO/icon_buff_lh_luong_thao_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
+    },
+    {
+      "id": "ICON_SK_LH_TAM_LY",
+      "category": "icon",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "icon/ICON_SK_LH_TAM_LY/icon_sk_lh_tam_ly_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
+    },
+    {
+      "id": "PJ_CHAM_HOOK_SPEAR",
+      "category": "projectile",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 8,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "projectile/PJ_CHAM_HOOK_SPEAR/pj_cham_hook_spear_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
+    },
+    {
+      "id": "FX_SONG_PIGEON",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "fly",
+          "file": "fx/FX_SONG_PIGEON/fx_song_pigeon_fly.png",
+          "frames": 4,
+          "fps": 10,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
+    },
+    {
+      "id": "ITEM_LH_RICE_BAG",
+      "category": "item",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "item/ITEM_LH_RICE_BAG/item_lh_rice_bag_idle.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
+    },
+    {
+      "id": "TR_LH_ROCKFALL",
+      "category": "trap",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 24,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "trap/TR_LH_ROCKFALL/tr_lh_rockfall_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "warn",
+          "file": "trap/TR_LH_ROCKFALL/tr_lh_rockfall_warn.png",
+          "frames": 4,
+          "fps": 16,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "fall",
+          "file": "trap/TR_LH_ROCKFALL/tr_lh_rockfall_fall.png",
+          "frames": 2,
+          "fps": 12,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "landed",
+          "file": "trap/TR_LH_ROCKFALL/tr_lh_rockfall_landed.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
+    },
+    {
+      "id": "BOSS_HAU_NHAN_BAO_HORSE",
+      "category": "boss",
+      "priority": "P0",
+      "frame_w": 128,
+      "frame_h": 96,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "gallop",
+          "file": "boss/BOSS_HAU_NHAN_BAO_HORSE/boss_hau_nhan_bao_horse_gallop.png",
+          "frames": 8,
+          "fps": 18,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "turn",
+          "file": "boss/BOSS_HAU_NHAN_BAO_HORSE/boss_hau_nhan_bao_horse_turn.png",
+          "frames": 6,
+          "fps": 14,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "slash",
+          "file": "boss/BOSS_HAU_NHAN_BAO_HORSE/boss_hau_nhan_bao_horse_slash.png",
+          "frames": 8,
+          "fps": 14,
+          "loop": false,
+          "hit_frame": 5
+        },
+        {
+          "name": "parry",
+          "file": "boss/BOSS_HAU_NHAN_BAO_HORSE/boss_hau_nhan_bao_horse_parry.png",
+          "frames": 4,
+          "fps": 20,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "panic",
+          "file": "boss/BOSS_HAU_NHAN_BAO_HORSE/boss_hau_nhan_bao_horse_panic.png",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C1/C2"
+    },
+    {
+      "id": "BOSS_HAU_NHAN_BAO",
+      "category": "boss",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "stunned",
+          "file": "boss/BOSS_HAU_NHAN_BAO/boss_hau_nhan_bao_stunned.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "fall",
+          "file": "boss/BOSS_HAU_NHAN_BAO/boss_hau_nhan_bao_fall.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "hurt",
+          "file": "boss/BOSS_HAU_NHAN_BAO/boss_hau_nhan_bao_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "rise",
+          "file": "boss/BOSS_HAU_NHAN_BAO/boss_hau_nhan_bao_rise.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "defeat",
+          "file": "boss/BOSS_HAU_NHAN_BAO/boss_hau_nhan_bao_defeat.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C1/C2"
+    },
+    {
+      "id": "OB_SONG_WARSHIP",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 128,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "move",
+          "file": "obstacle/OB_SONG_WARSHIP/ob_song_warship_move.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "shoot",
+          "file": "obstacle/OB_SONG_WARSHIP/ob_song_warship_shoot.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": 4
+        },
+        {
+          "name": "impale",
+          "file": "obstacle/OB_SONG_WARSHIP/ob_song_warship_impale.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "sink",
+          "file": "obstacle/OB_SONG_WARSHIP/ob_song_warship_sink.png",
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C1/C2"
+    },
+    {
+      "id": "NPC_LE_HOAN_KING",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_LE_HOAN_KING/npc_le_hoan_king_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "walk",
+          "file": "npc/NPC_LE_HOAN_KING/npc_le_hoan_king_walk.png",
+          "frames": 8,
+          "fps": 11,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "victory",
+          "file": "npc/NPC_LE_HOAN_KING/npc_le_hoan_king_victory.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C1/C2"
+    },
+    {
+      "id": "PORTRAIT_HAU_NHAN_BAO",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_HAU_NHAN_BAO/portrait_hau_nhan_bao_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2"
+    },
+    {
+      "id": "PORTRAIT_LE_HOAN_KING",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_LE_HOAN_KING/portrait_le_hoan_king_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2"
+    },
+    {
+      "id": "OB_LH_DAI_CO_VIET_FLAG",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "raise",
+          "file": "obstacle/OB_LH_DAI_CO_VIET_FLAG/ob_lh_dai_co_viet_flag_raise.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "wave",
+          "file": "obstacle/OB_LH_DAI_CO_VIET_FLAG/ob_lh_dai_co_viet_flag_wave.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2"
+    },
+    {
+      "id": "PJ_LH_BLADE_WAVE",
+      "category": "projectile",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 24,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "loop",
+          "file": "projectile/PJ_LH_BLADE_WAVE/pj_lh_blade_wave_loop.png",
+          "frames": 6,
+          "fps": 16,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2"
+    },
+    {
+      "id": "FX_LH_ARROW_RAIN",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 96,
+      "frame_h": 96,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "fall",
+          "file": "fx/FX_LH_ARROW_RAIN/fx_lh_arrow_rain_fall.png",
+          "frames": 6,
+          "fps": 14,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2"
+    },
+    {
+      "id": "OB_NQ_BOAT",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 24,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "obstacle/OB_NQ_BOAT/ob_nq_boat_idle.png",
+          "frames": 6,
+          "fps": 6,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "move",
+          "file": "obstacle/OB_NQ_BOAT/ob_nq_boat_move.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2"
+    },
+    {
+      "id": "OB_NQ_STAKE_PILE",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 24,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "obstacle/OB_NQ_STAKE_PILE/ob_nq_stake_pile_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2"
+    },
+    {
+      "id": "OB_NQ_STAKE_SPOT",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "spot",
+          "file": "obstacle/OB_NQ_STAKE_SPOT/ob_nq_stake_spot_spot.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "planted",
+          "file": "obstacle/OB_NQ_STAKE_SPOT/ob_nq_stake_spot_planted.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2"
+    },
+    {
+      "id": "OB_NQ_HIDDEN_STAKE",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 24,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "obstacle/OB_NQ_HIDDEN_STAKE/ob_nq_hidden_stake_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2"
+    },
+    {
+      "id": "PJ_FIRE_ARROW",
+      "category": "projectile",
+      "priority": "P1",
+      "frame_w": 24,
+      "frame_h": 8,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "loop",
+          "file": "projectile/PJ_FIRE_ARROW/pj_fire_arrow_loop.png",
+          "frames": 6,
+          "fps": 24,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2"
+    },
+    {
+      "id": "FX_NQ_SPLASH",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 24,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "burst",
+          "file": "fx/FX_NQ_SPLASH/fx_nq_splash_burst.png",
+          "frames": 6,
+          "fps": 14,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2"
+    },
+    {
+      "id": "FX_NQ_WOOD_SPLINTER",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "burst",
+          "file": "fx/FX_NQ_WOOD_SPLINTER/fx_nq_wood_splinter_burst.png",
+          "frames": 6,
+          "fps": 16,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2"
+    },
+    {
+      "id": "FX_BT_STUN",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "loop",
+          "file": "fx/FX_BT_STUN/fx_bt_stun_loop.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2",
+      "source_chapter": "ba-trieu"
+    },
+    {
+      "id": "FX_BT_ARMOR_SPARK",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "impact",
+          "file": "fx/FX_BT_ARMOR_SPARK/fx_bt_armor_spark_impact.png",
+          "frames": 4,
+          "fps": 20,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2",
+      "source_chapter": "ba-trieu"
     }
-  ,
-{
-  "id": "NPC_PHAM_CU_LUONG",
-  "category": "npc",
-  "priority": "P0",
-  "frame_w": 48,
-  "frame_h": 48,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "npc/NPC_PHAM_CU_LUONG/npc_pham_cu_luong_idle.png",
-      "frames": 6,
-      "fps": 9,
-      "loop": true,
-      "hit_frame": null
-    },
-    {
-      "name": "talk",
-      "file": "npc/NPC_PHAM_CU_LUONG/npc_pham_cu_luong_talk.png",
-      "frames": 4,
-      "fps": 8,
-      "loop": true,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B1"
-},
-{
-  "id": "NPC_DUONG_VAN_NGA",
-  "category": "npc",
-  "priority": "P0",
-  "frame_w": 48,
-  "frame_h": 48,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "npc/NPC_DUONG_VAN_NGA/npc_duong_van_nga_idle.png",
-      "frames": 6,
-      "fps": 9,
-      "loop": true,
-      "hit_frame": null
-    },
-    {
-      "name": "talk",
-      "file": "npc/NPC_DUONG_VAN_NGA/npc_duong_van_nga_talk.png",
-      "frames": 4,
-      "fps": 8,
-      "loop": true,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B1"
-},
-{
-  "id": "NPC_KHUONG_VIET_PHAP_THUAN",
-  "category": "npc",
-  "priority": "P0",
-  "frame_w": 96,
-  "frame_h": 48,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "npc/NPC_KHUONG_VIET_PHAP_THUAN/npc_khuong_viet_phap_thuan_idle.png",
-      "frames": 6,
-      "fps": 9,
-      "loop": true,
-      "hit_frame": null
-    },
-    {
-      "name": "talk",
-      "file": "npc/NPC_KHUONG_VIET_PHAP_THUAN/npc_khuong_viet_phap_thuan_talk.png",
-      "frames": 4,
-      "fps": 8,
-      "loop": true,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B1"
-},
-{
-  "id": "EN_SONG_SPEARMAN",
-  "category": "enemy",
-  "priority": "P0",
-  "frame_w": 48,
-  "frame_h": 48,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "enemy/EN_SONG_SPEARMAN/en_song_spearman_idle.png",
-      "frames": 6,
-      "fps": 9,
-      "loop": true,
-      "hit_frame": null
-    },
-    {
-      "name": "walk",
-      "file": "enemy/EN_SONG_SPEARMAN/en_song_spearman_walk.png",
-      "frames": 8,
-      "fps": 11,
-      "loop": true,
-      "hit_frame": null
-    },
-    {
-      "name": "attack_01",
-      "file": "enemy/EN_SONG_SPEARMAN/en_song_spearman_attack_01.png",
-      "frames": 9,
-      "fps": 18,
-      "loop": false,
-      "hit_frame": 4,
-      "frame_w": 128
-    },
-    {
-      "name": "hurt",
-      "file": "enemy/EN_SONG_SPEARMAN/en_song_spearman_hurt.png",
-      "frames": 3,
-      "fps": 12,
-      "loop": false,
-      "hit_frame": null
-    },
-    {
-      "name": "death",
-      "file": "enemy/EN_SONG_SPEARMAN/en_song_spearman_death.png",
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02R"
-},
-{
-  "id": "EN_CHAM_MARINE",
-  "category": "enemy",
-  "priority": "P0",
-  "frame_w": 48,
-  "frame_h": 48,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "enemy/EN_CHAM_MARINE/en_cham_marine_idle.png",
-      "frames": 6,
-      "fps": 8,
-      "loop": true,
-      "hit_frame": null
-    },
-    {
-      "name": "throw",
-      "file": "enemy/EN_CHAM_MARINE/en_cham_marine_throw.png",
-      "frames": 8,
-      "fps": 16,
-      "loop": false,
-      "hit_frame": 5
-    },
-    {
-      "name": "dive",
-      "file": "enemy/EN_CHAM_MARINE/en_cham_marine_dive.png",
-      "frames": 3,
-      "fps": 10,
-      "loop": false,
-      "hit_frame": null
-    },
-    {
-      "name": "hurt",
-      "file": "enemy/EN_CHAM_MARINE/en_cham_marine_hurt.png",
-      "frames": 3,
-      "fps": 12,
-      "loop": false,
-      "hit_frame": null
-    },
-    {
-      "name": "death",
-      "file": "enemy/EN_CHAM_MARINE/en_cham_marine_death.png",
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B1"
-}
-,
-{
-  "id": "EN_SONG_SCOUT",
-  "category": "enemy",
-  "priority": "P0",
-  "frame_w": 48,
-  "frame_h": 48,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "enemy/EN_SONG_SCOUT/en_song_scout_idle.png",
-      "frames": 6,
-      "fps": 9,
-      "loop": true,
-      "hit_frame": null
-    },
-    {
-      "name": "walk",
-      "file": "enemy/EN_SONG_SCOUT/en_song_scout_walk.png",
-      "frames": 8,
-      "fps": 11,
-      "loop": true,
-      "hit_frame": null
-    },
-    {
-      "name": "attack_01",
-      "file": "enemy/EN_SONG_SCOUT/en_song_scout_attack_01.png",
-      "frames": 6,
-      "fps": 14,
-      "loop": false,
-      "hit_frame": 3,
-      "frame_w": 80
-    },
-    {
-      "name": "signal",
-      "file": "enemy/EN_SONG_SCOUT/en_song_scout_signal.png",
-      "frames": 6,
-      "fps": 8,
-      "loop": false,
-      "hit_frame": null
-    },
-    {
-      "name": "hurt",
-      "file": "enemy/EN_SONG_SCOUT/en_song_scout_hurt.png",
-      "frames": 3,
-      "fps": 12,
-      "loop": false,
-      "hit_frame": null
-    },
-    {
-      "name": "death",
-      "file": "enemy/EN_SONG_SCOUT/en_song_scout_death.png",
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02R"
-},
-{
-  "id": "PORTRAIT_PHAM_CU_LUONG",
-  "category": "portrait",
-  "priority": "P0",
-  "frame_w": 64,
-  "frame_h": 64,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "portrait/PORTRAIT_PHAM_CU_LUONG/portrait_pham_cu_luong_idle.png",
-      "frames": 1,
-      "fps": null,
-      "loop": false,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
-},
-{
-  "id": "PORTRAIT_DUONG_VAN_NGA",
-  "category": "portrait",
-  "priority": "P0",
-  "frame_w": 64,
-  "frame_h": 64,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "portrait/PORTRAIT_DUONG_VAN_NGA/portrait_duong_van_nga_idle.png",
-      "frames": 1,
-      "fps": null,
-      "loop": false,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
-},
-{
-  "id": "PORTRAIT_KHUONG_VIET",
-  "category": "portrait",
-  "priority": "P0",
-  "frame_w": 64,
-  "frame_h": 64,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "portrait/PORTRAIT_KHUONG_VIET/portrait_khuong_viet_idle.png",
-      "frames": 1,
-      "fps": null,
-      "loop": false,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
-},
-{
-  "id": "PORTRAIT_PHAP_THUAN",
-  "category": "portrait",
-  "priority": "P0",
-  "frame_w": 64,
-  "frame_h": 64,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "portrait/PORTRAIT_PHAP_THUAN/portrait_phap_thuan_idle.png",
-      "frames": 1,
-      "fps": null,
-      "loop": false,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
-},
-{
-  "id": "ICON_BUFF_LH_CHI_KHI",
-  "category": "icon",
-  "priority": "P0",
-  "frame_w": 32,
-  "frame_h": 32,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "icon/ICON_BUFF_LH_CHI_KHI/icon_buff_lh_chi_khi_idle.png",
-      "frames": 1,
-      "fps": null,
-      "loop": false,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
-},
-{
-  "id": "ICON_BUFF_LH_LUONG_THAO",
-  "category": "icon",
-  "priority": "P0",
-  "frame_w": 32,
-  "frame_h": 32,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "icon/ICON_BUFF_LH_LUONG_THAO/icon_buff_lh_luong_thao_idle.png",
-      "frames": 1,
-      "fps": null,
-      "loop": false,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
-},
-{
-  "id": "ICON_SK_LH_TAM_LY",
-  "category": "icon",
-  "priority": "P0",
-  "frame_w": 32,
-  "frame_h": 32,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "icon/ICON_SK_LH_TAM_LY/icon_sk_lh_tam_ly_idle.png",
-      "frames": 1,
-      "fps": null,
-      "loop": false,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
-},
-{
-  "id": "PJ_CHAM_HOOK_SPEAR",
-  "category": "projectile",
-  "priority": "P0",
-  "frame_w": 32,
-  "frame_h": 8,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "projectile/PJ_CHAM_HOOK_SPEAR/pj_cham_hook_spear_idle.png",
-      "frames": 1,
-      "fps": null,
-      "loop": false,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
-},
-{
-  "id": "FX_SONG_PIGEON",
-  "category": "fx",
-  "priority": "P0",
-  "frame_w": 16,
-  "frame_h": 16,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "fly",
-      "file": "fx/FX_SONG_PIGEON/fx_song_pigeon_fly.png",
-      "frames": 4,
-      "fps": 10,
-      "loop": true,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
-},
-{
-  "id": "ITEM_LH_RICE_BAG",
-  "category": "item",
-  "priority": "P0",
-  "frame_w": 16,
-  "frame_h": 16,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "item/ITEM_LH_RICE_BAG/item_lh_rice_bag_idle.png",
-      "frames": 4,
-      "fps": 8,
-      "loop": true,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
-},
-{
-  "id": "TR_LH_ROCKFALL",
-  "category": "trap",
-  "priority": "P0",
-  "frame_w": 48,
-  "frame_h": 24,
-  "density": 4,
-  "pivot": "bottom-center",
-  "facing": "right",
-  "status": "IN_GAME",
-  "animations": [
-    {
-      "name": "idle",
-      "file": "trap/TR_LH_ROCKFALL/tr_lh_rockfall_idle.png",
-      "frames": 1,
-      "fps": null,
-      "loop": false,
-      "hit_frame": null
-    },
-    {
-      "name": "warn",
-      "file": "trap/TR_LH_ROCKFALL/tr_lh_rockfall_warn.png",
-      "frames": 4,
-      "fps": 16,
-      "loop": true,
-      "hit_frame": null
-    },
-    {
-      "name": "fall",
-      "file": "trap/TR_LH_ROCKFALL/tr_lh_rockfall_fall.png",
-      "frames": 2,
-      "fps": 12,
-      "loop": true,
-      "hit_frame": null
-    },
-    {
-      "name": "landed",
-      "file": "trap/TR_LH_ROCKFALL/tr_lh_rockfall_landed.png",
-      "frames": 1,
-      "fps": null,
-      "loop": false,
-      "hit_frame": null
-    }
-  ],
-  "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
-}
-]
+  ]
 }
