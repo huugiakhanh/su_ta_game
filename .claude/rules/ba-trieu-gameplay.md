@@ -7,7 +7,7 @@ paths:
 
 # Màn chơi chương Bà Triệu (chương 2)
 
-Kế hoạch + quyết định đã chốt: [docs/SUTA_BT_TASK_00.md](../../docs/SUTA_BT_TASK_00.md). Lộ trình: BT-ENGINE A (xong) → **BT-SKELETON (khung, xong)** → BT-ENGINE B → BT-L1/L2/L3. Cấu trúc theo mẫu chương Trưng Trắc (rule `trung-trac-gameplay.md`); cơ chế chung ở engine (rule `engine.md`).
+Kế hoạch + quyết định đã chốt: `SUTA_BT_TASK_00` (task card, report không có link thì đã xoá khỏi `docs/` — tra lịch sử git). Lộ trình: BT-ENGINE A (xong) → **BT-SKELETON (khung, xong)** → BT-ENGINE B → BT-L1/L2/L3. Cấu trúc theo mẫu chương Trưng Trắc (rule `trung-trac-gameplay.md`); cơ chế chung ở engine (rule `engine.md`).
 
 ## Trạng thái: 3 màn chơi được (BT-L1, BT-L2, BT-L3); asset BT_ART_01–03
 

@@ -81,7 +81,7 @@ Engine ở `frontend/static/js/engine/` chạy **mọi chương**. Phần riêng
 
 ## Cơ chế DBL-ENGINE (chỉ bật khi chương khai báo)
 
-Task card [SUTA_DBL_TASK_ENGINE_01.md](../../docs/SUTA_DBL_TASK_ENGINE_01.md), report [REPORT_DBL-ENGINE.md](../../docs/REPORT_DBL-ENGINE.md).
+Task card + report đã xoá khỏi `docs/`, tra lịch sử git.
 
 - **Khiên lá + thu phục thrower** (E1):
   - Nhặt: `content.gear` (`makeGear('shield', …)`, vẽ theo `CHAPTER.gear[kind]`) → `p.shield`.

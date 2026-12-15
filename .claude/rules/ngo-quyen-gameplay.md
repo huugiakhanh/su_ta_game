@@ -7,7 +7,7 @@ paths:
 
 # Màn chơi chương Ngô Quyền (chương 7)
 
-Kế hoạch + quyết định đã chốt: [docs/SUTA_NQ_TASK_00.md](../../docs/SUTA_NQ_TASK_00.md) (duyệt hết 11/11/2026). Lộ trình: NQ-SKELETON (xong, [task card](../../docs/SUTA_NQ_TASK_SKELETON_01.md), [report](../../docs/REPORT_NQ-SKELETON.md)) → NQ-ENGINE (xong, [task card](../../docs/SUTA_NQ_TASK_ENGINE_01.md), [report](../../docs/REPORT_NQ-ENGINE.md): thuyền lái, thủy triều + bãi triều, gió ngược, xoáy nước, cắm cọc + cột `stakes`, đạn choáng — rule `engine.md` mục NQ-ENGINE) → `NQ_ART_01` + NQ-L1 (xong 12/11, [task card](../../docs/SUTA_NQ_TASK_L1_01.md), [report](../../docs/REPORT_NQ-L1.md), người dùng chơi thử ổn) → `NQ_ART_02` + NQ-L2 (xong 12/11, [task card](../../docs/SUTA_NQ_TASK_L2_01.md), [report](../../docs/REPORT_NQ-L2.md), người dùng chơi thử ổn) → `NQ_ART_03` + NQ-L3 (xong code 12/11, [task card](../../docs/SUTA_NQ_TASK_L3_01.md), [report](../../docs/REPORT_NQ-L3.md), chờ người dùng chơi thử). Cấu trúc theo mẫu chương Phùng Hưng (rule `phung-hung-gameplay.md`); cơ chế chung ở engine (rule `engine.md`).
+Kế hoạch + quyết định đã chốt: `SUTA_NQ_TASK_00` (task card, report đã xoá khỏi `docs/` — tra lịch sử git) (duyệt hết 11/11/2026). Lộ trình: NQ-SKELETON (xong) → NQ-ENGINE (xong: thuyền lái, thủy triều + bãi triều, gió ngược, xoáy nước, cắm cọc + cột `stakes`, đạn choáng — rule `engine.md` mục NQ-ENGINE) → `NQ_ART_01` + NQ-L1 (xong 12/11, người dùng chơi thử ổn) → `NQ_ART_02` + NQ-L2 (xong 12/11, người dùng chơi thử ổn) → `NQ_ART_03` + NQ-L3 (xong code 12/11, chờ người dùng chơi thử). Cấu trúc theo mẫu chương Phùng Hưng (rule `phung-hung-gameplay.md`); cơ chế chung ở engine (rule `engine.md`).
 
 ## Trạng thái: cả 3 màn chơi được (NQ-L1, NQ-L2, NQ-L3) + nhạc riêng
 

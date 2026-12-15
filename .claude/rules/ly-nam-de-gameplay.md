@@ -7,7 +7,7 @@ paths:
 
 # Màn chơi chương Lý Nam Đế (chương 3)
 
-Kế hoạch + quyết định đã chốt: [docs/SUTA_LND_TASK_00.md](../../docs/SUTA_LND_TASK_00.md). Lộ trình: LND-SKELETON (xong) → LND-ENGINE (xong) → `LND_ART_01` → LND-L1 (xong 02/11, [REPORT_LND-L1.md](../../docs/archive/REPORT_LND-L1.md)) → `LND_ART_02` → LND-L2 (xong 02/11, [REPORT_LND-L2.md](../../docs/archive/REPORT_LND-L2.md)) → `LND_ART_03` → LND-L3 (xong 02/11, [REPORT_LND-L3.md](../../docs/archive/REPORT_LND-L3.md)). **Cả 3 màn chơi được**, có nhạc riêng; còn câu hỏi chờ team (LND-00 §7). Cấu trúc theo mẫu chương Bà Triệu (rule `ba-trieu-gameplay.md`); cơ chế chung ở engine (rule `engine.md`).
+Kế hoạch + quyết định đã chốt: `SUTA_LND_TASK_00` (task card, report không có link thì đã xoá khỏi `docs/` — tra lịch sử git). Lộ trình: LND-SKELETON (xong) → LND-ENGINE (xong) → `LND_ART_01` → LND-L1 (xong 02/11, [REPORT_LND-L1.md](../../docs/archive/REPORT_LND-L1.md)) → `LND_ART_02` → LND-L2 (xong 02/11, [REPORT_LND-L2.md](../../docs/archive/REPORT_LND-L2.md)) → `LND_ART_03` → LND-L3 (xong 02/11, [REPORT_LND-L3.md](../../docs/archive/REPORT_LND-L3.md)). **Cả 3 màn chơi được**, có nhạc riêng; còn câu hỏi chờ team (LND-00 §7). Cấu trúc theo mẫu chương Bà Triệu (rule `ba-trieu-gameplay.md`); cơ chế chung ở engine (rule `engine.md`).
 
 ## Trạng thái
 

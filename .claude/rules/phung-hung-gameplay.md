@@ -7,7 +7,7 @@ paths:
 
 # Màn chơi chương Phùng Hưng (chương 6)
 
-Kế hoạch + quyết định đã chốt: [docs/SUTA_PH_TASK_00.md](../../docs/SUTA_PH_TASK_00.md). Lộ trình: PH-SKELETON (xong, [REPORT_PH-SKELETON.md](../../docs/REPORT_PH-SKELETON.md)) → PH-ENGINE (xong, [REPORT_PH-ENGINE.md](../../docs/REPORT_PH-ENGINE.md)) → `PH_ART_01` + PH-L1 (xong code, chờ chơi tay, [task card](../../docs/SUTA_PH_TASK_L1_01.md), [report](../../docs/REPORT_PH-L1.md)) → `PH_ART_02` + PH-L2 (xong code, chờ chơi tay, [task card](../../docs/SUTA_PH_TASK_L2_01.md), [report](../../docs/REPORT_PH-L2.md)) → `PH_ART_03` + PH-L3 (xong, [task card](../../docs/SUTA_PH_TASK_L3_01.md), [report](../../docs/REPORT_PH-L3.md)). Cấu trúc theo mẫu chương Mai Hắc Đế (rule `mai-hac-de-gameplay.md`); cơ chế chung ở engine (rule `engine.md`).
+Kế hoạch + quyết định đã chốt: `SUTA_PH_TASK_00` (task card, report không có link thì đã xoá khỏi `docs/` — tra lịch sử git). Lộ trình: PH-SKELETON (xong) → PH-ENGINE (xong) → `PH_ART_01` + PH-L1 (xong code, chờ chơi tay) → `PH_ART_02` + PH-L2 (xong code, chờ chơi tay) → `PH_ART_03` + PH-L3 (xong). Cấu trúc theo mẫu chương Mai Hắc Đế (rule `mai-hac-de-gameplay.md`); cơ chế chung ở engine (rule `engine.md`).
 
 ## Trạng thái: cả 3 màn chơi được; nhạc riêng `audio/phung-hung/level1–3.mp3`
 
@@ -35,7 +35,7 @@ Kế hoạch + quyết định đã chốt: [docs/SUTA_PH_TASK_00.md](../../docs
 
 ## Nội dung lịch sử
 
-- `assets/question/phung-hung-question.json`: 17 câu giữ nguyên Excel, 13 câu sửa, 20 câu thay theo [docs/RESEARCH_PH_QUESTIONS.md](../../docs/RESEARCH_PH_QUESTIONS.md) §4–6. `questions-data.js` **sinh bằng** `python tools/make_question_data.py phung-hung`; không sửa tay. `/quiz` dùng cùng JSON (`QUIZ_BANKS['phung-hung']`, `excluded: []`).
+- `assets/question/phung-hung-question.json`: 17 câu giữ nguyên Excel, 13 câu sửa, 20 câu thay theo `RESEARCH_PH_QUESTIONS` (đã xoá khỏi `docs/` — tra lịch sử git) §4–6. `questions-data.js` **sinh bằng** `python tools/make_question_data.py phung-hung`; không sửa tay. `/quiz` dùng cùng JSON (`QUIZ_BANKS['phung-hung']`, `excluded: []`).
 - Hiệu Bố Cái Đại Vương do Phùng An tôn **sau khi ông mất** (Toàn thư, *Việt điện u linh*): cutscene không để cảnh suy tôn, panel kết chương mới nhắc. Trang thư viện đang viết khác, chờ team.
 - Bồ Phá Cần chỉ có tư liệu về việc lập Phùng An; kế đốt lửa đánh trống không có nguồn nên thoại ghi "tương truyền". Đáp án NPC Đỗ Anh Hàn xoay quanh việc vây phủ đô hộ (Cương mục), không khẳng định cắt lương.
 - Cao Chính Bình "lo sợ phát bệnh", không viết "trúng phong" (không có nguồn).
