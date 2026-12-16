@@ -44,7 +44,7 @@ Chạy trong Browser pane, đẩy từng frame 1/60 s bằng phím giả lập. 
 - Máu Bảo: 18 → **36** (người dùng chốt 14/12/2026). Với 18 thì 6 nhát là hết máu, chỉ 1 lần phục kích; card ước 2–3 lần. Các ca L3-2 tới L3-8 chạy lúc còn 18.
 - Cọc cắm xa bờ: thuyền Tống mắc cọc ngoài khung nếu người chơi đứng sát bờ (chỉ thấy câu báo, rung, tiếng gỗ vỡ).
 - GĐ 0 hiện số cọc 2 chỗ (thanh trạng thái của engine và ô boss).
-- `TODO_MISSING`: nhạc riêng chương 9.
+- Nhạc riêng chương 9: xong 16/12/2026 ([prompt + kết quả kiểm](archive/GEMINI_PROMPT_LH_MUSIC.md)).
 
 ## Soát asset `LH_ART_03`
 

@@ -1,11 +1,10 @@
-// Âm thanh riêng chương Lê Hoàn. TODO_MISSING: nhạc nền riêng chương (prompt
-// Gemini ở bước Nhạc của LH-00). PLACEHOLDER — tạm phát nhạc chương 8 Đinh Bộ Lĩnh.
-// Định dạng: xem engine/sfx-data.js.
+// Âm thanh riêng chương Lê Hoàn. Nhạc nền 3 màn do team nộp 16/12/2026
+// (docs/archive/GEMINI_PROMPT_LH_MUSIC.md). Định dạng: xem engine/sfx-data.js.
 
 export const MUSIC_FILES = {
-  level1: '/static/assets/audio/dinh-bo-linh/level1.mp3',
-  level2: '/static/assets/audio/dinh-bo-linh/level2.mp3',
-  level3: '/static/assets/audio/dinh-bo-linh/level3.mp3'
+  level1: '/static/assets/audio/le-hoan/level1.mp3',
+  level2: '/static/assets/audio/le-hoan/level2.mp3',
+  level3: '/static/assets/audio/le-hoan/level3.mp3'
 };
 
 export const MUSIC = {};

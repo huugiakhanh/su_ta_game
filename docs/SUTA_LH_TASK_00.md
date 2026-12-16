@@ -68,7 +68,7 @@ Mẫu tham chiếu: chương Đinh Bộ Lĩnh ([SUTA_DBL_TASK_00.md](SUTA_DBL_TA
 | LH-L1 + `LH_ART_01` ([task card](SUTA_LH_TASK_L1_01.md), [report](REPORT_LH-L1.md) — xong 30/11/2026, người dùng chơi thử ổn 09/12) | Màn 1 | SKELETON, ENGINE |
 | LH-L2 + `LH_ART_02` ([task card](SUTA_LH_TASK_L2_01.md), [report](REPORT_LH-L2.md) — code xong 09/12/2026, chờ người dùng chơi thử) | Màn 2 | L1, mục 4 đã duyệt |
 | LH-L3 + `LH_ART_03` ([task card](SUTA_LH_TASK_L3_01.md) — duyệt 10/12/2026; [report](REPORT_LH-L3.md) — xong) | Màn 3 (cắm cọc, đoàn thuyền, Hầu Nhân Bảo) | L2 |
-| Nhạc | Prompt Gemini `audio/le-hoan/level1–3.mp3` | — |
+| Nhạc | [Prompt Gemini](archive/GEMINI_PROMPT_LH_MUSIC.md) `audio/le-hoan/level1–3.mp3` — **xong** 16/12/2026 | — |
 
 Mỗi giai đoạn: kế hoạch → duyệt → code → `pytest tests` + `/verify-ui` → `/task-report`. Đổi engine thì chơi lại các màn 8 chương trước và các layout thử.
 
