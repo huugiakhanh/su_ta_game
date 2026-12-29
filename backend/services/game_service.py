@@ -13,6 +13,7 @@ CHAPTER_PH_LEVELS = (601, 602, 603)
 CHAPTER_NQ_LEVELS = (701, 702, 703)
 CHAPTER_DBL_LEVELS = (801, 802, 803)
 CHAPTER_LH_LEVELS = (901, 902, 903)
+CHAPTER_LCU_LEVELS = (1001, 1002, 1003)
 # DESIGN_BASELINE (task card D9; chương 2: BT-00 mục 9; chương 3: LND-00 mục 9; chương 4: TQP-00 mục 9; chương 5: MHD-00 mục 9): tổng thời gian tốt nhất
 # 3 màn của chương dưới mốc này -> thành tựu "thần tốc" của chương.
 SPEED_LIMIT_SECONDS = 15 * 60
@@ -87,6 +88,11 @@ ACHIEVEMENT_RULES = {
     "LH_CLEAR_2": _cleared(902),
     "LH_CHAPTER": _cleared(903),
     "LH_SPEED": _speed_for(CHAPTER_LH_LEVELS),
+    # Chương 10 Lý Công Uẩn (migration 016).
+    "LCU_CLEAR_1": _cleared(1001),
+    "LCU_CLEAR_2": _cleared(1002),
+    "LCU_CHAPTER": _cleared(1003),
+    "LCU_SPEED": _speed_for(CHAPTER_LCU_LEVELS),
 }
 
 

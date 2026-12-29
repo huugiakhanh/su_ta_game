@@ -42,6 +42,8 @@ const QUIZ_BANKS = {
     'dinh-bo-linh': { url: '/static/assets/question/dinh-bo-linh-question.json', excluded: [] },
     // Lê Hoàn: 50 câu viết lại cho trẻ 4–12 tuổi, docs/RESEARCH_LH_QUESTIONS.md (người dùng duyệt 30/11).
     'le-hoan': { url: '/static/assets/question/le-hoan-question.json', excluded: [] },
+    // Lý Công Uẩn: 50 câu viết lại cho trẻ 4–12 tuổi, docs/RESEARCH_LCU_QUESTIONS.md (người dùng duyệt 29/12).
+    'ly-cong-uan': { url: '/static/assets/question/ly-cong-uan-question.json', excluded: [] },
 };
 const DEFAULT_CHAPTER = 'trung-trac';
 let currentChapter = null;

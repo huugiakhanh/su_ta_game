@@ -218,3 +218,19 @@ def le_hoan_level_2():
 @pages_bp.get("/gameplay/levels/le-hoan/3")
 def le_hoan_level_3():
     return render_chapter_level("le-hoan", 3, "Màn 3: Phá Tống")
+
+
+# Chương Lý Công Uẩn (LCU-SKELETON): khung 3 màn bằng asset mượn, chưa mở trên trang chủ.
+@pages_bp.get("/gameplay/levels/ly-cong-uan")
+def ly_cong_uan():
+    return render_chapter_level("ly-cong-uan", 1, "Màn 1: Từ mái chùa đến kinh đô")
+
+
+@pages_bp.get("/gameplay/levels/ly-cong-uan/2")
+def ly_cong_uan_level_2():
+    return render_chapter_level("ly-cong-uan", 2, "Màn 2: Thuận lòng người")
+
+
+@pages_bp.get("/gameplay/levels/ly-cong-uan/3")
+def ly_cong_uan_level_3():
+    return render_chapter_level("ly-cong-uan", 3, "Màn 3: Rồng bay lên")

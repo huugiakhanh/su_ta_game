@@ -1,0 +1,18 @@
+{% extends "gameplay/base.html" %}
+{# Chương Lý Công Uẩn — dùng chung 3 màn. Khung chung ở gameplay/base.html. LCU-SKELETON: chưa có khe kỹ năng (LCU-L3). #}
+
+{% block chapter_name %}Lý Công Uẩn{% endblock %}
+{% block brand %}SUTA · LÝ CÔNG UẨN{% endblock %}
+{% block canvas_label %}Màn chơi Lý Công Uẩn{% endblock %}
+{% block item_label %}Quyển Sách Tinh Hoa đã thu thập{% endblock %}
+{% block item_glyph %}📖{% endblock %}
+
+{% block skill_slots %}{% endblock %}
+
+{% block skill_controls %}{% endblock %}
+
+{% block skill_help %}{% endblock %}
+
+{% block chapter_script %}
+  <script type="module" src="{{ url_for('static', filename='js/levels/ly-cong-uan/main.js') }}"></script>
+{% endblock %}

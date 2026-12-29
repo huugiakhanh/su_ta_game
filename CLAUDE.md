@@ -14,6 +14,7 @@ Hướng dẫn cho Claude Code khi làm việc trong repo này. File này nạp 
 | [ngo-quyen-gameplay.md](.claude/rules/ngo-quyen-gameplay.md) | Chương Ngô Quyền `js/levels/ngo-quyen/`, script sinh câu hỏi |
 | [dinh-bo-linh-gameplay.md](.claude/rules/dinh-bo-linh-gameplay.md) | Chương Đinh Bộ Lĩnh `js/levels/dinh-bo-linh/`, script sinh câu hỏi |
 | [le-hoan-gameplay.md](.claude/rules/le-hoan-gameplay.md) | Chương Lê Hoàn `js/levels/le-hoan/`, script sinh câu hỏi |
+| [ly-cong-uan-gameplay.md](.claude/rules/ly-cong-uan-gameplay.md) | Chương Lý Công Uẩn `js/levels/ly-cong-uan/`, script sinh câu hỏi |
 | [assets-32bit.md](.claude/rules/assets-32bit.md) | Asset (`assets/`, `static/assets/`), file JS vẽ/nạp asset, brief + prompt Codex, `tools/` |
 | [backend.md](.claude/rules/backend.md) | `backend/`, `tests/`, `app.py` |
 | [web-pages.md](.claude/rules/web-pages.md) | Trang chủ + cửa sổ, Thư viện lịch sử, `/quiz` |

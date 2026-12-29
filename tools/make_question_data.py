@@ -4,7 +4,7 @@ Nguồn: frontend/static/assets/question/<chương>-question.json — bản JSON
 Excel team (đã đối chiếu khớp Excel, xem docs/SUTA_BT_TASK_00.md). Nội dung câu hỏi
 là Source of Truth: script chỉ chép, không sửa chữ.
 
-Chạy:  python tools/make_question_data.py ba-trieu   (hoặc ly-nam-de, trieu-quang-phuc, mai-hac-de, phung-hung, ngo-quyen, dinh-bo-linh, le-hoan)
+Chạy:  python tools/make_question_data.py ba-trieu   (hoặc ly-nam-de, trieu-quang-phuc, mai-hac-de, phung-hung, ngo-quyen, dinh-bo-linh, le-hoan, ly-cong-uan)
 Chỉ dùng cho chương có cấu hình trong CHAPTERS bên dưới (Trưng Trắc giữ file cũ).
 """
 
@@ -104,6 +104,17 @@ CHAPTERS = {
             "phamCuLuong": [3, 4, 5, 6, 38],
             "duongVanNga": [16, 17, 18, 23, 26],
             "khuongViet": [19, 20, 21, 22, 43],
+        },
+    },
+    "ly-cong-uan": {
+        "task": "docs/SUTA_LCU_TASK_00.md §3.3",
+        "excluded": [],
+        "level1": [1, 2, 3, 4, 14, 17, 18, 19, 20, 22, 23, 24, 25, 26, 28, 29, 30, 31, 32, 33,
+                   34, 35, 36, 37, 38, 39, 40, 41, 43, 44, 45, 46, 48, 49, 50],
+        "npc": {
+            "vanHanh": [5, 7, 8, 9, 42],
+            "daoCamMoc": [6, 10, 11, 12, 21],
+            "lyKhanhVan": [13, 15, 16, 27, 47],
         },
     },
 }

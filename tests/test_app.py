@@ -71,7 +71,7 @@ def test_migrations_are_idempotent(client):
         assert run_migrations() == []
     assert query("SELECT version FROM schema_migrations ORDER BY version") == [
         ("001_baseline",), ("002_user_avatar",), ("003_quiz_results",), ("004_user_gender",),
-        ("005_ba_trieu",), ("006_ba_trieu_rewards",), ("007_ly_nam_de",), ("008_trieu_quang_phuc",), ("009_mai_hac_de",), ("010_mai_hac_de_rename",), ("011_phung_hung",), ("012_ngo_quyen",), ("013_progress_stakes",), ("014_dinh_bo_linh",), ("015_le_hoan",)]
+        ("005_ba_trieu",), ("006_ba_trieu_rewards",), ("007_ly_nam_de",), ("008_trieu_quang_phuc",), ("009_mai_hac_de",), ("010_mai_hac_de_rename",), ("011_phung_hung",), ("012_ngo_quyen",), ("013_progress_stakes",), ("014_dinh_bo_linh",), ("015_le_hoan",), ("016_ly_cong_uan",)]
 
 
 def test_password_is_hashed_and_login_works(client):
@@ -136,7 +136,7 @@ def test_leaderboard_uses_best_per_level(client):
     board = result["data"]
     assert [(row["rank"], row["total_score"], row["total_time"]) for row in board] == [(1, 800, 120.0), (2, 500, 90.0)]
     # Toàn game: 3 màn mỗi chương — Trưng Trắc, Bà Triệu (005), Lý Nam Đế (007), Triệu Việt Vương (008).
-    assert result["me"]["rank"] == 1 and result["levels_total"] == 27
+    assert result["me"]["rank"] == 1 and result["levels_total"] == 30
 
 
 def test_leaderboard_scopes_and_me_outside_top(client):
@@ -315,6 +315,23 @@ def test_le_hoan_rewards_and_achievements(client):
     assert {a["code"] for a in last["new_achievements"]} == {"LH_CHAPTER", "LH_SPEED"}
     gold, gems = query("SELECT gold, gems FROM users")[0]
     assert (gold, gems) == (432 + 646 + 862 + 215 + 215, 28 + 35 + 17)
+
+
+def test_ly_cong_uan_rewards_and_achievements(client):
+    # LCU-SKELETON (migration 016): qua 3 màn chương 10 -> 518/775/1034 vàng + 34 KC, 4 thành tựu LCU_*.
+    assert query("SELECT id, first_clear_gold, first_clear_gems FROM levels WHERE chapter_id = 10 ORDER BY id") == [
+        (1001, 518, 0), (1002, 775, 0), (1003, 1034, 34)]
+    assert query("SELECT id FROM rewards WHERE chapter_id = 10 ORDER BY id") == [
+        ("BUFF_LCU_CHAN_MENH",), ("BUFF_LCU_LONG_DAN",), ("SK_LCU_RONG_CUON",)]
+    register_and_login(client)
+    first = save_time(client, 1001, 200, 500, {"hits_taken": 3})
+    assert first["gold_gained"] == 518 + 258
+    assert [a["code"] for a in first["new_achievements"]] == ["LCU_CLEAR_1"]
+    assert [a["code"] for a in save_time(client, 1002, 300)["new_achievements"]] == ["LCU_CLEAR_2"]
+    last = save_time(client, 1003, 350)
+    assert {a["code"] for a in last["new_achievements"]} == {"LCU_CHAPTER", "LCU_SPEED"}
+    gold, gems = query("SELECT gold, gems FROM users")[0]
+    assert (gold, gems) == (518 + 775 + 1034 + 258 + 258, 34 + 42 + 20)
 
 
 def test_mai_hac_de_progress_keeps_rescued(client):
