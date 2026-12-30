@@ -7,13 +7,13 @@ paths:
 
 # Màn chơi chương Lý Công Uẩn (chương 10)
 
-Kế hoạch + quyết định đã chốt: [docs/SUTA_LCU_TASK_00.md](../../docs/SUTA_LCU_TASK_00.md) (duyệt hết 29/12/2026). Lộ trình: LCU-SKELETON ([task card](../../docs/SUTA_LCU_TASK_SKELETON_01.md), [report](../../docs/REPORT_LCU-SKELETON.md)) → LCU-ENGINE ([task card](../../docs/SUTA_LCU_TASK_ENGINE_01.md), [report](../../docs/REPORT_LCU-ENGINE.md)) → `LCU_ART_01` + LCU-L1 ([report](../../docs/REPORT_LCU-L1.md)) → `LCU_ART_02` + LCU-L2 → `LCU_ART_03` + LCU-L3 → Nhạc. Cơ chế chung ở engine (rule `engine.md`).
+Kế hoạch + quyết định đã chốt: [docs/SUTA_LCU_TASK_00.md](../../docs/SUTA_LCU_TASK_00.md) (duyệt hết 29/12/2026). Lộ trình: LCU-SKELETON ([task card](../../docs/SUTA_LCU_TASK_SKELETON_01.md), [report](../../docs/REPORT_LCU-SKELETON.md)) → LCU-ENGINE ([task card](../../docs/SUTA_LCU_TASK_ENGINE_01.md), [report](../../docs/REPORT_LCU-ENGINE.md)) → `LCU_ART_01` + LCU-L1 ([report](../../docs/REPORT_LCU-L1.md)) → `LCU_ART_02` + LCU-L2 ([report](../../docs/REPORT_LCU-L2.md)) → `LCU_ART_03` + LCU-L3 → Nhạc. Cơ chế chung ở engine (rule `engine.md`).
 
-## Trạng thái: màn 1 thật, màn 2–3 còn là khung
+## Trạng thái: màn 1–2 thật, màn 3 còn là khung
 
 - Chương `id: 10`, `key: 'lcu'` (sessionStorage `suta.lcu.progress`), level 1001–1003 (migration `016_ly_cong_uan.sql`), URL `/gameplay/levels/ly-cong-uan[/2|/3]`. Slug khớp mục thư viện `ly-cong-uan`. Thẻ dòng thời gian (Năm 1009) và thẻ chọn tướng mở khi qua chương 9 (`data-unlock-after="9"`).
 - **Asset** riêng ở `images/ly-cong-uan/` (`manifest_lcu.json`, `maps_lcu.json`). Mượn map chương 1, 2, 4, 8, 9 qua `BORROWED_MAPS`. Nhạc tạm của chương 9 (`TODO_MISSING` nhạc riêng).
-- **Màn 2** (4 chunk, khung): 2 lính, 3 câu lần lượt pool `vanHanh` → `daoCamMoc` → `lyKhanhVan`. **Màn 3** (khung): đấu trường 1 chunk, 3 đợt lính, hết quân thì `endGame(true)`. Lính tạm là ngự lâm, chịu phục.
+- **Màn 3** (khung): đấu trường 1 chunk, 3 đợt lính, hết quân thì `endGame(true)`. Lính tạm là ngự lâm, chịu phục.
 - **Layout thử** `?layout=engine` (màn 1, dữ liệu `ENGINE_TEST`, dựng ở `level1.js engineTestLayout`); màn thật không dùng.
 - **Không import file nào của chương khác** — bảng nào cần thì khai báo lại trong `config.js` chương này.
 
@@ -28,6 +28,17 @@ Task card [SUTA_LCU_TASK_L1_01.md](../../docs/SUTA_LCU_TASK_L1_01.md), report [R
 - **Cứu trung thần** (`CHAPTER.rescue`) không bắt buộc, lưu vào `rescued`, màn 3 dùng.
 - **Cảnh cuối** `updateFinale` (hook `cutscene`): lại gần Lý Công Uẩn thì mở `STORY_LCU_FINALE`, đóng bảng rồi đi tiếp tới đích.
 
+## Màn 2 (LCU-L2)
+
+Task card [SUTA_LCU_TASK_L2_01.md](../../docs/SUTA_LCU_TASK_L2_01.md). 10 chunk cố định, toạ độ trong `LEVEL2`, `LEVEL2_NPCS`, `QUIZ.level2Spots` (`config.js`), dựng ở `level2.js`. Số là `DESIGN_BASELINE`.
+
+- Làng Diên Uẩn 1–3 (Vạn Hạnh, 3 sách) → cung điện đêm 4–7 (Đào Cam Mộc, 6) → bến Hoàng Long 8–10 (Lý Khánh Văn, 10). Mỗi NPC 2 ngự lâm vây (`captorOf`) + 1 bia theo pool của NPC.
+- **NPC đặt cách ranh giới vùng kế tiếp ≥ 192 px** (`ZONE_BLEND_WIDTH`), không thì nền vùng sau hiện mờ sau lưng.
+- **Sứ giả Tống** (`envoys`, `WORD_PUZZLES`): gợi ý ghép sẵn vào lời thách đố ở `makeEnvoy`. Vùng tối 0,55, **không đặt hố trong đó**.
+- **Trang kinh** `EXTRA_ITEMS.sutra`: không bắt buộc, `saveStakes` ghi số trang vào `stakes`.
+- `LEVEL2.away`: lính về đầu đoạn tuần, quay lưng đi khi người chơi tới gần (`turnGuardAway`, dùng chung màn 1).
+- Cây gạo chỉ để ngắm, vẽ ở lớp `beforeNpcs`.
+
 ## Thiết kế đã chốt (chi tiết ở LCU-00)
 
 - Người chơi là nghĩa sĩ nam/nữ. Lý Công Uẩn là NPC dẫn màn 1 (lúc trẻ), là vua ở màn 3.
@@ -38,6 +49,6 @@ Task card [SUTA_LCU_TASK_L1_01.md](../../docs/SUTA_LCU_TASK_L1_01.md), report [R
 ## Nội dung lịch sử
 
 - `assets/question/ly-cong-uan-question.json`: 50 câu viết cho trẻ 4–12 tuổi, sinh từ bảng [docs/RESEARCH_LCU_QUESTIONS.md](../../docs/RESEARCH_LCU_QUESTIONS.md) §5, **không phải** từ Excel. `questions-data.js` sinh bằng `python tools/make_question_data.py ly-cong-uan`; không sửa tay. `/quiz` dùng cùng JSON.
-- `dialogue-data.js`: thoại màn 1 và `CHAPTER_END`, chép nguyên văn phần đã duyệt. Thoại còn lại ở LCU-00 §4–5 đưa vào ở LCU-L2/L3.
+- `dialogue-data.js`: thoại màn 1, 3 NPC màn 2 và `CHAPTER_END`, chép nguyên văn phần đã duyệt; đố chữ ở `config.js`. Thoại màn 3 (LCU-00 §5) đưa vào ở LCU-L3.
 - Phần thưởng màn 2 (id khớp seed `016`): `BUFF_LCU_CHAN_MENH` Chân Mệnh Thiên Tử, `BUFF_LCU_LONG_DAN` Lòng Dân, `SK_LCU_RONG_CUON` Rồng Cuộn (K) — cơ chế làm ở LCU-L3.
 - Thưởng: 518/775/1034 vàng + 34 KC; thành tựu `LCU_CLEAR_1`, `LCU_CLEAR_2`, `LCU_CHAPTER`, `LCU_SPEED` — luật trong `game_service.py` (`CHAPTER_LCU_LEVELS`).

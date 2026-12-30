@@ -27,7 +27,7 @@ export function makeSoldier(chunk, localX, size = SOLDIER, options = {}) {
 }
 
 // Ngự lâm tuần trong [from, to] (local), dựng ra quay mặt sang phải.
-function makeGuard([chunk, localX, from, to]) {
+export function makeGuard([chunk, localX, from, to]) {
   const options = { patrolMin: worldX(chunk, from), patrolMax: worldX(chunk, to) };
   return { ...makeSoldier(chunk, localX, SOLDIER, options), facing: 1 };
 }
@@ -38,15 +38,15 @@ function makeJailer([chunk, localX]) {
   return { ...makeSoldier(chunk, localX, JAILER, options), art: 'jailer' };
 }
 
-function makeAssassin([chunk, localX]) {
+export function makeAssassin([chunk, localX]) {
   const center = worldX(chunk, localX);
   return { ...makeSoldier(chunk, localX, ASSASSIN), art: 'assassin', span: [center - ASSASSIN.span, center + ASSASSIN.span] };
 }
 
 const makeDummy = ([chunk, localX, phase]) => makeHazard('spinner', 'dummy', chunk, localX, { phase, hp: DUMMY.hp });
-const makeLantern = spot => makeHazard('prop', 'lantern', ...spot);
+export const makeLantern = spot => makeHazard('prop', 'lantern', ...spot);
 const makePrisonGate = spot => makeHazard('prop', 'prisonGate', ...spot, { hp: PRISON_GATE_HP, frees: 1 });
-const makeRockfall = spot => makeHazard('snare', 'rockfall', ...spot, ROCKFALL);
+export const makeRockfall = spot => makeHazard('snare', 'rockfall', ...spot, ROCKFALL);
 
 // Thuyền tự trôi + sóng ngược chiều.
 function makeCrossing({ boat, wave: { at, ...wave }, floatY }) {
@@ -129,11 +129,11 @@ export function level1Content(options = {}) {
   return content;
 }
 
-// Ngự lâm đầu tiên (còn ngoài màn hình lúc này) về đầu đoạn tuần, quay lưng đi — để
-// bài học Điểm huyệt luôn bắt đầu giống nhau.
-function turnFirstGuardAway() {
-  const [chunk, localX] = LEVEL1.guards[0];
-  const guard = state.enemies.find(enemy => enemy.alive && !enemy.art && !enemy.alerted);
+// Ngự lâm dựng từ `spot` (makeGuard; còn ngoài màn hình lúc này) về đầu đoạn tuần,
+// quay lưng đi — để bài học Điểm huyệt luôn bắt đầu giống nhau.
+export function turnGuardAway(spot) {
+  const [chunk, localX, from] = spot;
+  const guard = state.enemies.find(enemy => enemy.alive && !enemy.art && !enemy.alerted && enemy.patrolMin === worldX(chunk, from));
   if (!guard) return;
   guard.x = worldX(chunk, localX) - guard.w / 2;
   guard.facing = 1;
@@ -168,7 +168,7 @@ export function level1Events(p, dt) {
   const center = p.x + p.w / 2;
   const tip = LEVEL1.tips[state.tipIndex];
   if (tip && center > worldX(tip[0], tip[1])) {
-    if (state.tipIndex === LEVEL1.ambushTip) turnFirstGuardAway();
+    if (state.tipIndex === LEVEL1.ambushTip) turnGuardAway(LEVEL1.guards[0]);
     state.tipIndex += 1;
     showMessage(tip[2], 3200);
   }
@@ -220,7 +220,7 @@ function drawFinale(time) {
 // Vòng choáng trên đầu người chơi (trúng đá lở).
 function drawStun(time) {
   const p = state.player;
-  if (LEVEL.id === 1 && p.stun > 0) drawStrip(STUN_FX.id, STUN_FX.anim, time, p.x + p.w / 2, p.y + 4);
+  if (p.stun > 0) drawStrip(STUN_FX.id, STUN_FX.anim, time, p.x + p.w / 2, p.y + 4);
 }
 
 export const LEVEL1_DRAW = { beforePlayer: drawFinale, afterPlayer: drawStun };

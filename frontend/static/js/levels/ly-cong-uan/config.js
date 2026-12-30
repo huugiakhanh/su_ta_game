@@ -1,9 +1,9 @@
 // Hằng số RIÊNG chương Lý Công Uẩn (chương 10) — không chứa logic. Hằng số chung
 // mọi chương ở engine/config.js. Mọi toạ độ/kích thước/tốc độ là pixel logic.
 //
-// Màn 1 thật (LCU-L1, docs/SUTA_LCU_TASK_L1_01.md) với asset riêng LCU_ART_01. Màn 2–3
-// còn là khung LCU-SKELETON (PLACEHOLDER, thay ở LCU-L2/L3): nền giữa mượn chương 9,
-// lính tạm là ngự lâm. Trời, tile, bia chương 1; sách chương 2; nước chương 3; trời đêm
+// Màn 1 (LCU-L1) và màn 2 (LCU-L2) thật với asset riêng LCU_ART_01/02. Màn 3 còn là
+// khung LCU-SKELETON (PLACEHOLDER, thay ở LCU-L3): nền giữa mượn chương 9, lính tạm
+// là ngự lâm. Trời, tile, bia chương 1; sách chương 2; nước chương 3; trời đêm
 // chương 4; đồi xa chương 8 qua BORROWED_MAPS. Không import file nào của chương 1–9.
 // Mọi số DESIGN_BASELINE.
 
@@ -36,10 +36,10 @@ export const BORROWED_MAPS = [{
   manifest: 'maps_tqp.json',
   ids: ['BG_TQP_SKY_NIGHT']
 }, {
-  // Nền giữa tạm của màn 2–3 khung.
+  // Nền giữa tạm của màn 3 khung.
   root: '/static/assets/images/le-hoan/maps-32bit/',
   manifest: 'maps_lh.json',
-  ids: ['BG_LH_MID_HOA_LU_CAPITAL', 'BG_LH_MID_THAN_PHU_ESTUARY']
+  ids: ['BG_LH_MID_THAN_PHU_ESTUARY']
 }];
 // Mặt nước khe sông `'~'` (số chép chương 9).
 export const TILES = {
@@ -49,17 +49,22 @@ export const TILES = {
 // Đồi xa đá vôi Hoa Lư của chương 8 (ảnh 960×120, đáy y 230), tắt dưới trời đêm.
 export const FAR_HILLS = { id: 'BG_DBL_FAR_HOA_LU', parallax: 0.2, bottomY: 230, hiddenUnderSky: ['BG_TQP_SKY_NIGHT'] };
 
-// Ảnh DOM riêng chương (chân dung).
-export const PORTRAITS = ['PORTRAIT_LY_CONG_UAN_YOUNG'];
+// Ảnh DOM riêng chương (chân dung, icon phần thưởng).
+export const PORTRAITS = [
+  'PORTRAIT_LY_CONG_UAN_YOUNG', 'PORTRAIT_VAN_HANH', 'PORTRAIT_DAO_CAM_MOC', 'PORTRAIT_LY_KHANH_VAN', 'PORTRAIT_LCU_SONG_ENVOY',
+  'ICON_BUFF_LCU_CHAN_MENH', 'ICON_BUFF_LCU_LONG_DAN', 'ICON_SK_LCU_RONG_CUON'
+];
 
 // Sprite canvas mỗi màn cần. ITEM_LND_HEAL ở mọi màn: engine drawPickups tra ảnh
 // bình máu mỗi frame kể cả khi chưa có bình nào.
 export const LEVEL_SPRITES = {
-  // EN_DBL_SQ_ARCHER, PJ_CROSSBOW_BOLT: chỉ cho ENGINE_TEST.
+  // EN_DBL_SQ_ARCHER, PJ_CROSSBOW_BOLT, NPC_LCU_SONG_ENVOY: chỉ cho ENGINE_TEST.
   1: ['NPC_LY_CONG_UAN_YOUNG', 'EN_LCU_ROYAL_GUARD', 'EN_LCU_ASSASSIN', 'EN_LCU_JAILER', 'NPC_LCU_LOYAL_OFFICIAL',
     'OB_LCU_WOOD_DUMMY', 'OB_LCU_PRISON_GATE', 'OB_LCU_LANTERN', 'FX_LCU_RIVER_WAVE', 'EN_TIGER', 'TR_LH_ROCKFALL',
-    'OB_NQ_BOAT', 'FX_BT_STUN', 'ITEM_LND_HEAL', 'EN_DBL_SQ_ARCHER', 'PJ_CROSSBOW_BOLT'],
-  2: ['EN_LCU_ROYAL_GUARD', 'ITEM_LND_HEAL'],
+    'OB_NQ_BOAT', 'FX_BT_STUN', 'ITEM_LND_HEAL', 'EN_DBL_SQ_ARCHER', 'PJ_CROSSBOW_BOLT',
+    'NPC_LCU_SONG_ENVOY'],
+  2: ['NPC_VAN_HANH', 'NPC_DAO_CAM_MOC', 'NPC_LY_KHANH_VAN', 'NPC_LCU_SONG_ENVOY', 'ITEM_LCU_SUTRA_PAGE',
+    'EN_LCU_ROYAL_GUARD', 'EN_LCU_ASSASSIN', 'OB_LCU_LANTERN', 'TR_LH_ROCKFALL', 'FX_BT_STUN', 'ITEM_LND_HEAL'],
   3: ['EN_LCU_ROYAL_GUARD', 'ITEM_LND_HEAL']
 };
 
@@ -143,15 +148,63 @@ export const FINALE = { id: 'NPC_LY_CONG_UAN_YOUNG', before: 96, reach: 40, hold
 // Vòng choáng trên đầu người chơi khi trúng đá lở.
 export const STUN_FX = { id: 'FX_BT_STUN', anim: 'loop' };
 
-// ---- Màn 2 "Thuận lòng người" — PLACEHOLDER, thay ở LCU-L2 ----
-// 4 chunk, 2 lính, 3 câu hỏi chặn đường theo thứ tự pool NPC; chưa có NPC,
-// trang kinh, đố chữ.
-export const LEVEL2_CHUNKS = 4;
+// ---- Màn 2 "Thuận lòng người" (LCU-L2, docs/SUTA_LCU_TASK_L2_01.md) ----
+// 10 chunk ĐẶT CỐ ĐỊNH (Q4), 3 vùng: làng Diên Uẩn 1–3, cung điện Hoa Lư ban đêm 4–7,
+// bến thuyền Hoàng Long 8–10. Điểm [chunk, localX]; sách/kinh [chunk, localX, độ cao].
+export const LEVEL2_CHUNKS = 10;
 export const LEVEL2_ZONES = [
-  { id: 'LCU2', x0: 0, x1: CHUNK_W * LEVEL2_CHUNKS, sky: 'BG_TT_SKY_DAY', mid: 'BG_LH_MID_HOA_LU_CAPITAL' }
+  { id: 'LCU2A', x0: 0, x1: CHUNK_W * 3, sky: 'BG_TT_SKY_DAY', mid: 'BG_LCU_MID_DIEN_UAN_VILLAGE' },
+  { id: 'LCU2B', x0: CHUNK_W * 3, x1: CHUNK_W * 7, sky: 'BG_TQP_SKY_NIGHT', mid: 'BG_LCU_MID_HOA_LU_PALACE_NIGHT' },
+  { id: 'LCU2C', x0: CHUNK_W * 7, x1: CHUNK_W * 10, sky: 'BG_TT_SKY_DAY', mid: 'BG_LCU_MID_HOANG_LONG_WHARF' }
 ];
-export const LEVEL2_FINISH_X = CHUNK_W * 3 + 672;
-export const LEVEL2 = { soldiers: [[2, 600], [3, 600]] };
+export const LEVEL2_FINISH_X = CHUNK_W * 9 + 672;
+export const LEVEL2_TERRAIN = [
+  // chunk 2 và 9: hố 96 px (local 336–432), đều ngoài vùng tối.
+  { chunk: 2, rows: ['#####################......#####################'] },
+  { chunk: 9, rows: ['#####################......#####################'] }
+];
+// NPC: [chunk, localX, số sách cần]; thứ tự theo x (engine giữ người chơi lần lượt).
+export const LEVEL2_NPCS = {
+  vanHanh: [3, 440, 3],
+  daoCamMoc: [7, 560, 6],
+  lyKhanhVan: [10, 480, 10]
+};
+// 2 lính vây mỗi NPC: tâm lệch `dx`, tuần trong [patrol] so với tâm NPC (như chương 9).
+export const CAPTORS = [{ dx: -100, patrol: [-170, -30] }, { dx: 48, patrol: [-60, 80] }];
+export const LEVEL2 = {
+  // Ngự lâm: [chunk, localX, tuần tra từ, tới] (local).
+  guards: [[1, 540, 540, 730], [2, 560, 500, 720], [5, 560, 500, 720], [8, 580, 560, 740]],
+  // Người chơi tới [chunk, localX] thì lính số `guard` về đầu đoạn tuần, quay lưng đi.
+  away: [{ at: [1, 110], guard: 0 }, { at: [8, 150], guard: 3 }],
+  assassins: [[4, 460], [6, 320]],
+  lanterns: [[4, 180], [5, 330], [6, 640], [7, 340], [7, 720]],
+  rockfalls: [[8, 260], [8, 420], [9, 600]],
+  // Sứ giả nhà Tống chặn đường (khoá WORD_PUZZLES).
+  envoys: [[5, 250, 'daiCoViet'], [9, 180, 'chieuDoiDo']],
+  kapok: [3, 235],
+  // Vùng tối: đúng vùng cung điện, nhạt hơn màn 1.
+  dark: { chunk: 4, w: CHUNK_W * 4, alpha: .55 },
+  books: [[1, 400, 40], [2, 200, 40], [2, 640, 40], [4, 680, 40], [5, 450, 40], [6, 700, 40],
+    [8, 340, 40], [8, 700, 40], [9, 270, 40], [9, 700, 40]],
+  // Trang kinh cao hơn sách: phải nhảy mới lấy được.
+  sutras: [[1, 250, 64], [2, 480, 64], [4, 380, 64], [6, 240, 64], [8, 500, 64], [9, 500, 64]],
+  rest: [7, 80],
+  // Câu hướng dẫn theo x tăng dần (mục 3.4, duyệt 30/12/2026).
+  tips: [
+    [1, 60, 'Hãy gom Quyển Sách Tinh Hoa và tìm những người khuyên Lý Công Uẩn.'],
+    [3, 130, 'Cây gạo này bị sét đánh nứt thân. Trên thân có một bài thơ lạ!'],
+    [4, 30, 'Trời tối rồi. Đi gần đèn lồng, thích khách sẽ lộ mặt!'],
+    [8, 60, 'Lính canh bến chưa biết tin có vua mới. Hãy lẻn ra sau lưng điểm huyệt nhé!']
+  ]
+};
+export const KAPOK_TREE_ID = 'PROP_LCU_KAPOK_TREE';
+// Vật phẩm phụ (PH-ENGINE E6): trang kinh, số trang ghi vào `stakes` khi qua màn 2.
+export const EXTRA_ITEMS = {
+  sutra: {
+    sprite: 'ITEM_LCU_SUTRA_PAGE', fps: 8,
+    picked: (count, total) => (count === 1 ? TEXT.sutraFirst : `Đã thu thập trang kinh ${count}/${total}`)
+  }
+};
 
 // ---- Màn 3 "Rồng bay lên" — PLACEHOLDER, thay ở LCU-L3 ----
 // Đấu trường 1 chunk, 3 đợt lính ra từ mép phải; hết đợt 3 + hết quân thì thắng.
@@ -172,12 +225,11 @@ export const WAVES = {
 // Câu hỏi chặn đường (điểm + luật ở engine):
 //   level1Count  số câu mỗi lượt màn 1 (rút ngẫu nhiên, không trùng).
 //   level1Spots  [chunk, localX] — chạm x này thì hỏi (theo thứ tự).
-//   level2Spots  [chunk, localX] theo khoá pool, thứ tự Vạn Hạnh -> Đào Cam
-//                Mộc -> Lý Khánh Văn (LCU-00 §3.3).
+//   level2Spots  [chunk, localX] bia trước mỗi NPC, khoá = id NPC = khoá pool (LCU-00 §3.3).
 export const QUIZ = {
   level1Count: 4,
   level1Spots: [[2, 160], [5, 90], [7, 220], [10, 90]],
-  level2Spots: { vanHanh: [1, 420], daoCamMoc: [2, 420], lyKhanhVan: [3, 420] }
+  level2Spots: { vanHanh: [3, 80], daoCamMoc: [7, 200], lyKhanhVan: [10, 150] }
 };
 
 // ---- Môi trường ----
@@ -185,7 +237,7 @@ export const OBSTACLE_TYPES = {};
 // Quyển Sách Tinh Hoa — sprite chương 2 (strip 4 ô 16×16 logic).
 export const ITEM = { sprite: 'ITEM_BT_TINH_HOA', fps: 8 };
 export const QUIZ_STELE_ID = 'PROP_TT_QUIZ_STELE';
-export const MAP_PROPS_IN_GAME = [ITEM.sprite, QUIZ_STELE_ID, TILES.water];
+export const MAP_PROPS_IN_GAME = [ITEM.sprite, QUIZ_STELE_ID, TILES.water, KAPOK_TREE_ID];
 
 // ---- Quân địch, hazard, đạn ----
 // Số đo trên ảnh LCU_ART_01 (từ pivot): mũi giáo ngự lâm ô hit 42; 21 — mũi đao thích
@@ -266,12 +318,16 @@ export const HAZARD_SPRITES = {
 export const PROJECTILE_SPRITES = {
   crossbowBolt: { id: 'PJ_CROSSBOW_BOLT', anim: 'idle', w: 12, h: 3, hitMessage: 'Bạn trúng tên nỏ!' }
 };
-// Sứ giả Tống: chưa có ảnh (LCU_ART_02) — hộp tạm.
+// holdGap: mép đạo cụ vươn trước tâm (LCU_ART_02: khay áo 16, chỉ tay 14, thư 13) + vài px.
+const NPC_ANIMS = { idle: 'idle', talk: 'talk' };
 export const NPC_SPRITES = {
-  lyCongUan: { id: 'NPC_LY_CONG_UAN_YOUNG', portrait: 'PORTRAIT_LY_CONG_UAN_YOUNG', anims: { idle: 'idle', talk: 'talk' } },
-  suTong: { id: null, anims: {} }
+  lyCongUan: { id: 'NPC_LY_CONG_UAN_YOUNG', portrait: 'PORTRAIT_LY_CONG_UAN_YOUNG', anims: NPC_ANIMS },
+  vanHanh: { id: 'NPC_VAN_HANH', portrait: 'PORTRAIT_VAN_HANH', anims: NPC_ANIMS, holdGap: 16 },
+  daoCamMoc: { id: 'NPC_DAO_CAM_MOC', portrait: 'PORTRAIT_DAO_CAM_MOC', anims: NPC_ANIMS, holdGap: 22 },
+  lyKhanhVan: { id: 'NPC_LY_KHANH_VAN', portrait: 'PORTRAIT_LY_KHANH_VAN', anims: NPC_ANIMS, holdGap: 20 },
+  suTong: { id: 'NPC_LCU_SONG_ENVOY', portrait: 'PORTRAIT_LCU_SONG_ENVOY', anims: { ...NPC_ANIMS, bow: 'bow' }, holdGap: 22 }
 };
-// Bình hồi máu (chương 3, chép cùng ID) — màn 1: bình nghỉ chân.
+// Bình hồi máu (chương 3, chép cùng ID) — màn 1–2: bình nghỉ chân.
 export const PICKUPS = { heal: { id: 'ITEM_LND_HEAL', anim: 'idle' } };
 
 // ---- Phần thưởng màn 2 (id khớp seed backend/migrations/016_ly_cong_uan.sql) ----
@@ -300,15 +356,21 @@ export const TEXT = {
   npcLocked: (requires, have) => `Cần ${requires} Quyển Sách Tinh Hoa (đã có ${have}).`,
   // Câu cơ chế LCU-ENGINE: LCU-00 §5.1 (duyệt 29/12/2026).
   spinnerHint: 'Chờ mộc nhân dừng lại rồi hãy đánh!',
-  ambush: 'Điểm huyệt!'
+  ambush: 'Điểm huyệt!',
+  sutraFirst: 'Trang kinh Phật! Mang theo, sẽ có lúc cần đến.'
 };
 
-// Đố ghép tiếng của sứ giả Tống (LCU-00 §5.1, duyệt 29/12/2026) — dùng ở LCU-L2.
+// Đố ghép tiếng của sứ giả Tống (LCU-00 §5.1, duyệt 29/12/2026) — màn 2.
 export const WORD_PUZZLES = {
   daiCoViet: {
     name: 'Sứ giả nhà Tống', intro: 'Ta là sứ nhà Tống. Ghép đúng chữ này, ta sẽ nhường đường!',
     hint: 'Tên nước ta thời vua Lý Công Uẩn', answer: ['ĐẠI', 'CỒ', 'VIỆT'], extra: ['NAM', 'XUÂN'],
     done: 'ĐẠI CỒ VIỆT'
+  },
+  chieuDoiDo: {
+    name: 'Sứ giả nhà Tống', intro: 'Ta là sứ nhà Tống. Ghép đúng chữ này, ta sẽ nhường đường!',
+    hint: 'Bài viết của vua nói về việc chuyển kinh đô', answer: ['CHIẾU', 'DỜI', 'ĐÔ'], extra: ['NÚI', 'SÔNG'],
+    done: 'CHIẾU DỜI ĐÔ'
   }
 };
 

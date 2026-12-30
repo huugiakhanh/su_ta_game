@@ -1,6 +1,6 @@
 {
   "chapter": "ly-cong-uan",
-  "version": "32.LCU_ART_01.A2",
+  "version": "32.LCU_ART_02.B2R",
   "assets": [
     {
       "id": "NPC_LY_CONG_UAN_YOUNG",
@@ -674,6 +674,310 @@
         }
       ],
       "qa_notes": "Chép cùng ID từ manifest_nq.json (chương 7) — DBL-L1."
+    },
+    {
+      "id": "NPC_VAN_HANH",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_VAN_HANH/npc_van_hanh_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "talk",
+          "file": "npc/NPC_VAN_HANH/npc_van_hanh_talk.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_02 Gate B1-R, report for revised QA"
+    },
+    {
+      "id": "NPC_DAO_CAM_MOC",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_DAO_CAM_MOC/npc_dao_cam_moc_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "talk",
+          "file": "npc/NPC_DAO_CAM_MOC/npc_dao_cam_moc_talk.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_02 Gate B1-R, report for revised QA"
+    },
+    {
+      "id": "NPC_LCU_SONG_ENVOY",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_LCU_SONG_ENVOY/npc_lcu_song_envoy_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "talk",
+          "file": "npc/NPC_LCU_SONG_ENVOY/npc_lcu_song_envoy_talk.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "bow",
+          "file": "npc/NPC_LCU_SONG_ENVOY/npc_lcu_song_envoy_bow.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_02 Gate B1-R, report for revised QA"
+    },
+    {
+      "id": "NPC_LY_KHANH_VAN",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_LY_KHANH_VAN/npc_ly_khanh_van_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "talk",
+          "file": "npc/NPC_LY_KHANH_VAN/npc_ly_khanh_van_talk.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_02 Gate B2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "PORTRAIT_VAN_HANH",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_VAN_HANH/portrait_van_hanh_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_02 Gate B2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "PORTRAIT_DAO_CAM_MOC",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_DAO_CAM_MOC/portrait_dao_cam_moc_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_02 Gate B2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "PORTRAIT_LY_KHANH_VAN",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_LY_KHANH_VAN/portrait_ly_khanh_van_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_02 Gate B2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "PORTRAIT_LCU_SONG_ENVOY",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_LCU_SONG_ENVOY/portrait_lcu_song_envoy_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_02 Gate B2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "ICON_BUFF_LCU_CHAN_MENH",
+      "category": "icon",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "none",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "icon/ICON_BUFF_LCU_CHAN_MENH/icon_buff_lcu_chan_menh_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_02 Gate B2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "ICON_BUFF_LCU_LONG_DAN",
+      "category": "icon",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "none",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "icon/ICON_BUFF_LCU_LONG_DAN/icon_buff_lcu_long_dan_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_02 Gate B2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "ICON_SK_LCU_RONG_CUON",
+      "category": "icon",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "none",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "icon/ICON_SK_LCU_RONG_CUON/icon_sk_lcu_rong_cuon_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_02 Gate B2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "ITEM_LCU_SUTRA_PAGE",
+      "category": "item",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "none",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "item/ITEM_LCU_SUTRA_PAGE/item_lcu_sutra_page_idle.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_02 Gate B2, SPRITE_REPORT_LCU_32.md"
     }
   ]
 }

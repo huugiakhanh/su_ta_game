@@ -1,19 +1,19 @@
 // Định nghĩa chương Lý Công Uẩn (chương 10) cho engine màn chơi. Hợp đồng các
-// trường: engine/chapter.js. Màn 1 thật (LCU-L1); màn 2–3 còn là khung LCU-SKELETON
-// (PLACEHOLDER), thay ở LCU-L2/L3.
+// trường: engine/chapter.js. Màn 1 (LCU-L1), màn 2 (LCU-L2) thật; màn 3 còn là khung
+// LCU-SKELETON (PLACEHOLDER), thay ở LCU-L3.
 
 import { CHUNK_W } from '../../engine/config.js';
 import {
   SPRITE_ROOT, SPRITE_MANIFEST_FILE, MAP_ROOT, MAP_MANIFEST_FILE, BORROWED_MAPS, TILES, FAR_HILLS, PORTRAITS, LEVEL_SPRITES, LEVEL_URLS,
   LEVEL1_CHUNKS, LEVEL1_ZONES, LEVEL1_FINISH_X, LEVEL2_CHUNKS, LEVEL2_ZONES, LEVEL2_FINISH_X, ARENA, LEVEL3_ZONES,
   OBSTACLE_TYPES, QUIZ_STELE_ID, MAP_PROPS_IN_GAME, HAZARD_SPRITES, ENEMY_SPRITES, PROJECTILE_SPRITES, NPC_SPRITES,
-  ITEM, PICKUPS, REWARD_NAMES, TEXT, RESCUE, GUIDE_LOCAL_X
+  ITEM, EXTRA_ITEMS, PICKUPS, REWARD_NAMES, TEXT, RESCUE, GUIDE_LOCAL_X
 } from './config.js';
 import { QUESTIONS } from './questions-data.js';
 import { NPC_DIALOGUES, CHAPTER_END, STORY_LCU_INTRO } from './dialogue-data.js';
 import { SFX, MUSIC, MUSIC_FILES } from './audio-data.js';
 import { level1Content, level1Events, level1StateFields, updateFinale, showAmbush, LEVEL1_DRAW } from './level1.js';
-import { level2Content } from './level2.js';
+import { level2Content, level2Events, level2StateFields, LEVEL2_DRAW } from './level2.js';
 import { level3Content, updateArena } from './level3.js';
 
 export const LY_CONG_UAN = {
@@ -36,6 +36,7 @@ export const LY_CONG_UAN = {
     npcs: NPC_SPRITES
   },
   item: ITEM,
+  extraItems: EXTRA_ITEMS,
   pickups: PICKUPS,
   quizStele: QUIZ_STELE_ID,
   questions: QUESTIONS,
@@ -45,8 +46,8 @@ export const LY_CONG_UAN = {
   text: TEXT,
   // Trung thần cứu ở màn 1 (`rescued`) -> bình an cộng thêm ở màn 3 (LCU-L3).
   rescue: RESCUE,
-  stateFields: level1StateFields,
-  hooks: { draw: LEVEL1_DRAW, onAmbush: showAmbush },
+  stateFields: () => ({ ...level1StateFields(), ...level2StateFields() }),
+  hooks: { draw: { ...LEVEL1_DRAW, ...LEVEL2_DRAW }, onAmbush: showAmbush },
   audio: { sfx: SFX, music: MUSIC, musicFiles: MUSIC_FILES },
   // Tên màn + câu mô tả màn 1: LCU-00 §5.1 (duyệt 29/12/2026).
   levels: {
@@ -69,8 +70,11 @@ export const LY_CONG_UAN = {
       chunks: LEVEL2_CHUNKS, worldWidth: CHUNK_W * LEVEL2_CHUNKS, zones: LEVEL2_ZONES, finishX: LEVEL2_FINISH_X, gate: null,
       sprites: LEVEL_SPRITES[2],
       content: level2Content,
+      events: level2Events,
+      // Trang kinh mang sang màn 3: thêm lượt ném kinh (LCU-L3).
+      saveStakes: state => state.extraCollected.sutra || 0,
       introMessage: 'Màn 2: Thuận lòng người',
-      summary: state => `Bạn đạt ${state.score} điểm.`
+      summary: state => `Bạn thu thập ${state.itemsCollected}/10 Quyển Sách Tinh Hoa, ${state.extraCollected.sutra || 0}/6 trang kinh và đạt ${state.score} điểm.`
     },
     3: {
       id: 3, title: 'Màn 3: Rồng bay lên', url: LEVEL_URLS[3],

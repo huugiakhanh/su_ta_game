@@ -1,6 +1,6 @@
 {
   "chapter": "ly-cong-uan",
-  "version": "32.LCU_ART_01.A2",
+  "version": "32.LCU_ART_02.B2R",
   "stage": {
     "canvas_w": 480,
     "canvas_h": 270,
@@ -66,6 +66,87 @@
       "parallax_hint": 0.5,
       "transition_width": 192,
       "prompt": "raw/a2_trang_left_fix.prompt.txt"
+    },
+    {
+      "id": "BG_LCU_MID_HOA_LU_PALACE_NIGHT",
+      "category": "parallax",
+      "file": "bg/BG_LCU_MID_HOA_LU_PALACE_NIGHT/bg_lcu_mid_hoa_lu_palace_night.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "LCU_ART_02 Gate B1-R, report for revised QA",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192,
+      "prompt": "raw/lcu2_palace_main.prompt.txt"
+    },
+    {
+      "id": "BG_LCU_MID_DIEN_UAN_VILLAGE",
+      "category": "parallax",
+      "file": "bg/BG_LCU_MID_DIEN_UAN_VILLAGE/bg_lcu_mid_dien_uan_village.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "LCU_ART_02 Gate B2, MAP_REPORT_LCU_32.md",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192,
+      "prompt": "raw/lcu2_village_west.prompt.txt"
+    },
+    {
+      "id": "BG_LCU_MID_HOANG_LONG_WHARF",
+      "category": "parallax",
+      "file": "bg/BG_LCU_MID_HOANG_LONG_WHARF/bg_lcu_mid_hoang_long_wharf.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "LCU_ART_02 Gate B2, MAP_REPORT_LCU_32.md",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192,
+      "prompt": "raw/lcu2_wharf_west.prompt.txt"
+    },
+    {
+      "id": "PROP_LCU_KAPOK_TREE",
+      "category": "prop",
+      "file": "prop/PROP_LCU_KAPOK_TREE/prop_lcu_kapok_tree.png",
+      "w": 96,
+      "h": 144,
+      "density": 4,
+      "transparent": true,
+      "frames": 1,
+      "fps": null,
+      "anchor": "bottom",
+      "pivot": "bottom-center",
+      "visible_bbox": {
+        "x": 2.75,
+        "y": 12.5,
+        "w": 90.5,
+        "h": 131.5
+      },
+      "priority": "P0",
+      "status": "IN_GAME",
+      "prompt": "raw/lcu2_kapok_edit.prompt.txt",
+      "tileable_x": false,
+      "qa_notes": "LCU_ART_02 Gate B2, MAP_REPORT_LCU_32.md"
     }
   ]
 }
