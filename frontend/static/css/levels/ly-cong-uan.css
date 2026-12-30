@@ -1,0 +1,25 @@
+/* Chương Lý Công Uẩn — ô trận góc trên phải màn 3 (LCU-L3, boss.js updateBattleHud):
+   GĐ 1 thanh Bình an + đợt cướp; GĐ 2 chân dung thủy quái + 12 nấc giận + số trang kinh. */
+.lcu-hud__portrait { width: 28px; height: 28px; border-radius: 4px; image-rendering: pixelated; }
+.lcu-hud__portrait.img--hibit { image-rendering: auto; }
+.lcu-hud__bar {
+  position: relative;
+  width: 96px;
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid #1a0c08;
+  background: #3a2a22;
+}
+.lcu-hud__fill { display: block; height: 100%; background: linear-gradient(#9fd98a, #4c9a4a); transition: width .2s; }
+.lcu-hud__fill.is-low { background: linear-gradient(#f0a070, #c2452c); }
+.lcu-hud__pips { display: flex; gap: 2px; }
+.lcu-hud__pips i { width: 7px; height: 10px; border: 1px solid #1a0c08; background: linear-gradient(#f0a070, #c2452c); }
+.lcu-hud__pips i:nth-child(4n):not(:last-child) { margin-right: 3px; }
+.lcu-hud__pips i.is-lost { background: #3a2a22; }
+.lcu-hud__page { width: 20px; height: 20px; background-size: 400% 100%; }
+.lcu-hud__note { white-space: nowrap; }
+.lcu-hud__portrait[hidden], .lcu-hud__bar[hidden], .lcu-hud__pips[hidden], .lcu-hud__page[hidden] { display: none; }
+@media (max-width: 540px) {
+  .lcu-hud__bar { width: 60px; }
+  .lcu-hud__pips i { width: 4px; }
+}

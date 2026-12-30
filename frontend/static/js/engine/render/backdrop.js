@@ -44,7 +44,7 @@ export function sceneryAt(key) {
 }
 
 function drawSky() {
-  const { from, to, t } = sceneryAt('sky');
+  const { from, to, t } = altScenery('sky');
   const base = images.maps.layers[from];
   if (base) {
     drawTiledLayer(ctx, base, SKY_PARALLAX, 0);
@@ -67,7 +67,7 @@ function drawFarHills() {
   const hills = LEVEL.farHills ?? CHAPTER.farHills;
   const image = hills && images.maps.layers[hills.id];
   if (!image) return;
-  const { from, to, t } = sceneryAt('sky');
+  const { from, to, t } = altScenery('sky');
   const hidden = id => hills.hiddenUnderSky.includes(id);
   const alpha = to ? (hidden(from) ? 0 : 1) * (1 - t) + (hidden(to) ? 0 : 1) * t : (hidden(from) ? 0 : 1);
   if (alpha <= 0) return;
@@ -97,17 +97,17 @@ function blendContext(width, height) {
   return blend;
 }
 
-// Lớp giữa thay thế (NQ-L3): vùng có `midAlt` và chương đặt `state.midAlt` (0..1)
-// thì hoà lớp giữa sang `midAlt` theo t đó (vd. nền nước rút khi triều hạ).
-function midScenery() {
-  const scene = sceneryAt('mid');
-  const alt = LEVEL.zones[zoneIndexAt(state.cameraX + VIEW_W / 2)].midAlt;
+// Lớp thay thế: vùng có `midAlt` (NQ-L3) / `skyAlt` (LCU-L3) và chương đặt `state.midAlt`
+// (0..1) thì hoà lớp giữa / trời sang ảnh đó theo cùng t (vd. nước rút, trời giông tạnh).
+function altScenery(key) {
+  const scene = sceneryAt(key);
+  const alt = LEVEL.zones[zoneIndexAt(state.cameraX + VIEW_W / 2)][`${key}Alt`];
   if (!alt || !(state.midAlt > 0) || scene.to) return scene;
   return { from: scene.from, to: alt, t: Math.min(1, state.midAlt) };
 }
 
 function drawMidground() {
-  const { from, to, t } = midScenery();
+  const { from, to, t } = altScenery('mid');
   const a = images.maps.layers[from];
   const b = to ? images.maps.layers[to] : null;
   if (!a && !b) return;

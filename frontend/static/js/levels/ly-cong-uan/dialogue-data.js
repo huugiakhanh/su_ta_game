@@ -1,6 +1,7 @@
 // Thoại chương Lý Công Uẩn. Nội dung đã duyệt 29/12/2026 (docs/SUTA_LCU_TASK_00.md
 // §4–5) là Source of Truth, chép NGUYÊN VĂN, không tự sửa. Đố chữ màn 2 ở config.js
-// (WORD_PUZZLES); cutscene màn 3 đưa vào ở LCU-L3.
+// (WORD_PUZZLES); câu trong trận màn 3 cũng ở đó
+// (BATTLE_TEXT).
 
 // Màn 2 — 3 NPC (LCU-00 §4.1–4.3): bỏ ghi chú trong ngoặc và dấu nhấn của tài liệu.
 // Đáp án đúng đứng đầu (engine tự xáo khi hiện). Khoá NPC trùng khoá pool câu hỏi.
@@ -88,6 +89,21 @@ export const STORY_LCU_INTRO = {
 export const STORY_LCU_FINALE = {
   ...LY_CONG_UAN_YOUNG,
   lines: ['Cảm ơn bạn đã đi cùng ta. Từ nay, ta được giao chỉ huy đội quân canh giữ cung vua.']
+};
+
+// Màn 3: cảnh cuối — LCU-00 §5.2 (duyệt 29/12/2026). Hai câu đầu là lời kể (task card L3 Q2).
+export const STORY_LCU_CALM = {
+  name: 'Truyện kể',
+  lines: ['Thủy quái dịu lại, nhẹ nhàng đẩy thuyền rồng đi tiếp. Mây đen tan hết.']
+};
+export const STORY_LCU_DRAGON = {
+  name: 'Truyện kể',
+  lines: ['Truyền thuyết kể rằng khi thuyền vua đến thành Đại La, một con rồng vàng hiện ra.']
+};
+export const STORY_LCU_KING = {
+  name: 'Vua Lý Thái Tổ',
+  portrait: 'PORTRAIT_LY_THAI_TO',
+  lines: ['Từ nay, thành Đại La có tên là Thăng Long!']
 };
 
 // Panel kết chương (LCU-00 §5.3, duyệt 29/12/2026).

@@ -75,7 +75,7 @@ Engine ở `frontend/static/js/engine/` chạy **mọi chương**. Phần riêng
 - **Đạn choáng**: `projectiles[…].stun` → `stunPlayer` thay `hurtPlayer` (có `damage` > 0 thì trừ máu rồi choáng); dùng được với `lob`.
 - **Strip vác riêng** (NQ-L2): `CHAPTER.burdenAnims = { idle, run }` thay `burden_idle`/`burden_run` khi strip có trong manifest (`render/player.js`); chương không khai báo thì như cũ.
 - **Số cọc sang màn sau** (NQ-L3): `main.js` truyền `stakes` (tiến trình) vào `LEVEL.content(options)`.
-- **Lớp giữa thay thế** (NQ-L3): vùng có `midAlt` thì `assets.js` nạp thêm; chương đặt `state.midAlt` (0..1) để `backdrop.js` hoà lớp giữa sang đó (t ≥ 1 vẽ thẳng; canvas phụ cỡ 0 thì vẽ thẳng).
+- **Lớp giữa thay thế** (NQ-L3): vùng có `midAlt` thì `assets.js` nạp thêm; chương đặt `state.midAlt` (0..1) để `backdrop.js` hoà lớp giữa sang đó (t ≥ 1 vẽ thẳng; canvas phụ cỡ 0 thì vẽ thẳng). **Trời thay thế** (LCU-L3): `zones[i].skyAlt` hoà theo cùng `state.midAlt`.
 - **Hệ số tốc độ kỹ năng** (NQ-L3): `CHAPTER.skills.moveFactor?()` nhân tốc độ chạy (`player.js`) và chèo thuyền (`hazards.js updateBoat`).
 - **NPC hồi tưởng** (NQ-L2): `sprites.npcs[id].memorial` vẽ NPC xám (`ctx.filter`) + alpha ×0,7; `dialogues[id].memorial: true` làm chân dung khung thoại NPC trắng đen (cốt truyện giữ quy ước `memorial !== false`).
 

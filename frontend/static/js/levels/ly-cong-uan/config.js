@@ -1,10 +1,9 @@
 // Hằng số RIÊNG chương Lý Công Uẩn (chương 10) — không chứa logic. Hằng số chung
 // mọi chương ở engine/config.js. Mọi toạ độ/kích thước/tốc độ là pixel logic.
 //
-// Màn 1 (LCU-L1) và màn 2 (LCU-L2) thật với asset riêng LCU_ART_01/02. Màn 3 còn là
-// khung LCU-SKELETON (PLACEHOLDER, thay ở LCU-L3): nền giữa mượn chương 9, lính tạm
-// là ngự lâm. Trời, tile, bia chương 1; sách chương 2; nước chương 3; trời đêm
-// chương 4; đồi xa chương 8 qua BORROWED_MAPS. Không import file nào của chương 1–9.
+// Cả 3 màn dùng asset riêng LCU_ART_01/02/03. Trời, tile, bia chương 1; sách chương 2;
+// nước chương 3; trời đêm chương 4; đồi xa chương 8 qua BORROWED_MAPS. Không import
+// file nào của chương 1–9.
 // Mọi số DESIGN_BASELINE.
 
 import { CHUNK_W } from '../../engine/config.js';
@@ -14,11 +13,11 @@ export const SPRITE_ROOT = '/static/assets/images/ly-cong-uan/sprites-32bit/';
 export const SPRITE_MANIFEST_FILE = 'manifest_lcu.json';
 export const MAP_ROOT = '/static/assets/images/ly-cong-uan/maps-32bit/';
 export const MAP_MANIFEST_FILE = 'maps_lcu.json';
-// Asset map chương 1–4, 8, 9 (engine assets.js addBorrowedMaps).
+// Asset map chương 1–4, 8 (engine assets.js addBorrowedMaps).
 export const BORROWED_MAPS = [{
   root: '/static/assets/images/trung-trac/maps-32bit/',
   manifest: 'maps_tt.json',
-  ids: ['BG_TT_SKY_DAY', 'TILESET_TT_GROUND', 'TILESET_TT_TERRAIN', 'PROP_TT_QUIZ_STELE']
+  ids: ['BG_TT_SKY_DAY', 'BG_TT_SKY_STORM', 'TILESET_TT_GROUND', 'TILESET_TT_TERRAIN', 'PROP_TT_QUIZ_STELE']
 }, {
   root: '/static/assets/images/ba-trieu/maps-32bit/',
   manifest: 'maps_bt.json',
@@ -35,11 +34,6 @@ export const BORROWED_MAPS = [{
   root: '/static/assets/images/trieu-quang-phuc/maps-32bit/',
   manifest: 'maps_tqp.json',
   ids: ['BG_TQP_SKY_NIGHT']
-}, {
-  // Nền giữa tạm của màn 3 khung.
-  root: '/static/assets/images/le-hoan/maps-32bit/',
-  manifest: 'maps_lh.json',
-  ids: ['BG_LH_MID_THAN_PHU_ESTUARY']
 }];
 // Mặt nước khe sông `'~'` (số chép chương 9).
 export const TILES = {
@@ -52,7 +46,7 @@ export const FAR_HILLS = { id: 'BG_DBL_FAR_HOA_LU', parallax: 0.2, bottomY: 230,
 // Ảnh DOM riêng chương (chân dung, icon phần thưởng).
 export const PORTRAITS = [
   'PORTRAIT_LY_CONG_UAN_YOUNG', 'PORTRAIT_VAN_HANH', 'PORTRAIT_DAO_CAM_MOC', 'PORTRAIT_LY_KHANH_VAN', 'PORTRAIT_LCU_SONG_ENVOY',
-  'ICON_BUFF_LCU_CHAN_MENH', 'ICON_BUFF_LCU_LONG_DAN', 'ICON_SK_LCU_RONG_CUON'
+  'PORTRAIT_LY_THAI_TO', 'PORTRAIT_LCU_RIVER_MONSTER', 'ICON_BUFF_LCU_CHAN_MENH', 'ICON_BUFF_LCU_LONG_DAN', 'ICON_SK_LCU_RONG_CUON'
 ];
 
 // Sprite canvas mỗi màn cần. ITEM_LND_HEAL ở mọi màn: engine drawPickups tra ảnh
@@ -65,7 +59,9 @@ export const LEVEL_SPRITES = {
     'NPC_LCU_SONG_ENVOY'],
   2: ['NPC_VAN_HANH', 'NPC_DAO_CAM_MOC', 'NPC_LY_KHANH_VAN', 'NPC_LCU_SONG_ENVOY', 'ITEM_LCU_SUTRA_PAGE',
     'EN_LCU_ROYAL_GUARD', 'EN_LCU_ASSASSIN', 'OB_LCU_LANTERN', 'TR_LH_ROCKFALL', 'FX_BT_STUN', 'ITEM_LND_HEAL'],
-  3: ['EN_LCU_ROYAL_GUARD', 'ITEM_LND_HEAL']
+  3: ['BOSS_LCU_RIVER_MONSTER', 'EN_LCU_RIVER_PIRATE', 'NPC_LCU_SCROLL_OFFICIAL', 'NPC_LY_THAI_TO', 'OB_LCU_PIRATE_BOAT',
+    'FX_LCU_RIDE_DRAGON', 'FX_LCU_THANG_LONG_DRAGON', 'FX_LCU_LIGHTNING', 'FX_LCU_LOTUS', 'FX_LCU_RIVER_WAVE',
+    'FX_NQ_WHIRLPOOL', 'FX_NQ_SPLASH', 'PJ_SPEAR', 'ITEM_LCU_SUTRA_PAGE', 'ITEM_LND_HEAL']
 };
 
 // URL trang từng màn (route ở backend/routes/pages.py).
@@ -206,20 +202,85 @@ export const EXTRA_ITEMS = {
   }
 };
 
-// ---- Màn 3 "Rồng bay lên" — PLACEHOLDER, thay ở LCU-L3 ----
-// Đấu trường 1 chunk, 3 đợt lính ra từ mép phải; hết đợt 3 + hết quân thì thắng.
-export const ARENA = { width: CHUNK_W, playerStartX: 170, spawnX: CHUNK_W - 60, edge: 40 };
-export const LEVEL3_ZONES = [
-  { id: 'LCU3', x0: 0, x1: ARENA.width, sky: 'BG_TT_SKY_DAY', mid: 'BG_LH_MID_THAN_PHU_ESTUARY' }
+// ---- Màn 3 "Rồng bay lên" (LCU-L3, docs/SUTA_LCU_TASK_L3_01.md) ----
+// Đấu trường 1 chunk là boong thuyền rồng; số đo ảnh LCU_ART_03 tính từ pivot.
+export const ARENA = { width: CHUNK_W, playerStartX: 230 };
+export const LEVEL3_ZONES = [{
+  id: 'LCU3', x0: 0, x1: ARENA.width, sky: 'BG_TT_SKY_STORM', skyAlt: 'BG_TT_SKY_DAY',
+  mid: 'BG_LCU_MID_RED_RIVER_STORM', midAlt: 'BG_LCU_MID_DAI_LA_WHARF'
+}];
+// Sông Hồng, Đại La không có núi đá vôi Hoa Lư.
+export const LEVEL3_FAR_HILLS = { ...FAR_HILLS, hiddenUnderSky: ['BG_TT_SKY_STORM', 'BG_TT_SKY_DAY'] };
+export const DRIFT_SPEED = 40;
+// Chỗ người chơi + cướp đi được trên boong.
+export const DECK = { x0: 40, x1: 728, center: 384 };
+// waterRow: số hàng trong suốt đầu ảnh nước; backWaterY: mép nước sau thuyền, che cả cỏ trên
+// mặt đất của engine; frontWaterY: mép nước che đáy mạn thuyền.
+export const DRAGON_BOAT = { id: 'PROP_LCU_DRAGON_BOAT', deckY: 112, waterRow: 6, backWaterY: 238, frontWaterY: 262 };
+export const KING = { id: 'NPC_LY_THAI_TO', x: 200, officialId: 'NPC_LCU_SCROLL_OFFICIAL' };
+export const OFFICIALS = [304, 384, 464];
+// Bình an: lao trúng quan văn −hit, quan hoảng sợ `panic` s; hết thì thua.
+export const PEACE = { base: 100, perRescue: 10, hit: 12, panic: 1.5 };
+
+// GĐ 1. Thuyền cướp tấp sau lan can; `deck` = sàn thuyền, `hand` = tay lúc lao rời (từ chân cướp).
+export const PIRATE = { id: 'EN_LCU_RIVER_PIRATE', w: 18, h: 34, hp: 2, leapTime: .7, leapHeight: 44, gap: 1.2 };
+export const PIRATE_BOAT = {
+  id: 'OB_LCU_PIRATE_BOAT', left: 140, right: 630, footY: 246, deck: 9.5, hand: { x: 19, y: 31.75 },
+  speed: 150, offscreen: 60, landing: 64
+};
+// Lao: báo `warn` s, chỉ nhắm quan cách thuyền ≤ reach (đạn engine tự mất sau 276 px).
+export const SPEAR = { id: 'PJ_SPEAR', warn: .8, reach: 250, aimY: 25, fallenLife: .8 };
+export const LIGHTNING = { id: 'FX_LCU_LIGHTNING', warn: .9, w: 28 };
+// boats: -1 trái, 1 phải. every: giây giữa 2 lao. bolts: giây đánh sét tính từ lao đầu.
+export const PIRATE_WAVES = [
+  { boats: [1], throws: 3, every: 2.4, boarders: 1, bolts: [] },
+  { boats: [-1], throws: 4, every: 2.2, boarders: 1, bolts: [2.5, 6.5] },
+  { boats: [1], throws: 4, every: 2, boarders: 2, bolts: [2, 6] },
+  { boats: [1, -1], throws: 6, every: 1.9, boarders: 2, bolts: [2, 5.5, 9] }
 ];
-// Mỗi đợt: quân ra ở giây `at` tính từ đầu đợt, lệch `dx` so với spawnX.
-export const WAVES = {
-  gap: 1.5,
-  groups: [
-    [{ at: 0 }, { at: 1.2, dx: -40 }],
-    [{ at: 0 }, { at: 1, dx: -40 }, { at: 2 }],
-    [{ at: 0 }, { at: .8, dx: -40 }, { at: 1.6 }]
-  ]
+
+// GĐ 2. head: tâm đầu lúc ngẩng / lúc cúi hẳn (sau bowTime s).
+export const MONSTER = {
+  id: 'BOSS_LCU_RIVER_MONSTER', portrait: 'PORTRAIT_LCU_RIVER_MONSTER', left: 232, right: 570, footY: 252,
+  anger: 12, perRound: 4, idle: 1.2, warn: .7, bow: 2.6, dive: 2,
+  head: { up: { x: 7, y: 98 }, bow: { x: 31, y: 51 }, bowTime: .5 }
+};
+export const SUTRA = { id: 'ITEM_LCU_SUTRA_PAGE', base: 3, regen: 3, gap: .5, reach: 110, speed: 320, score: 100 };
+export const RIVER_WAVE = { id: 'FX_LCU_RIVER_WAVE', w: 32, h: 20, speed: 190, gap: 1.1 };
+export const WHIRL = {
+  id: 'FX_NQ_WHIRLPOOL', left: 16, right: 752, footY: 268, time: 3, pull: 70, edge: 24, toss: 260, tossTime: .35
+};
+
+// GĐ 3. gateX: cổng thành trong ảnh nền bến (logic); nền trôi thêm ít nhất minDrift rồi dừng khi
+// cổng cách giữa khung gateDx; rồng vàng bay cách giữa thuyền dragonDx nên không che cổng.
+export const FINALE3 = {
+  sail: 4, clear: 2.5, dragon: 2.2, king: 1.6, gateX: 285, gateDx: 45, midWidth: 768, minDrift: 300,
+  dragonId: 'FX_LCU_THANG_LONG_DRAGON', dragonY: 212, dragonDx: -70
+};
+
+// Ba phần thưởng màn 2 (skills.js). flyY: chân người chơi lúc bay; back: lưng rồng cao hơn pivot.
+export const SKILLS = {
+  SK_LCU_RONG_CUON: {
+    time: 5, cooldown: 14, speed: 2, flyY: 175, riseSpeed: 180, landSpeed: 90, fx: 'FX_LCU_RIDE_DRAGON', back: 15
+  },
+  BUFF_LCU_LONG_DAN: { chance: .4, base: .15 }
+};
+
+// Câu trong trận: LCU-00 §5.1 (duyệt 29/12/2026), task card L3 §6.4 (duyệt 30/12/2026).
+export const BATTLE_TEXT = {
+  pirates: 'Cướp sông! Chém rơi lao, bảo vệ các quan văn!',
+  monster: 'Thủy quái nổi giận! Hãy ném trang kinh để xoa dịu nó.',
+  peaceLost: 'Các quan văn hoảng sợ quá, thuyền phải quay về. Hãy thử lại!',
+  officialHit: 'Quan văn hoảng sợ! Hãy chém rơi lao!',
+  tooHighRide: 'Thủy quái ngẩng cao quá. Bấm K để bay lên cùng rồng!',
+  tooHighWait: 'Thủy quái ngẩng cao quá. Chờ nó cúi đầu rồi ném nhé!',
+  noPages: 'Chờ một chút, trang kinh sẽ có thêm.',
+  boltHit: 'Bạn bị sét đánh trúng!',
+  waveHit: 'Bạn bị sóng đánh trúng!',
+  whirlHit: 'Bạn bị cuốn vào xoáy nước!',
+  peaceLabel: 'Bình an',
+  pirateLabel: 'Cướp sông',
+  angerLabel: 'Giận'
 };
 
 // Câu hỏi chặn đường (điểm + luật ở engine):
@@ -237,7 +298,7 @@ export const OBSTACLE_TYPES = {};
 // Quyển Sách Tinh Hoa — sprite chương 2 (strip 4 ô 16×16 logic).
 export const ITEM = { sprite: 'ITEM_BT_TINH_HOA', fps: 8 };
 export const QUIZ_STELE_ID = 'PROP_TT_QUIZ_STELE';
-export const MAP_PROPS_IN_GAME = [ITEM.sprite, QUIZ_STELE_ID, TILES.water, KAPOK_TREE_ID];
+export const MAP_PROPS_IN_GAME = [ITEM.sprite, QUIZ_STELE_ID, TILES.water, KAPOK_TREE_ID, DRAGON_BOAT.id];
 
 // ---- Quân địch, hazard, đạn ----
 // Số đo trên ảnh LCU_ART_01 (từ pivot): mũi giáo ngự lâm ô hit 42; 21 — mũi đao thích
@@ -258,8 +319,13 @@ const ROYAL_GUARD = {
 };
 export const ENEMY_SPRITES = {
   normal: { ...ROYAL_GUARD, rules: WATCH },
-  // Màn 3 khung: lính đấu trường đuổi khắp đấu trường, chịu phục 3 s rồi mất.
-  arena: { ...ROYAL_GUARD, rules: { ...GUARD, speed: 70, aggroRange: CHUNK_W }, yieldTime: 3 },
+  // Cướp sông (màn 3): đuổi khắp boong, quay chậm nên điểm huyệt được, chịu phục 3 s rồi mất.
+  // Mũi dao ô hit chỉ tới 13 px từ pivot (LCU_ART_03) nên đứng sát mới đánh.
+  pirate: {
+    id: 'EN_LCU_RIVER_PIRATE', behavior: 'guard', anims: YIELD_ANIMS, yields: true, backstab: 99, yieldTime: 3,
+    rules: { ...GUARD, speed: 70, aggroRange: CHUNK_W, turnDelay: .6, attackReach: 10, attackBoxY: 6, attackBoxH: 12 },
+    attackMessage: 'Bạn bị cướp sông đánh trúng!', contactMessage: 'Bạn va phải cướp sông!', defeatMessage: 'Cướp sông đã chịu phục.'
+  },
   brief: { ...ROYAL_GUARD, rules: WATCH, yieldTime: 3 },
   jailer: {
     id: 'EN_LCU_JAILER', behavior: 'guard', anims: YIELD_ANIMS, yields: true, backstab: 99,
@@ -316,7 +382,8 @@ export const HAZARD_SPRITES = {
   }
 };
 export const PROJECTILE_SPRITES = {
-  crossbowBolt: { id: 'PJ_CROSSBOW_BOLT', anim: 'idle', w: 12, h: 3, hitMessage: 'Bạn trúng tên nỏ!' }
+  crossbowBolt: { id: 'PJ_CROSSBOW_BOLT', anim: 'idle', w: 12, h: 3, hitMessage: 'Bạn trúng tên nỏ!' },
+  spear: { id: 'PJ_SPEAR', anim: 'idle', w: 20, h: 4, speed: 170, hitMessage: 'Bạn trúng lao!' }
 };
 // holdGap: mép đạo cụ vươn trước tâm (LCU_ART_02: khay áo 16, chỉ tay 14, thư 13) + vài px.
 const NPC_ANIMS = { idle: 'idle', talk: 'talk' };
@@ -331,7 +398,7 @@ export const NPC_SPRITES = {
 export const PICKUPS = { heal: { id: 'ITEM_LND_HEAL', anim: 'idle' } };
 
 // ---- Phần thưởng màn 2 (id khớp seed backend/migrations/016_ly_cong_uan.sql) ----
-// Tên theo docs/SUTA_LCU_TASK_00.md §3.4 (duyệt 29/12/2026); cơ chế ở LCU-L3.
+// Tên theo docs/SUTA_LCU_TASK_00.md §3.4 (duyệt 29/12/2026); cơ chế ở skills.js (SKILLS).
 export const REWARD_NAMES = {
   BUFF_LCU_CHAN_MENH: 'Chân Mệnh Thiên Tử',
   BUFF_LCU_LONG_DAN: 'Lòng Dân',

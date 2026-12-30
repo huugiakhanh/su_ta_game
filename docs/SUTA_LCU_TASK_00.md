@@ -66,8 +66,8 @@ Mẫu tham chiếu: chương Lê Hoàn ([SUTA_LH_TASK_00.md](SUTA_LH_TASK_00.md)
 | LCU-ENGINE ([task card](SUTA_LCU_TASK_ENGINE_01.md)) | **Xong 29/12** ([report](REPORT_LCU-ENGINE.md)): E1–E7 (mục 3.5) + `?layout=engine` màn 1 | SKELETON |
 | LCU-L1 ([task card](SUTA_LCU_TASK_L1_01.md), [report](REPORT_LCU-L1.md), xong 30/12/2026, chờ chơi tay) + `LCU_ART_01` | Màn 1; mở thẻ trang chủ | ENGINE |
 | LCU-L2 ([task card](SUTA_LCU_TASK_L2_01.md), [report](REPORT_LCU-L2.md), xong 30/12/2026, chờ chơi tay) + `LCU_ART_02` | Màn 2 | L1, mục 4 đã duyệt |
-| LCU-L3 + `LCU_ART_03` | Màn 3 | L2 |
-| Nhạc | Prompt Gemini cho `audio/ly-cong-uan/level1–3.mp3` | — |
+| LCU-L3 ([task card](SUTA_LCU_TASK_L3_01.md), [report](REPORT_LCU-L3.md)) + `LCU_ART_03` — xong 30/12/2026, chờ chơi tay | Màn 3 | L2 |
+| Nhạc ([prompt + kết quả kiểm](archive/GEMINI_PROMPT_LCU_MUSIC.md)) — xong 30/12/2026 | Prompt Gemini cho `audio/ly-cong-uan/level1–3.mp3` | — |
 
 Mỗi giai đoạn: kế hoạch → duyệt → code → `pytest tests` + `/verify-ui` → `/task-report`. Đổi engine thì chơi lại các màn chương trước và các layout thử (rule `engine.md`).
 

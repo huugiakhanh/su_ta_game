@@ -87,10 +87,10 @@ export function loadSharedManifest() {
 // khi trời của MỌI vùng đều che đồi xa (farHills.hiddenUnderSky — vd. màn 3 Trưng Trắc).
 function backdropIds() {
   const hills = LEVEL.farHills ?? CHAPTER.farHills;
-  const skies = LEVEL.zones.map(zone => zone.sky);
+  const skies = LEVEL.zones.flatMap(zone => [zone.sky, zone.skyAlt].filter(Boolean));
   const hillsVisible = hills && skies.some(sky => !hills.hiddenUnderSky.includes(sky));
-  // `midAlt` = lớp giữa thay thế của vùng (NQ-L3: nền nước rút), chương hoà sang qua `state.midAlt`.
-  return [...new Set([...LEVEL.zones.flatMap(zone => [zone.sky, zone.mid, zone.midAlt].filter(Boolean)), ...(hillsVisible ? [hills.id] : [])])];
+  // `midAlt` / `skyAlt` = lớp giữa / trời thay thế của vùng (NQ-L3, LCU-L3), chương hoà sang qua `state.midAlt`.
+  return [...new Set([...LEVEL.zones.flatMap(zone => [zone.sky, zone.skyAlt, zone.mid, zone.midAlt].filter(Boolean)), ...(hillsVisible ? [hills.id] : [])])];
 }
 
 // Gom tile theo vùng và vai trò (surface / fill / left-edge / right-edge /

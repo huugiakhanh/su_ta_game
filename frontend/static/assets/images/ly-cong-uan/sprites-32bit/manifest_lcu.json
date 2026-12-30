@@ -1,6 +1,6 @@
 {
   "chapter": "ly-cong-uan",
-  "version": "32.LCU_ART_02.B2R",
+  "version": "32.LCU_ART_03.C2",
   "assets": [
     {
       "id": "NPC_LY_CONG_UAN_YOUNG",
@@ -674,7 +674,7 @@
         }
       ],
       "qa_notes": "Chép cùng ID từ manifest_nq.json (chương 7) — DBL-L1."
-    },
+    },
     {
       "id": "NPC_VAN_HANH",
       "category": "npc",
@@ -978,6 +978,434 @@
         }
       ],
       "qa_notes": "LCU_ART_02 Gate B2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "BOSS_LCU_RIVER_MONSTER",
+      "category": "boss",
+      "priority": "P0",
+      "frame_w": 128,
+      "frame_h": 128,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "rise",
+          "file": "boss/BOSS_LCU_RIVER_MONSTER/boss_lcu_river_monster_rise.png",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "idle",
+          "file": "boss/BOSS_LCU_RIVER_MONSTER/boss_lcu_river_monster_idle.png",
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "bow",
+          "file": "boss/BOSS_LCU_RIVER_MONSTER/boss_lcu_river_monster_bow.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "roar",
+          "file": "boss/BOSS_LCU_RIVER_MONSTER/boss_lcu_river_monster_roar.png",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": 5
+        },
+        {
+          "name": "soothed",
+          "file": "boss/BOSS_LCU_RIVER_MONSTER/boss_lcu_river_monster_soothed.png",
+          "frames": 4,
+          "fps": 10,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "calm",
+          "file": "boss/BOSS_LCU_RIVER_MONSTER/boss_lcu_river_monster_calm.png",
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_03 C1-R strips normalized; C2 poses pending visual QA in SPRITE_REPORT_LCU_32.md."
+    },
+    {
+      "id": "EN_LCU_RIVER_PIRATE",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_LCU_RIVER_PIRATE/en_lcu_river_pirate_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "walk",
+          "file": "enemy/EN_LCU_RIVER_PIRATE/en_lcu_river_pirate_walk.png",
+          "frames": 8,
+          "fps": 11,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "throw",
+          "file": "enemy/EN_LCU_RIVER_PIRATE/en_lcu_river_pirate_throw.png",
+          "frames": 8,
+          "fps": 16,
+          "loop": false,
+          "hit_frame": 5
+        },
+        {
+          "name": "jump",
+          "file": "enemy/EN_LCU_RIVER_PIRATE/en_lcu_river_pirate_jump.png",
+          "frames": 4,
+          "fps": 10,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "attack_01",
+          "file": "enemy/EN_LCU_RIVER_PIRATE/en_lcu_river_pirate_attack_01.png",
+          "frames": 9,
+          "fps": 18,
+          "loop": false,
+          "hit_frame": 4
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_LCU_RIVER_PIRATE/en_lcu_river_pirate_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "yield",
+          "file": "enemy/EN_LCU_RIVER_PIRATE/en_lcu_river_pirate_yield.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_03 Gate C2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "NPC_LCU_SCROLL_OFFICIAL",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_LCU_SCROLL_OFFICIAL/npc_lcu_scroll_official_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "panic",
+          "file": "npc/NPC_LCU_SCROLL_OFFICIAL/npc_lcu_scroll_official_panic.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "cheer",
+          "file": "npc/NPC_LCU_SCROLL_OFFICIAL/npc_lcu_scroll_official_cheer.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_03 Gate C2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "NPC_LY_THAI_TO",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_LY_THAI_TO/npc_ly_thai_to_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "raise",
+          "file": "npc/NPC_LY_THAI_TO/npc_ly_thai_to_raise.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_03 Gate C2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "PORTRAIT_LY_THAI_TO",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_LY_THAI_TO/portrait_ly_thai_to_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_03 Gate C2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "PORTRAIT_LCU_RIVER_MONSTER",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_LCU_RIVER_MONSTER/portrait_lcu_river_monster_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_03 Gate C2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "OB_LCU_PIRATE_BOAT",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 96,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "move",
+          "file": "obstacle/OB_LCU_PIRATE_BOAT/ob_lcu_pirate_boat_move.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_03 Gate C2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "FX_LCU_RIDE_DRAGON",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 96,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "loop",
+          "file": "fx/FX_LCU_RIDE_DRAGON/fx_lcu_ride_dragon_loop.png",
+          "frames": 8,
+          "fps": 10,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_03 Gate C2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "FX_LCU_THANG_LONG_DRAGON",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 192,
+      "frame_h": 160,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "rise",
+          "file": "fx/FX_LCU_THANG_LONG_DRAGON/fx_lcu_thang_long_dragon_rise.png",
+          "frames": 8,
+          "fps": 8,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "loop",
+          "file": "fx/FX_LCU_THANG_LONG_DRAGON/fx_lcu_thang_long_dragon_loop.png",
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_03 Gate C2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "FX_LCU_LIGHTNING",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 240,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "strike",
+          "file": "fx/FX_LCU_LIGHTNING/fx_lcu_lightning_strike.png",
+          "frames": 5,
+          "fps": 14,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_03 Gate C2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "FX_LCU_LOTUS",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "burst",
+          "file": "fx/FX_LCU_LOTUS/fx_lcu_lotus_burst.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_03 Gate C2, SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "FX_NQ_WHIRLPOOL",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "fx/FX_NQ_WHIRLPOOL/fx_nq_whirlpool_idle.png",
+          "frames": 8,
+          "fps": 10,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_03: inherited byte-identical PNG from ngo-quyen."
+    },
+    {
+      "id": "PJ_SPEAR",
+      "category": "projectile",
+      "priority": "P1",
+      "frame_w": 32,
+      "frame_h": 8,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "projectile/PJ_SPEAR/pj_spear_idle.png",
+          "frames": 1,
+          "fps": 1,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_03: inherited byte-identical PNG from ngo-quyen."
+    },
+    {
+      "id": "FX_NQ_SPLASH",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 24,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "burst",
+          "file": "fx/FX_NQ_SPLASH/fx_nq_splash_burst.png",
+          "frames": 6,
+          "fps": 14,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "LCU_ART_03: inherited byte-identical PNG from le-hoan."
     }
   ]
 }

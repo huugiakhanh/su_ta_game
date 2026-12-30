@@ -1,6 +1,6 @@
 {
   "chapter": "ly-cong-uan",
-  "version": "32.LCU_ART_02.B2R",
+  "version": "32.LCU_ART_03.C2",
   "stage": {
     "canvas_w": 480,
     "canvas_h": 270,
@@ -66,7 +66,7 @@
       "parallax_hint": 0.5,
       "transition_width": 192,
       "prompt": "raw/a2_trang_left_fix.prompt.txt"
-    },
+    },
     {
       "id": "BG_LCU_MID_HOA_LU_PALACE_NIGHT",
       "category": "parallax",
@@ -147,6 +147,69 @@
       "prompt": "raw/lcu2_kapok_edit.prompt.txt",
       "tileable_x": false,
       "qa_notes": "LCU_ART_02 Gate B2, MAP_REPORT_LCU_32.md"
+    },
+    {
+      "id": "PROP_LCU_DRAGON_BOAT",
+      "category": "prop",
+      "file": "prop/PROP_LCU_DRAGON_BOAT/prop_lcu_dragon_boat.png",
+      "w": 704,
+      "h": 136,
+      "density": 4,
+      "transparent": true,
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "anchor": "bottom",
+      "pivot": "bottom-center",
+      "visible_bbox": {
+        "x": 5.5,
+        "y": 51.75,
+        "w": 693.0,
+        "h": 84.25
+      },
+      "deck_y": 112,
+      "tileable_x": false,
+      "prompt": "raw/lcu3_c1_boat.prompt.txt",
+      "qa_notes": "LCU_ART_03 Gate C1, MAP_REPORT_LCU_32.md"
+    },
+    {
+      "id": "BG_LCU_MID_RED_RIVER_STORM",
+      "category": "parallax",
+      "file": "bg/BG_LCU_MID_RED_RIVER_STORM/bg_lcu_mid_red_river_storm.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "anchor": "bottom-at-GROUND_Y",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192,
+      "prompt": "raw/lcu3_c1_storm.prompt.txt",
+      "qa_notes": "LCU_ART_03 Gate C1, MAP_REPORT_LCU_32.md. Nguồn nối: raw/lcu3_c1_storm_ext.prompt.txt"
+    },
+    {
+      "id": "BG_LCU_MID_DAI_LA_WHARF",
+      "category": "parallax",
+      "file": "bg/BG_LCU_MID_DAI_LA_WHARF/bg_lcu_mid_dai_la_wharf.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192,
+      "prompt": "raw/lcu3_c2_wharf_w.prompt.txt",
+      "qa_notes": "LCU_ART_03 Gate C2, MAP_REPORT_LCU_32.md"
     }
   ]
 }

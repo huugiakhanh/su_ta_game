@@ -1,5 +1,9 @@
 {% extends "gameplay/base.html" %}
-{# Chương Lý Công Uẩn — dùng chung 3 màn. Khung chung ở gameplay/base.html. LCU-SKELETON: chưa có khe kỹ năng (LCU-L3). #}
+{# Chương Lý Công Uẩn — dùng chung 3 màn. Khung chung ở gameplay/base.html. Khe kỹ năng + ô trận màn 3 (LCU-L3). #}
+
+{% block chapter_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/ly-cong-uan.css') }}">
+{% endblock %}
 
 {% block chapter_name %}Lý Công Uẩn{% endblock %}
 {% block brand %}SUTA · LÝ CÔNG UẨN{% endblock %}
@@ -7,11 +11,28 @@
 {% block item_label %}Quyển Sách Tinh Hoa đã thu thập{% endblock %}
 {% block item_glyph %}📖{% endblock %}
 
-{% block skill_slots %}{% endblock %}
+{% block skill_slots %}
+        <div class="skill" data-skill="SK_LCU_RONG_CUON" hidden>
+          <img class="skill__icon" alt="Rồng Cuộn" width="64" height="64">
+          <i class="skill__cd"></i><span class="skill__time"></span><kbd class="skill__key">K</kbd>
+        </div>
+        <div class="skill skill--buff" data-skill="BUFF_LCU_CHAN_MENH" hidden>
+          <img class="skill__icon" alt="Chân Mệnh Thiên Tử" width="64" height="64">
+          <i class="skill__cd"></i><span class="skill__time"></span>
+        </div>
+        <div class="skill skill--buff" data-skill="BUFF_LCU_LONG_DAN" hidden>
+          <img class="skill__icon" alt="Lòng Dân" width="64" height="64">
+          <i class="skill__cd"></i><span class="skill__time"></span>
+        </div>
+{% endblock %}
 
-{% block skill_controls %}{% endblock %}
+{% block skill_controls %}
+          <button class="control control--skill control--skill-1" data-control="skill1" data-skill="SK_LCU_RONG_CUON" aria-label="Rồng Cuộn" hidden><img class="control__icon" alt="" hidden><span class="control__label">RỒNG</span></button>
+{% endblock %}
 
-{% block skill_help %}{% endblock %}
+{% block skill_help %}
+      <span data-skill="SK_LCU_RONG_CUON" hidden><kbd>K</kbd> Rồng Cuộn</span>
+{% endblock %}
 
 {% block chapter_script %}
   <script type="module" src="{{ url_for('static', filename='js/levels/ly-cong-uan/main.js') }}"></script>
