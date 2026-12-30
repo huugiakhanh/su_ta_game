@@ -12,8 +12,9 @@ import { drawBackdrops } from './backdrop.js';
 import { drawGround, drawHoles, drawWaterBanks, drawMud, drawFlats, drawTerrainDebug } from './terrain.js';
 import {
   drawFinishGate, drawQuizSteles, drawItems, drawPickups, drawObstacles, drawPlatforms, drawHazards, drawProjectiles, drawEnemies,
-  drawNpcs, drawCarried, drawRunners, drawExtras, drawDecoys, drawStakeSpots, drawMount, drawGear, drawShield, drawChaser
+  drawNpcs, drawCarried, drawRunners, drawExtras, drawDecoys, drawStakeSpots, drawMount, drawGear, drawShield, drawChaser, drawBlinkMarks
 } from './entities.js';
+import { drawDarkness } from './darkness.js';
 import { drawPlayer } from './player.js';
 import { drawDebugOverlay } from './debug.js';
 
@@ -69,6 +70,9 @@ export function draw(time = 0) {
   drawPlayer(time);
   drawShield(time);
   drawCarried(time);
+  // Đêm tối (LCU-ENGINE E2) phủ lên cảnh, dưới hiệu ứng/chữ của chương.
+  drawDarkness();
+  drawBlinkMarks(time);
   layers.afterPlayer?.(time);
   state.cameraX -= shakeX;
   // Cutscene: tối dần/sáng lại (fade 0..1).

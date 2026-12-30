@@ -417,6 +417,20 @@ kbd {
   .dialogue__answers button, .panel .dialogue__next { min-height: 40px; padding: 6px 10px; }
 }
 
+/* Đố ghép tiếng (LCU-ENGINE E5): hàng ô trống + hàng ô tiếng; ô luôn cao ≥ 44px để chạm. */
+.dialogue__slots, .dialogue__answers.answers--tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.dialogue__slots button, .dialogue__answers.answers--tiles button {
+  min-width: 72px;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+}
+.dialogue__slots button { border-style: dashed; background: #2a1a10; }
+.dialogue__slots button:not(:disabled) { border-style: solid; background: #69231f; }
+.dialogue__answers.answers--tiles button:disabled { opacity: .35; cursor: default; }
+
 /* Phần tử ẩn trong khung hội thoại (.answers có display riêng). */
 .dialogue [hidden] { display: none; }
 

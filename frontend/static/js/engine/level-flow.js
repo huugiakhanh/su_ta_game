@@ -8,10 +8,10 @@ import { state, bossAlive, npcLocked } from './state.js';
 import { pressed } from './input.js';
 import { showMessage, tickMessage, updateHud } from './ui.js';
 import { aabb, groundYAt } from './geometry.js';
-import { setAnim, tickAnim } from './animation.js';
+import { setAnim, tickAnim, getAnimMeta, animLength } from './animation.js';
 import { VIEW_W, VIEW_H, NPC_RULES, NPC_RESCUE, INTRO, ITEM_HITBOX, GRAVITY, HEAL_PICKUP } from './config.js';
 import { CHAPTER, LEVEL } from './chapter.js';
-import { openNpcDialogue, openStory, openQuiz } from './dialogue.js';
+import { openNpcDialogue, openStory, openQuiz, openWordPuzzle } from './dialogue.js';
 import { playSfx } from './audio.js';
 import { respawnAfterFall, hurtPlayer, playerImmune } from './damage.js';
 import { updatePlayerControl, updateAttack, updatePlayerAnimation } from './player.js';
@@ -19,6 +19,7 @@ import { updateEnemies, updateSpawner, touchEnemies } from './enemies.js';
 import { updateHazards, updateProjectiles } from './hazards.js';
 import { updateThrown } from './carry.js';
 import { updateTide } from './tide.js';
+import { inDarkZone } from './light.js';
 import { endGame } from './end-game.js';
 
 // Cảnh vào màn (TT-HERO-01), người chơi không điều khiển: tự chạy từ ngoài mép
@@ -154,6 +155,8 @@ export function update(dt) {
   if (!state.running || state.paused) return;
   tickCameraShake(dt);
   if (state.won) return;
+  // Nền tự trôi (LCU-ENGINE E6) chạy cả trong cutscene.
+  state.backdropDrift.x += state.backdropDrift.speed * dt;
   if (state.cutscene) {
     LEVEL.cutscene(dt);
     return;
@@ -195,8 +198,14 @@ export function update(dt) {
   updatePickups(p, dt);
   touchEnemies(p);
 
+  // Vào vùng tối lần đầu (LCU-ENGINE E2).
+  if (!state.darkSeen && inDarkZone(p.x + p.w / 2)) {
+    state.darkSeen = true;
+    if (CHAPTER.text.darkEnter) showMessage(CHAPTER.text.darkEnter, 2600);
+  }
+
   // Câu hỏi chặn đường mở thì dừng game — gặp NPC + sự kiện màn chờ frame sau.
-  if (!updateQuizzes(p) && !updateMeetings(p, dt)) LEVEL.events?.(p, dt);
+  if (!updateQuizzes(p) && !updateMeetings(p, dt) && !updatePuzzles(p, dt)) LEVEL.events?.(p, dt);
 
   // Đấu trường không có điểm về đích (kết thúc bằng boss).
   if (!LEVEL.arena && p.x >= state.finishX) {
@@ -208,7 +217,7 @@ export function update(dt) {
       p.x = state.finishX - 18;
       p.vx = 0;
       showMessage(CHAPTER.text.itemsMissing(state.items.length - state.itemsCollected));
-    } else if (state.npcs.some(npc => !npc.met)) {
+    } else if ([...state.npcs, ...state.puzzles].some(npc => !npc.met)) {
       p.x = state.finishX - 18;
       p.vx = 0;
     } else if (state.stakesPlanted < state.stakesRequired) {
@@ -321,6 +330,37 @@ function updateQuizzes(p) {
   quiz.done = true;
   const title = quiz.npc ? `Câu hỏi về ${CHAPTER.dialogues[quiz.npc].name}` : 'Câu hỏi lịch sử';
   openQuiz(CHAPTER.questions[quiz.stt], { title });
+  return true;
+}
+
+// Trạm đố ghép tiếng (LCU-ENGINE E5): giữ người chơi trước mặt như NPC, tới gần thì
+// mở khung đố; giải xong cúi chào (`bow`, nếu có) rồi mờ dần, hết chặn. Trả về true
+// nếu vừa mở khung.
+function updatePuzzles(p, dt) {
+  state.puzzles.forEach(gate => {
+    if (!gate.met || gate.fade <= 0) return;
+    const sprite = CHAPTER.sprites.npcs?.[gate.id];
+    const meta = sprite?.anims.bow ? getAnimMeta(sprite.id, sprite.anims.bow) : null;
+    gate.bowTime += dt;
+    if (!meta || gate.bowTime >= animLength(meta)) gate.fade = Math.max(0, gate.fade - dt / NPC_RULES.fadeTime);
+  });
+  const gate = state.puzzles.find(item => !item.met);
+  if (!gate) return false;
+  const holdGap = CHAPTER.sprites.npcs?.[gate.id]?.holdGap ?? NPC_RULES.holdGap;
+  if (p.x + p.w > gate.centerX - holdGap) {
+    p.x = gate.centerX - holdGap - p.w;
+    p.vx = 0;
+  }
+  if (gate.centerX - (p.x + p.w) > NPC_RULES.talkDistance + holdGap - NPC_RULES.holdGap) return false;
+  gate.talking = true;
+  openWordPuzzle(gate.puzzle, {
+    npc: gate.id,
+    onDone: () => {
+      gate.talking = false;
+      gate.met = true;
+      gate.bowTime = 0;
+    }
+  });
   return true;
 }
 

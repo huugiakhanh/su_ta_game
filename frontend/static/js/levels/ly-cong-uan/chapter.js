@@ -1,18 +1,18 @@
 // Định nghĩa chương Lý Công Uẩn (chương 10) cho engine màn chơi. Hợp đồng các
-// trường: engine/chapter.js. LCU-SKELETON: 3 màn tối giản bằng asset mượn
-// (PLACEHOLDER) — LCU-ENGINE + LCU-L1/L2/L3 thay nội dung.
+// trường: engine/chapter.js. Màn 1 thật (LCU-L1); màn 2–3 còn là khung LCU-SKELETON
+// (PLACEHOLDER), thay ở LCU-L2/L3.
 
 import { CHUNK_W } from '../../engine/config.js';
 import {
   SPRITE_ROOT, SPRITE_MANIFEST_FILE, MAP_ROOT, MAP_MANIFEST_FILE, BORROWED_MAPS, TILES, FAR_HILLS, PORTRAITS, LEVEL_SPRITES, LEVEL_URLS,
   LEVEL1_CHUNKS, LEVEL1_ZONES, LEVEL1_FINISH_X, LEVEL2_CHUNKS, LEVEL2_ZONES, LEVEL2_FINISH_X, ARENA, LEVEL3_ZONES,
   OBSTACLE_TYPES, QUIZ_STELE_ID, MAP_PROPS_IN_GAME, HAZARD_SPRITES, ENEMY_SPRITES, PROJECTILE_SPRITES, NPC_SPRITES,
-  ITEM, PICKUPS, REWARD_NAMES, TEXT
+  ITEM, PICKUPS, REWARD_NAMES, TEXT, RESCUE, GUIDE_LOCAL_X
 } from './config.js';
 import { QUESTIONS } from './questions-data.js';
-import { NPC_DIALOGUES, CHAPTER_END } from './dialogue-data.js';
+import { NPC_DIALOGUES, CHAPTER_END, STORY_LCU_INTRO } from './dialogue-data.js';
 import { SFX, MUSIC, MUSIC_FILES } from './audio-data.js';
-import { level1Content } from './level1.js';
+import { level1Content, level1Events, level1StateFields, updateFinale, showAmbush, LEVEL1_DRAW } from './level1.js';
 import { level2Content } from './level2.js';
 import { level3Content, updateArena } from './level3.js';
 
@@ -43,6 +43,10 @@ export const LY_CONG_UAN = {
   rewards: REWARD_NAMES,
   chapterEnd: CHAPTER_END,
   text: TEXT,
+  // Trung thần cứu ở màn 1 (`rescued`) -> bình an cộng thêm ở màn 3 (LCU-L3).
+  rescue: RESCUE,
+  stateFields: level1StateFields,
+  hooks: { draw: LEVEL1_DRAW, onAmbush: showAmbush },
   audio: { sfx: SFX, music: MUSIC, musicFiles: MUSIC_FILES },
   // Tên màn + câu mô tả màn 1: LCU-00 §5.1 (duyệt 29/12/2026).
   levels: {
@@ -50,10 +54,15 @@ export const LY_CONG_UAN = {
       id: 1, title: 'Màn 1: Từ mái chùa đến kinh đô', url: LEVEL_URLS[1],
       chunks: LEVEL1_CHUNKS, worldWidth: CHUNK_W * LEVEL1_CHUNKS, zones: LEVEL1_ZONES, finishX: LEVEL1_FINISH_X, gate: null,
       sprites: LEVEL_SPRITES[1],
+      testLayout: 'engine',
       content: level1Content,
+      events: level1Events,
+      // Cảnh cuối: Lý Công Uẩn nhận việc canh giữ cung vua.
+      cutscene: updateFinale,
+      guide: { npc: 'lyCongUan', localX: GUIDE_LOCAL_X, story: STORY_LCU_INTRO },
       introMessage: 'Màn 1: Từ mái chùa đến kinh đô — Cậu bé Lý Công Uẩn được nhà sư Lý Khánh Văn nuôi dạy trong chùa. Lớn lên, chàng vào kinh đô Hoa Lư giúp nước. Hãy cùng chàng thu đủ 5 Quyển Sách Tinh Hoa.',
       introMessageTime: 4200,
-      summary: state => `Bạn thu thập ${state.itemsCollected}/5 Quyển Sách Tinh Hoa và đạt ${state.score} điểm.`
+      summary: state => `Bạn thu thập ${state.itemsCollected}/5 Quyển Sách Tinh Hoa, cứu được ${state.rescued}/${RESCUE.max} trung thần và đạt ${state.score} điểm.`
     },
     2: {
       id: 2, title: 'Màn 2: Thuận lòng người', url: LEVEL_URLS[2],

@@ -3,15 +3,18 @@
 // CHAPTER.sprites.enemies[art]), thông số ở `rules` của sprite đó:
 //   guard  — lính canh: đi tuần, người chơi vào tầm thì tiến tới, đâm.
 //   rusher — quân cảm tử: chạy về phía người chơi, chạm tường quay đầu, đâm rồi nghỉ.
+//   blink  — thích khách ẩn/hiện (LCU-ENGINE E3): báo trước, hiện sau lưng, đánh, ẩn.
+// Art có `yields` (LCU-ENGINE E1): hết máu thì chịu phục (`yielded`), nằm lại màn.
 // Enemy có `kind` riêng của chương (boss...) do CHAPTER.enemyKinds[kind].update lo.
 
 import { state, enemyArtKey } from './state.js';
-import { aabb, flatSpan } from './geometry.js';
+import { aabb, flatSpan, groundYAt } from './geometry.js';
 import { setAnim, tickAnim, getAnimMeta, hitTime, animLength } from './animation.js';
 import { CHAPTER, LEVEL } from './chapter.js';
 import { playSfx } from './audio.js';
 import { hurtPlayer, playerImmune, playerHidden } from './damage.js';
 import { showMessage } from './ui.js';
+import { litAt } from './light.js';
 
 // Mũi kích/giáo của lính: dải rộng `reach` ngay trước mặt, cao boxH từ
 // boxY tính từ đỉnh hitbox.
@@ -194,10 +197,96 @@ function updateRusher(enemy, dt, art) {
   enemy.facing = enemy.direction;
 }
 
+// Chỗ thích khách hiện ra: sau lưng người chơi `appearGap` px (tâm–tâm), không đủ đất
+// thì trước mặt; trong đoạn đất phẳng người chơi đang đứng (không hiện trên hố, không
+// xuyên bậc), trong `enemy.span` và trong màn. Không có chỗ -> null.
+function blinkSpot(enemy, rules, p) {
+  const center = p.x + p.w / 2;
+  const half = enemy.w / 2;
+  const [flatMin, flatMax] = flatSpan(center);
+  const min = Math.max(flatMin, 0, enemy.span?.[0] ?? 0) + half;
+  const max = Math.min(flatMax, LEVEL.worldWidth, enemy.span?.[1] ?? Infinity) - half;
+  const gap = rules.appearGap ?? 30;
+  return [center - p.facing * gap, center + p.facing * gap].find(x => x >= min && x <= max) ?? null;
+}
+
+// Thích khách (LCU-ENGINE E3): hidden -> warn (bóng mờ + dấu báo bám sau lưng người
+// chơi, đứng yên `lockTime` giây cuối) -> attack (cú đâm chung) -> expose (đứng thở,
+// chém được) -> vanish -> hidden, nghỉ `rest`. `exposed === false` = không đánh trúng,
+// không va chạm. Màn có vùng tối: đứng chỗ sáng (light.js litAt) thì lộ (`lit`), đánh
+// như lính canh tới khi ra khỏi chỗ sáng LIT_HOLD giây. Màn không có vùng tối: ẩn tự do.
+const LIT_HOLD = .4;
+function updateBlink(enemy, dt, art) {
+  const rules = art.rules;
+  const p = state.player;
+  const enter = (next, time = 0) => {
+    enemy.blinkState = next;
+    enemy.blinkTimer = time;
+    enemy.exposed = ['attack', 'expose', 'lit'].includes(next);
+  };
+  if (!enemy.blinkState) enter('hidden');
+  const center = enemy.x + enemy.w / 2;
+  const lit = state.darkZones.length > 0 && litAt(center, enemy.y + enemy.h / 2);
+  enemy.blinkTimer -= dt;
+
+  if (enemy.blinkState === 'lit') {
+    if (lit) enemy.blinkTimer = LIT_HOLD;
+    updateGuard(enemy, dt, art);
+    if (enemy.blinkTimer <= 0 && !enemy.action) enter('vanish', rules.vanishTime ?? .3);
+    return;
+  }
+  enemy.walking = false;
+  if (lit && ['hidden', 'vanish'].includes(enemy.blinkState)) {
+    enter('lit', LIT_HOLD);
+    return;
+  }
+  if (enemy.blinkState === 'hidden') {
+    const playerCenter = p.x + p.w / 2;
+    const onGround = p.grounded && Math.abs(p.y + p.h - groundYAt(playerCenter)) <= 4;
+    if (enemy.blinkTimer > 0 || !onGround || playerHidden(p)) return;
+    if (Math.abs(playerCenter - center) > (rules.triggerRange ?? 200)) return;
+    if (blinkSpot(enemy, rules, p) === null) return;
+    enter('warn', rules.warnTime ?? .7);
+    playSfx('trap');
+  }
+  if (enemy.blinkState === 'warn') {
+    if (enemy.blinkTimer > (rules.lockTime ?? .2)) {
+      const spot = p.grounded ? blinkSpot(enemy, rules, p) : null;
+      if (spot !== null) {
+        enemy.x = spot - enemy.w / 2;
+        enemy.y = groundYAt(spot) - enemy.h;
+        enemy.facing = Math.sign(p.x + p.w / 2 - spot) || 1;
+      }
+    }
+    if (enemy.blinkTimer > 0) return;
+    enter('attack');
+    enemy.action = { time: 0, hit: false };
+  } else if (enemy.blinkState === 'attack') {
+    if (enemy.action) advanceMeleeAttack(enemy, dt, art, () => {});
+    if (!enemy.action) enter('expose', rules.exposeTime ?? 1.1);
+  } else if (enemy.blinkState === 'expose' && enemy.blinkTimer <= 0) {
+    if (lit) enter('lit', LIT_HOLD);
+    else enter('vanish', rules.vanishTime ?? .3);
+  } else if (enemy.blinkState === 'vanish' && enemy.blinkTimer <= 0) {
+    enter('hidden', rules.rest ?? 1.6);
+  }
+}
+
+// Quân chịu phục (LCU-ENGINE E1): chỉ phát animation; có `yieldTime` thì hết giờ là mất.
+function yieldExpired(enemy) {
+  const time = CHAPTER.sprites.enemies[enemyArtKey(enemy)].yieldTime;
+  return time !== undefined && enemy.yieldAge >= time;
+}
+
 // Hành vi + animation từng quân, rồi xoá quân đã phát xong death. Trạng thái
 // animation: death > hurt > attack > walk > idle.
 export function updateEnemies(dt) {
   state.enemies.forEach(enemy => {
+    if (enemy.yielded) {
+      enemy.yieldAge = (enemy.yieldAge || 0) + dt;
+      tickAnim(enemy, dt);
+      return;
+    }
     const kind = CHAPTER.enemyKinds?.[enemy.kind];
     if (kind) {
       kind.update(enemy, dt);
@@ -208,6 +297,7 @@ export function updateEnemies(dt) {
     // chạy hành vi chung như lính thường; boss khác do chương lo.
     if ((!enemy.boss || art.behavior) && enemy.alive) {
       if (art.behavior === 'rusher') updateRusher(enemy, dt, art);
+      else if (art.behavior === 'blink') updateBlink(enemy, dt, art);
       else if (!enemy.harmless) updateGuard(enemy, dt, art);
     }
     enemy.blockTimer = Math.max(0, (enemy.blockTimer || 0) - dt);
@@ -216,6 +306,8 @@ export function updateEnemies(dt) {
     // Vừa gạt đòn chém ngang (plungeOnly — player.js blockedByGuard).
     else if (enemy.blockTimer > 0 && art.anims.blocked) next = 'blocked';
     else if (enemy.hitTimer > 0 && art.anims.hurt) next = 'hurt';
+    else if (enemy.blinkState === 'warn') next = art.anims.appear ? 'appear' : 'idle';
+    else if (enemy.blinkState === 'vanish') next = art.anims.vanish ? 'vanish' : 'idle';
     else if (enemy.signal && art.anims.signal) next = 'signal';
     else if (enemy.action && art.anims.attack) next = 'attack';
     else if (enemy.walking && art.anims.walk) next = 'walk';
@@ -230,7 +322,7 @@ export function updateEnemies(dt) {
       if (!meta || enemy.anim.time >= animLength(meta)) enemy.dying = false;
     }
   });
-  state.enemies = state.enemies.filter(enemy => enemy.alive || enemy.dying);
+  state.enemies = state.enemies.filter(enemy => enemy.alive || enemy.dying || (enemy.yielded && !yieldExpired(enemy)));
 }
 
 // Quân chạm thân người chơi (không đang miễn thương): enemy `kind` riêng thì
@@ -240,7 +332,7 @@ export function updateEnemies(dt) {
 export function touchEnemies(p) {
   const hidden = playerHidden(p);
   state.enemies.forEach(enemy => {
-    if (!enemy.alive || enemy.harmless || enemy.passive || playerImmune(p)) return;
+    if (!enemy.alive || enemy.harmless || enemy.passive || enemy.exposed === false || playerImmune(p)) return;
     if (hidden && !enemy.boss && !enemy.kind) return;
     if (!aabb(p, enemy)) return;
     const kind = CHAPTER.enemyKinds?.[enemy.kind];

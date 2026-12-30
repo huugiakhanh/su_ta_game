@@ -52,7 +52,7 @@ function endThrown(item, footY) {
 }
 
 function thrownTarget(box) {
-  return state.enemies.find(enemy => enemy.alive && aabb(box, enemy))
+  return state.enemies.find(enemy => enemy.alive && enemy.exposed !== false && aabb(box, enemy))
     || state.hazards.find(hazard => hazard.alive && hazard.hp > 0 && hazard.exposed !== false && aabb(box, hazard));
 }
 

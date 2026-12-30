@@ -63,9 +63,9 @@ Mẫu tham chiếu: chương Lê Hoàn ([SUTA_LH_TASK_00.md](SUTA_LH_TASK_00.md)
 |---|---|---|
 | **LCU-00** | **Xong 29/12/2026**: task card này + RESEARCH, đã duyệt hết | — |
 | LCU-SKELETON ([task card](SUTA_LCU_TASK_SKELETON_01.md)) | **Xong 29/12/2026** ([report](REPORT_LCU-SKELETON.md)): thư mục chương, template, route, migration `016` (skill `/add-migration`), `VALID_*` trong `api.py`, `game_service.py`, thẻ chọn tướng, BXH, JSON câu hỏi + script, `QUIZ_BANKS`, rule `.claude/rules/ly-cong-uan-gameplay.md`, test | LCU-00 duyệt |
-| LCU-ENGINE | E1–E7 (mục 3.5) + `?layout=engine` màn 1 | SKELETON |
-| LCU-L1 + `LCU_ART_01` | Màn 1; mở thẻ trang chủ | ENGINE |
-| LCU-L2 + `LCU_ART_02` | Màn 2 | L1, mục 4 đã duyệt |
+| LCU-ENGINE ([task card](SUTA_LCU_TASK_ENGINE_01.md)) | **Xong 29/12** ([report](REPORT_LCU-ENGINE.md)): E1–E7 (mục 3.5) + `?layout=engine` màn 1 | SKELETON |
+| LCU-L1 ([task card](SUTA_LCU_TASK_L1_01.md), [report](REPORT_LCU-L1.md), xong 30/12/2026, chờ chơi tay) + `LCU_ART_01` | Màn 1; mở thẻ trang chủ | ENGINE |
+| LCU-L2 ([task card](SUTA_LCU_TASK_L2_01.md)) + `LCU_ART_02` ([prompt](CODEX_PROMPT_LCU_ART_02.md)), cả hai duyệt 30/12/2026, chờ Codex làm Gate B1 | Màn 2 | L1, mục 4 đã duyệt |
 | LCU-L3 + `LCU_ART_03` | Màn 3 | L2 |
 | Nhạc | Prompt Gemini cho `audio/ly-cong-uan/level1–3.mp3` | — |
 
@@ -139,7 +139,7 @@ Phần thưởng màn 2 (chỉ tác dụng màn 3; số là DESIGN_BASELINE):
 | E4 | **Vật xoay theo nhịp** `spinner`: xoay (gạt đòn, gây hại) ↔ khựng (chém được) | nhịp `vent` |
 | E5 | **Ghép tiếng**: panel `openWordPuzzle` chơi được bằng chuột, phím số, cảm ứng | `dialogue.js` |
 | E6 | **Nền tự trôi**: cộng thêm độ lệch cuộn cho các lớp nền, độc lập với camera | `drawTiledLayer` |
-| E7 | **Chém rơi đạn**: cờ `cuttable` trên đạn | `player.js`, đạn trong `hazards.js` |
+| E7 | **Chém rơi đạn**: engine đã có sẵn cho mọi loại đạn; chỉ thêm `hooks.onProjectileCut` | `player.js` |
 
 Thanh bình an, đợt cướp, thủy quái, bay, ném kinh, cảnh rồng là **code chương**. Layout thử `?layout=engine` màn 1 chạy đủ E1–E7.
 
@@ -237,7 +237,7 @@ Quy ước: ✅ đáp án đúng. Câu **in nghiêng** lấy từ Excel ô A1; c
 
 | Đợt | Nội dung |
 |---|---|
-| `LCU_ART_01` | Lý Công Uẩn trẻ + chân dung; mộc nhân (xoay / khựng / vỡ); ngự lâm, thích khách, lính gác ngục (đều có anim chịu phục); cửa ngục; trung thần chạy thoát; đèn lồng; thuyền nhỏ, sóng; nền sân chùa, rừng núi Tràng An, Hoa Lư ban đêm |
+| `LCU_ART_01` (đã PASS và vào game 30/12/2026, kết quả soát ở [report LCU-L1](REPORT_LCU-L1.md)) | Lý Công Uẩn trẻ + chân dung; mộc nhân (xoay / khựng / vỡ); ngự lâm, thích khách, lính gác ngục (đều có anim chịu phục); cửa ngục; trung thần chạy thoát; đèn lồng; thuyền nhỏ, sóng; nền sân chùa, rừng núi Tràng An, Hoa Lư ban đêm |
 | `LCU_ART_02` | Vạn Hạnh, Đào Cam Mộc, Lý Khánh Văn + 3 chân dung; sứ giả Tống + chân dung; trang kinh; icon 3 phần thưởng; cây gạo bị sét đánh; nền làng Diên Uẩn, cung điện, bến thuyền |
 | `LCU_ART_03` | Boong thuyền rồng; quan văn (đứng / hoảng); cướp sông (ném / nhảy lên / chịu phục), lao; thủy quái (nổi / quẫy / cúi / dịu lại); sét; trang kinh bay; vua Lý Thái Tổ (đứng / dang tay) + chân dung; nền sông Hồng lúc bão và lúc tạnh, bến Đại La |
 

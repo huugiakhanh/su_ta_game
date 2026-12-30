@@ -82,6 +82,13 @@ export function makeCaptors(npc) {
   }));
 }
 
+// Trạm đố ghép tiếng (LCU-ENGINE E5): người đứng chặn đường như NPC, vẽ bằng
+// CHAPTER.sprites.npcs[npc]; tới gần thì mở khung đố (dialogue.js openWordPuzzle).
+// `puzzle` = { name, portrait?, intro, hint, answer: [tiếng], extra: [tiếng], done }.
+export function makePuzzleGate(chunk, localX, { npc, puzzle }) {
+  return { ...makeNpc(npc, chunk, localX), puzzle, bowTime: null };
+}
+
 // Mốc câu hỏi chặn đường (TT-QUIZ-01): chạm `x` thì level-flow.js mở câu hỏi
 // `stt` (CHAPTER.questions) 1 lần. `npc` = id NPC sắp gặp (tiêu đề khung "Câu
 // hỏi về …") hoặc null. `footY` = mặt đất dưới bia đá (địa hình TT-TERRAIN-01).

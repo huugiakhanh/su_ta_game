@@ -44,6 +44,10 @@
 //   log   — thân cây trôi (E4): nổi trong khe sông, trôi `log.dir × log.speed` px/s; mép
 //           trước chạm bờ thì chìm `log.sinkTime` giây (bục lưng tắt) rồi hiện lại ở
 //           đầu nguồn của khúc nước. Có `ride` thì người chơi đứng lên được.
+// LCU-ENGINE:
+//   spinner — vật xoay theo nhịp (E4 — mộc nhân): `cycle { spin, stop, warn }` của sprite,
+//   lệch nhịp `phase`. spin: chạm mất máu, gạt mọi đòn (combat.js spinning); stop/warn:
+//   vô hại, chém được (cần `hp`); warn = rung báo sắp xoay.
 //   Thrower có sprite `convert: { blocks }` (E1): người chơi cầm khiên đỡ đủ `blocks`
 //   viên đạn của nó thì nó chịu phục (`converted`), ngừng ném. Cờ `contact: false`:
 //   chạm thân không mất máu.
@@ -155,6 +159,7 @@ function updateHazardAnimation(hazard, dt) {
   else if (hazard.action && anims[hazard.action.name]) next = hazard.action.name;
   else if (hazard.sprung) next = 'sprung';
   else if (hazard.kind === 'vent') next = hazard.ventState === 'off' ? 'idle' : hazard.ventState;
+  else if (hazard.kind === 'spinner') next = hazard.spinnerState === 'spin' ? 'spin' : hazard.spinnerState === 'warn' && anims.warn ? 'warn' : 'idle';
   else if (hazard.kind === 'snare') next = hazard.snareState;
   else if (hazard.kind === 'drift') next = 'move';
   // Lính thủy (LH-ENGINE E1): lúc nổi phát `throw` (thiếu thì `attack`).
@@ -192,6 +197,15 @@ function updateVent(hazard, dt) {
   const t = hazard.phase % (off + warn + active);
   hazard.ventState = t < off ? 'off' : t < off + warn ? 'warn' : 'active';
   hazard.harmful = hazard.ventState === 'active';
+}
+
+// Vật xoay (kind `spinner` — LCU-ENGINE E4).
+function updateSpinner(hazard, dt) {
+  const { spin, stop, warn } = spriteOf(hazard).cycle;
+  hazard.phase += dt;
+  const t = hazard.phase % (spin + stop + warn);
+  hazard.spinnerState = t < spin ? 'spin' : t < spin + stop ? 'stop' : 'warn';
+  hazard.harmful = hazard.spinnerState === 'spin';
 }
 
 // Bẫy rơi (kind `snare`): `idle` treo trên cây, công tắc ẩn rộng triggerWidth
@@ -552,7 +566,8 @@ function updateWhirl(hazard, player) {
 
 // Thân cây trôi (DBL-ENGINE E4): trôi trong khúc nước lúc dựng; chạm bờ phía trước
 // thì chìm `sinkTime` giây (bục lưng tắt — entities.js platformActive đọc `active`)
-// rồi hiện lại ở đầu nguồn. Nổi theo triều như thuyền.
+// rồi hiện lại ở đầu nguồn. Nổi theo triều như thuyền. `log.dockTime` (LCU-L1): đậu
+// lại từng ấy giây ở bờ rồi mới chìm; thiếu thì chìm ngay.
 function updateLog(hazard, dt) {
   const spec = spriteOf(hazard).log || {};
   const dir = spec.dir ?? 1;
@@ -567,6 +582,7 @@ function updateLog(hazard, dt) {
     hazard.sinking += dt;
     if (hazard.sinking >= (spec.sinkTime ?? .8)) {
       hazard.sinking = null;
+      hazard.docked = null;
       hazard.active = true;
       if (span) hazard.x = dir > 0 ? span.x0 : span.x1 - hazard.w;
     }
@@ -574,8 +590,11 @@ function updateLog(hazard, dt) {
     hazard.x += dir * (spec.speed ?? 50) * dt;
     if ((dir > 0 && hazard.x + hazard.w >= span.x1) || (dir < 0 && hazard.x <= span.x0)) {
       hazard.x = Math.max(span.x0, Math.min(span.x1 - hazard.w, hazard.x));
-      hazard.sinking = 0;
-      hazard.active = false;
+      hazard.docked = (hazard.docked ?? spec.dockTime ?? 0) - dt;
+      if (hazard.docked <= 0) {
+        hazard.sinking = 0;
+        hazard.active = false;
+      }
     }
   }
   hazard.baseY = hazard.floatBase + waterDrop();
@@ -651,6 +670,7 @@ export function updateHazards(dt) {
     if (hazard.kind === 'gust') updateGust(hazard, dt, player);
     if (hazard.kind === 'patrol') updatePatrol(hazard, dt, playerCenter);
     if (hazard.kind === 'vent') updateVent(hazard, dt);
+    if (hazard.kind === 'spinner') updateSpinner(hazard, dt);
     if (hazard.kind === 'drift') updateDrift(hazard, dt, playerCenter);
     if (hazard.kind === 'lurker') updateLurker(hazard, dt, playerCenter);
     if (hazard.kind === 'pounce') updatePounce(hazard, dt, playerCenter);

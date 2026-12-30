@@ -3,6 +3,7 @@
 // (`openQuiz`, TT-QUIZ-01: câu hỏi -> kết quả + giải thích). Là DOM phủ lên
 // canvas. Mở panel thì tạm dừng game (state.paused), đóng thì chạy tiếp.
 // Thoại NPC + chân dung lấy từ chương (CHAPTER.dialogues, CHAPTER.sprites.npcs).
+// Đố ghép tiếng (`openWordPuzzle` — LCU-ENGINE E5): bấm các ô tiếng đúng thứ tự.
 // Không import vòng mô phỏng (level-flow mở panel qua các hàm dưới đây); khi
 // trả lời sai tới hết máu thì gọi `onDefeat` do main.js truyền vào (initDialogue).
 
@@ -22,6 +23,7 @@ const el = {
   title: document.getElementById('dialogueTitle'),
   label: document.getElementById('dialogueLabel'),
   text: document.getElementById('dialogueText'),
+  slots: document.getElementById('dialogueSlots'),
   answers: document.getElementById('dialogueAnswers'),
   hint: document.getElementById('dialogueHint'),
   next: document.getElementById('dialogueNext')
@@ -40,8 +42,15 @@ export function initDialogue(options) {
   window.addEventListener('keydown', event => {
     // Menu cài đặt đang mở (TT-TIME-01): phím thuộc về menu.
     if (!current || isSettingsOpen()) return;
-    const digit = /^(Digit|Numpad)([1-4])$/.exec(event.code);
-    if (digit) {
+    const digit = /^(Digit|Numpad)([1-6])$/.exec(event.code);
+    if (current.step === 'puzzle') {
+      // Ô tiếng 1–6, Backspace lấy lại ô vừa đặt.
+      if (digit) placeTile(Number(digit[2]) - 1);
+      else if (event.code === 'Backspace') takeBack(current.placed.length - 1);
+      if (digit || ['Backspace', 'Enter', 'NumpadEnter', 'Space'].includes(event.code)) event.preventDefault();
+      return;
+    }
+    if (digit && Number(digit[2]) <= 4) {
       event.preventDefault();
       if (current.step === 'question') choose(Number(digit[2]) - 1);
       return;
@@ -128,6 +137,81 @@ export function openQuiz(question, { title = 'Câu hỏi lịch sử', onDone } 
   });
 }
 
+// Đố ghép tiếng (LCU-ENGINE E5): `puzzle` = { name, portrait?, intro, hint, answer,
+// extra, done } (entities.js makePuzzleGate). Đủ ô thì tự chấm: đúng -> điểm + dòng
+// `done`; sai -> −1 máu, hiện gợi ý, làm lại. Không tính vào thống kê câu hỏi (Q4).
+export function openWordPuzzle(puzzle, { npc = null, onDone } = {}) {
+  open({
+    kind: 'puzzle', data: puzzle, onDone, portraitNpc: npc, portraitId: puzzle.portrait || null,
+    step: 'puzzle', tiles: shuffle([...puzzle.answer, ...(puzzle.extra || [])]),
+    // Thứ tự các ô đã đặt (chỉ số trong `tiles`), số lần ghép sai.
+    placed: [], misses: 0, gained: 0
+  });
+}
+
+function placeTile(index) {
+  if (current.tiles[index] === undefined || current.placed.includes(index)) return;
+  current.placed.push(index);
+  if (current.placed.length < current.data.answer.length) {
+    playSfx('click');
+    render();
+    return;
+  }
+  // So theo chữ: hai ô trùng chữ thì đặt ô nào cũng đúng.
+  const right = current.placed.every((tile, slot) => current.tiles[tile] === current.data.answer[slot]);
+  playSfx(right ? 'correct' : 'wrong');
+  if (right) {
+    current.gained = current.misses ? QUESTION_SCORE.retry : QUIZ_SCORE;
+    state.score += current.gained;
+    current.step = 'solved';
+  } else {
+    current.misses += 1;
+    current.placed = [];
+    state.health -= 1;
+    if (state.health <= 0) {
+      updateHud();
+      closeDialogue();
+      onDefeat();
+      return;
+    }
+  }
+  updateHud();
+  render();
+}
+
+function takeBack(slot) {
+  if (slot < 0 || slot >= current.placed.length) return;
+  current.placed.splice(slot, 1);
+  playSfx('click');
+  render();
+}
+
+function tileButton(text, onClick) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = text;
+  button.addEventListener('click', onClick);
+  return button;
+}
+
+function renderPuzzle() {
+  const { tiles, placed, data } = current;
+  el.slots.innerHTML = '';
+  data.answer.forEach((_, slot) => {
+    const tile = tiles[placed[slot]];
+    const button = tileButton(tile ?? '', () => takeBack(slot));
+    button.disabled = tile === undefined;
+    button.setAttribute('aria-label', tile ? `Ô ${slot + 1}: ${tile}, bấm để lấy ra` : `Ô ${slot + 1} còn trống`);
+    el.slots.appendChild(button);
+  });
+  el.answers.innerHTML = '';
+  tiles.forEach((tile, index) => {
+    const button = tileButton(`${index + 1}. ${tile}`, () => placeTile(index));
+    button.disabled = placed.includes(index);
+    el.answers.appendChild(button);
+  });
+}
+
 function setText(label, text) {
   el.label.hidden = !label;
   el.label.textContent = label || '';
@@ -151,9 +235,12 @@ function render() {
   } else if (data.name) {
     el.name.textContent = data.name;
   }
-  el.answers.hidden = step !== 'question';
+  const isPuzzle = step === 'puzzle';
+  el.slots.hidden = !isPuzzle;
+  el.answers.hidden = step !== 'question' && !isPuzzle;
+  el.answers.classList.toggle('answers--tiles', isPuzzle);
   el.hint.hidden = true;
-  el.next.hidden = step === 'question';
+  el.next.hidden = step === 'question' || isPuzzle;
   el.next.textContent = 'Tiếp ▸';
 
   // Dòng thoại là chuỗi, hoặc `{ text, portrait }` để đổi chân dung theo người nói
@@ -177,6 +264,16 @@ function render() {
       el.hint.hidden = false;
       el.hint.textContent = `Gợi ý: ${data.hint}`;
     }
+  } else if (isPuzzle) {
+    setText(null, data.intro);
+    renderPuzzle();
+    if (current.misses) {
+      el.hint.hidden = false;
+      el.hint.textContent = `Chưa đúng · −1 máu · Gợi ý: ${data.hint}`;
+    }
+  } else if (step === 'solved') {
+    setText(`Chính xác! · +${current.gained} điểm`, data.done);
+    el.next.textContent = 'Đóng';
   } else if (step === 'why') {
     setText('Vì sao đúng', data.why);
   } else if (step === 'reward') {
@@ -260,9 +357,9 @@ function chooseQuiz(option) {
 }
 
 function advance() {
-  if (!current) return;
+  if (!current || current.step === 'puzzle') return;
   const { kind, data, step } = current;
-  if (step === 'result') return finish();
+  if (step === 'result' || step === 'solved') return finish();
   if (step === 'line') {
     if (current.lineIndex < data.lines.length - 1) current.lineIndex += 1;
     else if (kind === 'npc') current.step = 'question';
@@ -290,5 +387,6 @@ export function closeDialogue() {
   el.panel.classList.remove('panel--visible');
   duckMusic(false);
   el.answers.innerHTML = '';
+  el.slots.innerHTML = '';
   clearInput();
 }

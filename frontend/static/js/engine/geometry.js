@@ -231,7 +231,7 @@ export function makeHazard(kind, sprite, chunk, localX, options = {}) {
     alarmFor: options.alarmFor || null,
     alarmed: false,
     // Snare chỉ gây sát thương lúc rơi (hazards.js tự xử lý, không qua va chạm chung).
-    harmful: options.harmful ?? !['prop', 'snare', 'drift', 'lurker', 'pounce', 'boat', 'whirl', 'gust', 'log'].includes(kind),
+    harmful: options.harmful ?? !['prop', 'snare', 'drift', 'lurker', 'pounce', 'boat', 'whirl', 'gust', 'log', 'spinner'].includes(kind),
     hp,
     maxHp: hp,
     hitTimer: 0,
@@ -250,6 +250,8 @@ export function makeHazard(kind, sprite, chunk, localX, options = {}) {
     // Vent (BT-ENGINE E8): giây lệch nhịp ban đầu / đồng hồ chu kỳ; trạng thái phun.
     phase: options.phase ?? 0,
     ventState: 'off',
+    // Spinner (LCU-ENGINE E4 — mộc nhân): spin -> stop -> warn; loại khác null.
+    spinnerState: kind === 'spinner' ? 'spin' : null,
     // Drift (TQP-ENGINE E2 — khói trôi ngang): vào `triggerRange` thì trôi từ
     // `originX` (mép trái lúc xuất phát) với `speed` hết quãng `travel` px, chờ
     // `gap` giây rồi trôi lại. wait -> move -> gap. `invisible` = không vẽ.

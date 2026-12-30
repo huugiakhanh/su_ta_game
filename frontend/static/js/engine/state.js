@@ -179,6 +179,13 @@ export function createLevelState(options = {}) {
     chase: (content.chaseSpec ?? LEVEL.chase) ? {
       spec: content.chaseSpec ?? LEVEL.chase, active: false, done: false, x: 0, footY: GROUND_Y, age: 0, stagger: 0, camFloor: 0
     } : null,
+    // LCU-ENGINE: vùng tối + đèn đứng yên (E2 — light.js), trạm đố ghép tiếng (E5 —
+    // entities.js makePuzzleGate), nền tự trôi (E6 — render/backdrop.js; `speed` px/s,
+    // chương đổi được giữa trận).
+    darkZones: [],
+    lights: [],
+    puzzles: [],
+    backdropDrift: { x: 0, speed: content.backdropDriftSpeed ?? LEVEL.backdropDrift ?? 0 },
     ...(CHAPTER.stateFields?.() || {}),
     ...content,
     burden: burdenSpec ? { ...BURDEN, ...burdenSpec } : null,

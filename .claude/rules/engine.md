@@ -99,6 +99,7 @@ Task card + report đã xoá khỏi `docs/`, tra lịch sử git.
 - **Thân cây trôi** (E4, kind `log`): `log { speed, dir, sinkTime }` + `ride`, đặt trong khe sông với `floatY`.
   - Trôi trong khúc nước lúc dựng (`hazard.span`). Chạm bờ thì `sinking` + `active = false`: bục tắt, người trên đó rơi sông. Hết `sinkTime` thì hiện ở đầu nguồn.
   - Thiếu anim `sink` thì mờ dần. Mặc định vô hại.
+  - `log.dockTime` (giây, LCU-L1): chạm bờ thì đậu lại đủ giờ rồi mới chìm. `ride.carryJump`: nhảy lên từ bục thì mang theo vận tốc bục (`p.carryVx`) tới khi tiếp đất hoặc lướt. Không khai báo thì như cũ.
 - **Rượt đuổi** (E5, `level-flow.js updateChase`): `LEVEL.chase` (layout thử: `content.chaseSpec`) → `state.chase`.
   - Qua `startX` thì kẻ đuổi hiện ở `startX − gap`, chạy `speed` trên mặt đất (đi thẳng qua hố).
   - Chạm người chơi → `hurtPlayer(text.chaseCaught)`, khựng `stagger`, lùi `catchGap`.
@@ -125,6 +126,18 @@ Task card [SUTA_LH_TASK_L2_01.md](../../docs/SUTA_LH_TASK_L2_01.md), report [REP
 ## Bổ sung LH-L3 (chỉ bật khi chương khai báo)
 
 - **Nhiều trận địa trong 1 đấu trường** (E1): `state.arenaBounds = { x0, x1 }` (content trả về, chương đổi giữa trận) kẹp camera (`level-flow.js updateCamera`) và người chơi (`player.js`) trong trận địa đang đánh; không đặt = cả `worldWidth`. Chỉ có tác dụng ở màn `arena`.
+
+## Cơ chế LCU-ENGINE (chỉ bật khi chương khai báo)
+
+Task card [SUTA_LCU_TASK_ENGINE_01.md](../../docs/SUTA_LCU_TASK_ENGINE_01.md), report [REPORT_LCU-ENGINE.md](../../docs/REPORT_LCU-ENGINE.md).
+
+- **Chịu phục** (E1, `ENEMY_SPRITES[art].yields`, `anims.yield`, `yieldTime?`): hết máu thì `alive = false`, `yielded = true`, quỳ và ở lại `state.enemies` hết màn (có `yieldTime` thì mờ rồi mất). Điểm, đồ rơi như chết; thêm `hooks.onYield`. Vì vậy đếm quân còn sống phải xét `alive`, **không** dùng `state.enemies.length`. Kind có `onStruck` không đi nhánh này.
+- **Đêm tối** (E2, content `darkZones [{ x, w, alpha?, edge? }]`, `lights [{ x, y, r }]`; `light { r, dy? }` trên sprite quân/hazard; số chung `CHAPTER.darkness`): `light.js litAt(x, y)` không tính quầng sáng của người chơi và vật phẩm. `render/darkness.js` vẽ trên canvas phụ cỡ logic, trước `layers.afterPlayer`. `text.darkEnter` hiện 1 lần.
+- **Thích khách** (E3, `behavior: 'blink'`): `hidden → warn → attack → expose → vanish`, hiện sau lưng người chơi, hết chỗ thì trước mặt, không trên hố. `enemy.exposed === false` = không đánh trúng, không va chạm. **Mọi chỗ gây sát thương mới lên quân phải kiểm cờ này** (`strikeEnemy` là chốt chặn cuối). Màn có `darkZones`: đứng chỗ sáng thì lộ (`lit`), đánh như lính canh.
+- **Mộc nhân** (E4, hazard kind `spinner`, `cycle { spin, stop, warn }`): xoay thì gây hại + gạt đòn (`text.spinnerHint`), khựng/báo thì vô hại và chém được.
+- **Đố ghép tiếng** (E5): `openWordPuzzle(puzzle, { npc, onDone })`, trạm chặn đường `content.puzzles: [makePuzzleGate(chunk, localX, { npc, puzzle })]`. Tối đa 6 ô, phím 1–6 + Backspace. Không tính vào thống kê câu hỏi. Còn trạm chưa giải thì chưa về đích.
+- **Nền tự trôi** (E6, `LEVEL.backdropDrift` hoặc content `backdropDriftSpeed`, px logic/giây): `state.backdropDrift { x, speed }`, chương đổi `speed` giữa trận được. Chỉ lớp nền trôi.
+- **Chém rơi đạn** (E7): engine chém tan mọi loại đạn sẵn; thêm `hooks.onProjectileCut(projectile)`.
 
 ## Khe kỹ năng
 

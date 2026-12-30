@@ -149,9 +149,10 @@
                     </div>
                 </div>
 
-                <div class="t-item t-top">
+                {# HOME-UNLOCK: mở khi đã qua chương 9 (LCU-L1). #}
+                <div class="t-item t-top" data-unlock-after="9" data-hero="Lý Công Uẩn" data-route="/gameplay/levels/ly-cong-uan">
                     <div class="t-card locked">
-                        <div class="lock-overlay">🔒 Chờ mở khóa</div>
+                        <div class="lock-overlay">🔒 Qua chương Lê Hoàn</div>
                         <img src="{{ url_for('static', filename='assets/images/characters/avatar/thumb/ly_cong_uan.webp') }}" alt="Lý Công Uẩn" loading="lazy" decoding="async">
                         <div class="t-info">
                             <h4>Lý Công Uẩn</h4>

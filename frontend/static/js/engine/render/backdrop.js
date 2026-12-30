@@ -16,10 +16,11 @@ function mod(value, size) {
 
 // Lặp ngang 1 ảnh theo chiều rộng LOGIC. Offset làm tròn về pixel nguyên TRƯỚC
 // khi lấy modulo để lớp nền không rung dưới pixel khi camera lerp chậm.
+// Nền tự trôi (LCU-ENGINE E6): cộng `state.backdropDrift.x` như camera đi thêm chừng đó.
 function drawTiledLayer(target, image, parallax, y) {
   const width = mapWidth(image);
   const height = mapHeight(image);
-  const offset = mod(Math.round(state.cameraX * parallax), width);
+  const offset = mod(Math.round((state.cameraX + state.backdropDrift.x) * parallax), width);
   for (let x = -offset; x < VIEW_W; x += width) drawMapImage(target, image, 0, 0, width, height, x, y);
 }
 

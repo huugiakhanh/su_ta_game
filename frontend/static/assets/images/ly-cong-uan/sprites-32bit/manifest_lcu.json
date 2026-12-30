@@ -1,0 +1,679 @@
+{
+  "chapter": "ly-cong-uan",
+  "version": "32.LCU_ART_01.A2",
+  "assets": [
+    {
+      "id": "NPC_LY_CONG_UAN_YOUNG",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "npc/NPC_LY_CONG_UAN_YOUNG/npc_ly_cong_uan_young_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "talk",
+          "file": "npc/NPC_LY_CONG_UAN_YOUNG/npc_ly_cong_uan_young_talk.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "victory",
+          "file": "npc/NPC_LY_CONG_UAN_YOUNG/npc_ly_cong_uan_young_victory.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LCU_32.md â€” Gate A1-R"
+    },
+    {
+      "id": "EN_LCU_ROYAL_GUARD",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_LCU_ROYAL_GUARD/en_lcu_royal_guard_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "walk",
+          "file": "enemy/EN_LCU_ROYAL_GUARD/en_lcu_royal_guard_walk.png",
+          "frames": 8,
+          "fps": 11,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "attack_01",
+          "file": "enemy/EN_LCU_ROYAL_GUARD/en_lcu_royal_guard_attack_01.png",
+          "frames": 9,
+          "fps": 18,
+          "loop": false,
+          "hit_frame": 4,
+          "frame_w": 128
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_LCU_ROYAL_GUARD/en_lcu_royal_guard_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "yield",
+          "file": "enemy/EN_LCU_ROYAL_GUARD/en_lcu_royal_guard_yield.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LCU_32.md â€” Gate A1-R"
+    },
+    {
+      "id": "OB_LCU_WOOD_DUMMY",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "spin",
+          "file": "obstacle/OB_LCU_WOOD_DUMMY/ob_lcu_wood_dummy_spin.png",
+          "frames": 8,
+          "fps": 16,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "idle",
+          "file": "obstacle/OB_LCU_WOOD_DUMMY/ob_lcu_wood_dummy_idle.png",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "warn",
+          "file": "obstacle/OB_LCU_WOOD_DUMMY/ob_lcu_wood_dummy_warn.png",
+          "frames": 4,
+          "fps": 10,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "blocked",
+          "file": "obstacle/OB_LCU_WOOD_DUMMY/ob_lcu_wood_dummy_blocked.png",
+          "frames": 4,
+          "fps": 20,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "hurt",
+          "file": "obstacle/OB_LCU_WOOD_DUMMY/ob_lcu_wood_dummy_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "death",
+          "file": "obstacle/OB_LCU_WOOD_DUMMY/ob_lcu_wood_dummy_death.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LCU_32.md â€” Gate A1-R"
+    },
+    {
+      "id": "PORTRAIT_LY_CONG_UAN_YOUNG",
+      "category": "portrait",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "portrait/PORTRAIT_LY_CONG_UAN_YOUNG/portrait_ly_cong_uan_young_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LCU_32.md — Gate A2-R"
+    },
+    {
+      "id": "EN_LCU_ASSASSIN",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_LCU_ASSASSIN/en_lcu_assassin_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "walk",
+          "file": "enemy/EN_LCU_ASSASSIN/en_lcu_assassin_walk.png",
+          "frames": 8,
+          "fps": 11,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "appear",
+          "file": "enemy/EN_LCU_ASSASSIN/en_lcu_assassin_appear.png",
+          "frames": 7,
+          "fps": 10,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "attack_01",
+          "file": "enemy/EN_LCU_ASSASSIN/en_lcu_assassin_attack_01.png",
+          "frames": 6,
+          "fps": 14,
+          "loop": false,
+          "hit_frame": 3,
+          "frame_w": 80
+        },
+        {
+          "name": "vanish",
+          "file": "enemy/EN_LCU_ASSASSIN/en_lcu_assassin_vanish.png",
+          "frames": 4,
+          "fps": 14,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_LCU_ASSASSIN/en_lcu_assassin_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "yield",
+          "file": "enemy/EN_LCU_ASSASSIN/en_lcu_assassin_yield.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LCU_32.md — Gate A2-R"
+    },
+    {
+      "id": "EN_LCU_JAILER",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_LCU_JAILER/en_lcu_jailer_idle.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "walk",
+          "file": "enemy/EN_LCU_JAILER/en_lcu_jailer_walk.png",
+          "frames": 8,
+          "fps": 11,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "attack_01",
+          "file": "enemy/EN_LCU_JAILER/en_lcu_jailer_attack_01.png",
+          "frames": 9,
+          "fps": 18,
+          "loop": false,
+          "hit_frame": 4,
+          "frame_w": 128
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_LCU_JAILER/en_lcu_jailer_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "yield",
+          "file": "enemy/EN_LCU_JAILER/en_lcu_jailer_yield.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LCU_32.md — Gate A2-R"
+    },
+    {
+      "id": "NPC_LCU_LOYAL_OFFICIAL",
+      "category": "npc",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "run",
+          "file": "npc/NPC_LCU_LOYAL_OFFICIAL/npc_lcu_loyal_official_run.png",
+          "frames": 8,
+          "fps": 14,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LCU_32.md — Gate A2-R"
+    },
+    {
+      "id": "OB_LCU_PRISON_GATE",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "obstacle/OB_LCU_PRISON_GATE/ob_lcu_prison_gate_idle.png",
+          "frames": 6,
+          "fps": 6,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "hurt",
+          "file": "obstacle/OB_LCU_PRISON_GATE/ob_lcu_prison_gate_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "break",
+          "file": "obstacle/OB_LCU_PRISON_GATE/ob_lcu_prison_gate_break.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LCU_32.md — Gate A2-R"
+    },
+    {
+      "id": "OB_LCU_LANTERN",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 64,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "obstacle/OB_LCU_LANTERN/ob_lcu_lantern_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "Gate A2: xem SPRITE_REPORT_LCU_32.md"
+    },
+    {
+      "id": "FX_LCU_RIVER_WAVE",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 32,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "move",
+          "file": "fx/FX_LCU_RIVER_WAVE/fx_lcu_river_wave_move.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LCU_32.md — Gate A2-R"
+    },
+    {
+      "id": "EN_TIGER",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_TIGER/en_tiger_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "run",
+          "file": "enemy/EN_TIGER/en_tiger_run.png",
+          "frames": 8,
+          "fps": 18,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "attack_01",
+          "file": "enemy/EN_TIGER/en_tiger_attack_01.png",
+          "frames": 8,
+          "fps": 16,
+          "loop": false,
+          "hit_frame": 5
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_TIGER/en_tiger_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "death",
+          "file": "enemy/EN_TIGER/en_tiger_death.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "warn",
+          "file": "enemy/EN_TIGER/en_tiger_warn.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "pounce",
+          "file": "enemy/EN_TIGER/en_tiger_pounce.png",
+          "frames": 6,
+          "fps": 9,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "MHD_ART_01 A2. Original five strips copied byte for byte. Warn and pounce await review."
+    },
+    {
+      "id": "TR_LH_ROCKFALL",
+      "category": "trap",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 24,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "trap/TR_LH_ROCKFALL/tr_lh_rockfall_idle.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "warn",
+          "file": "trap/TR_LH_ROCKFALL/tr_lh_rockfall_warn.png",
+          "frames": 4,
+          "fps": 16,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "fall",
+          "file": "trap/TR_LH_ROCKFALL/tr_lh_rockfall_fall.png",
+          "frames": 2,
+          "fps": 12,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "landed",
+          "file": "trap/TR_LH_ROCKFALL/tr_lh_rockfall_landed.png",
+          "frames": 1,
+          "fps": null,
+          "loop": false,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_02 — Gate B2"
+    },
+    {
+      "id": "OB_NQ_BOAT",
+      "category": "obstacle",
+      "priority": "P0",
+      "frame_w": 64,
+      "frame_h": 24,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "obstacle/OB_NQ_BOAT/ob_nq_boat_idle.png",
+          "frames": 6,
+          "fps": 6,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "move",
+          "file": "obstacle/OB_NQ_BOAT/ob_nq_boat_move.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2"
+    },
+    {
+      "id": "FX_BT_STUN",
+      "category": "fx",
+      "priority": "P0",
+      "frame_w": 32,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "loop",
+          "file": "fx/FX_BT_STUN/fx_bt_stun_loop.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "SPRITE_REPORT_LH_32.md: LH_ART_03 — Gate C2",
+      "source_chapter": "ba-trieu"
+    },
+    {
+      "id": "ITEM_LND_HEAL",
+      "category": "item",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 16,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "item/ITEM_LND_HEAL/item_lnd_heal_idle.png",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "Chép cùng ID từ manifest_nq.json (chương 7) — DBL-L1.",
+      "design_baseline": true,
+      "visible_bbox": {
+        "x": 3.5,
+        "y": 2.25,
+        "w": 9,
+        "h": 12.75
+      }
+    },
+    {
+      "id": "EN_DBL_SQ_ARCHER",
+      "category": "enemy",
+      "priority": "P0",
+      "frame_w": 48,
+      "frame_h": 48,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "qa_notes": "SPRITE_REPORT_DBL_32.md",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "enemy/EN_DBL_SQ_ARCHER/en_dbl_sq_archer_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "hit_frame": null
+        },
+        {
+          "name": "throw",
+          "file": "enemy/EN_DBL_SQ_ARCHER/en_dbl_sq_archer_throw.png",
+          "frames": 8,
+          "fps": 16,
+          "loop": false,
+          "hit_frame": 5
+        },
+        {
+          "name": "hurt",
+          "file": "enemy/EN_DBL_SQ_ARCHER/en_dbl_sq_archer_hurt.png",
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        },
+        {
+          "name": "death",
+          "file": "enemy/EN_DBL_SQ_ARCHER/en_dbl_sq_archer_death.png",
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hit_frame": null
+        }
+      ]
+    },
+    {
+      "id": "PJ_CROSSBOW_BOLT",
+      "category": "projectile",
+      "priority": "P0",
+      "frame_w": 16,
+      "frame_h": 8,
+      "density": 4,
+      "pivot": "bottom-center",
+      "facing": "right",
+      "status": "IN_GAME",
+      "animations": [
+        {
+          "name": "idle",
+          "file": "projectile/PJ_CROSSBOW_BOLT/pj_crossbow_bolt_idle.png",
+          "frames": 1,
+          "fps": 1,
+          "loop": true,
+          "hit_frame": null
+        }
+      ],
+      "qa_notes": "Chép cùng ID từ manifest_nq.json (chương 7) — DBL-L1."
+    }
+  ]
+}

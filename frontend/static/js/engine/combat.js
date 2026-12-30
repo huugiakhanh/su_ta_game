@@ -29,9 +29,13 @@ export function spearBox(body, facing) {
 export function strikeEnemy(enemy, damage = 1) {
   const kind = CHAPTER.enemyKinds?.[enemy.kind];
   if (kind?.blockStrike?.(enemy)) return;
+  // Quân đang ẩn (LCU-ENGINE E3 — `blink`): không đòn nào trúng, kể cả đòn kỹ năng.
+  if (enemy.exposed === false) return;
+  const art = CHAPTER.sprites.enemies[enemyArtKey(enemy)];
+  const yields = Boolean(art?.yields) && !kind?.onStruck;
   enemy.hp -= damage;
   enemy.hitTimer = .18;
-  playSfx(enemy.hp > 0 ? 'hit' : 'enemyDie');
+  playSfx(enemy.hp > 0 ? 'hit' : yields && CHAPTER.audio?.sfx?.yield ? 'yield' : 'enemyDie');
   if (!enemy.harmless) state.score += enemy.boss ? 150 : 100;
   if (kind?.onStruck) {
     kind.onStruck(enemy, damage);
@@ -39,10 +43,13 @@ export function strikeEnemy(enemy, damage = 1) {
   }
   if (enemy.hp > 0) return;
   // Tắt va chạm ngay; animation death phát nốt rồi mới xoá (updateEnemies).
+  // Art có `yields` (LCU-ENGINE E1) thì không chết: quỳ chịu phục, nằm lại màn.
   enemy.alive = false;
-  enemy.dying = true;
   enemy.action = null;
-  setAnim(enemy, 'death');
+  enemy.dying = !yields;
+  enemy.yielded = yields;
+  setAnim(enemy, yields ? 'yield' : 'death');
+  if (yields) CHAPTER.hooks?.onYield?.(enemy);
   if (enemy.harmless) return;
   // Vật phẩm `carrier` = id enemy (mini-boss rơi sách — TQP-L1).
   if (enemy.id) revealCarriedItems(enemy);
@@ -50,11 +57,20 @@ export function strikeEnemy(enemy, damage = 1) {
   dropCarry(enemy);
   state.score += enemy.boss ? 700 : 250;
   // Quân ra thành đợt đông (art không có defeatMessage) — không thông báo từng con.
-  const message = enemy.boss ? CHAPTER.text.bossDefeated : CHAPTER.sprites.enemies[enemyArtKey(enemy)]?.defeatMessage;
+  const message = enemy.boss ? CHAPTER.text.bossDefeated : art?.defeatMessage;
   if (message) showMessage(message);
 }
 
+// Vật xoay theo nhịp (LCU-ENGINE E4 — kind `spinner`) đang xoay thì gạt mọi đòn.
+export function spinning(target) {
+  return target.spinnerState === 'spin';
+}
+
 export function strikeHazard(hazard, damage = 1) {
+  if (spinning(hazard)) {
+    hazard.blockTimer = .2;
+    return;
+  }
   hazard.hp -= damage;
   hazard.hitTimer = .18;
   playSfx(hazard.hp > 0 ? 'hit' : 'enemyDie');

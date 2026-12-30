@@ -6,6 +6,7 @@ import { state, enemyArtKey } from '../state.js';
 import { playerHidden } from '../damage.js';
 import { VIEW_W, GROUND_Y, ITEM_HITBOX } from '../config.js';
 import { CHAPTER, LEVEL } from '../chapter.js';
+import { lightSources } from '../light.js';
 import { ctx, debugLabels } from './canvas.js';
 import { zoneIndexAt, sceneryAt } from './backdrop.js';
 
@@ -19,6 +20,7 @@ export function drawDebugOverlay() {
     ...state.hazards.filter(item => item.alive && !(item.kind === 'roller' && !item.active)),
     ...state.enemies.filter(item => item.alive),
     ...state.npcs.filter(item => item.fade > 0),
+    ...state.puzzles.filter(item => item.fade > 0),
     ...(state.guide?.fade > 0 ? [state.guide] : []),
     ...state.projectiles,
     ...(CHAPTER.hooks?.debugEntities?.() || []),
@@ -137,6 +139,19 @@ export function drawDebugOverlay() {
     ctx.fillRect(Math.round(dir > 0 ? cx : cx - front), Math.round(enemy.y) - 2, Math.round(front), 1);
     ctx.fillStyle = '#ff9f1c';
     ctx.fillRect(Math.round(dir > 0 ? cx - (vision.back ?? 0) : cx), Math.round(enemy.y) - 2, Math.round(vision.back ?? 0), 1);
+  });
+  // LCU-ENGINE: quầng đèn (E2 — chỉ khi màn có vùng tối), trạng thái thích khách (E3).
+  if (state.darkZones.length) {
+    ctx.strokeStyle = '#ffd24a';
+    lightSources().forEach(light => {
+      ctx.beginPath();
+      ctx.arc(Math.round(light.x - state.cameraX), Math.round(light.y), light.r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+  }
+  ctx.fillStyle = '#ffffff';
+  state.enemies.forEach(enemy => {
+    if (enemy.alive && enemy.blinkState) ctx.fillText(`${enemy.blinkState} ${Math.max(0, enemy.blinkTimer).toFixed(1)}s`, Math.round(enemy.x + enemy.w / 2 - state.cameraX), Math.round(enemy.y) - 22);
   });
   if (state.chase) {
     const spec = state.chase.spec;

@@ -70,8 +70,9 @@
 //                 `pull` — E4), `gust` (`cycle`, `force`, `dir`, `warnMessage?` — E3); cờ sprite
 //                 `tideOnly: 'low'|'high'` + anims.submerged? (E2), `burdenSource: { message? }` (E5);
 //                 projectiles[…].stun (giây choáng, `damage` 0 = chỉ choáng — E6), `hitMessage?`.
-//                 DBL-ENGINE: hazard kind `log` (sprite `log: { speed, dir, sinkTime }` + `ride`; đặt
-//                 trong khe sông với `floatY` — E4); thrower `convert: { blocks }` + `convertMessage?`
+//                 DBL-ENGINE: hazard kind `log` (sprite `log: { speed, dir, sinkTime, dockTime? }` +
+//                 `ride`; đặt trong khe sông với `floatY` — E4; `dockTime` + `ride.carryJump` = đậu
+//                 bờ trước khi chìm, nhảy mang theo vận tốc bục — LCU-L1); thrower `convert: { blocks }` + `convertMessage?`
 //                 + anims.convert? (E1, đỡ khiên đủ thì chịu phục), cờ `unhittable` (hp 0, chém chỉ nhắc
 //                 text.unhittableHint), `contact: false` (chạm thân không mất máu);
 //                 `tameable.by: 'mount'` + `tameable.buck: { every, warn, stun, toss }` + `hint?`,
@@ -84,6 +85,14 @@
 //                 { dist, time } (E1 — trúng thì −máu + kéo người chơi về phía người ném, dừng ở mép hố).
 //                 LH-L2: enemies[…].callHelp { after, message? } + anims.signal (E1 — lính thấy người
 //                 chơi liên tục `after` giây thì phát `signal` 1 lượt + báo động, gọi hooks.onCallHelp).
+//                 LCU-ENGINE: enemies[…]: `yields: true` + anims.yield? + `yieldTime?` (giây — E1, hết
+//                 máu thì quỳ chịu phục, nằm lại; thiếu anim thì giữ ô cuối `death`), `light: { r, dy? }`
+//                 (E2, cả hazards[…]), behavior `blink` (E3) với rules { triggerRange, warnTime, lockTime,
+//                 appearGap, exposeTime, vanishTime, rest } + số cú đâm của guard, anims.appear?/vanish?;
+//                 enemy.span? = [minX, maxX]. Hazard kind `spinner` (E4): `cycle: { spin, stop, warn }`,
+//                 anims spin/idle/warn?/blocked?/hurt?/death, option phase/hp; text.spinnerHint.
+//                 npcs[…].anims.bow? (E5). text.darkEnter = câu báo khi vào vùng tối lần đầu.
+//   darkness?     { alpha, edge, color: 'r, g, b', playerRadius, itemRadius } — ghi đè số lớp tối (E2)
 //   shield?       { sprite?, anim?, blockAnim?, w, h, offsetX, offsetY, fx?: { id, anim, w, h, time } }
 //                 — khiên trên tay khi `p.shield` (DBL-ENGINE E1; thiếu ảnh = bầu dục lá)
 //   gear?         { kind: { sprite, anim?, w, h, picked? } } — đồ nhặt được (content.gear — makeGear)
@@ -128,6 +137,7 @@
 //                 onStakePlanted?(spot) (NQ-ENGINE E5),
 //                 onShieldBlock?(projectile), onConvert?(hazard), onChaseStart?(), onChaseEnd?() (DBL-ENGINE),
 //                 onCallHelp?(enemy) — lính gọi viện (LH-L2 E1: chương sinh lính viện, vẽ tín hiệu),
+//                 onYield?(enemy) (E1), onProjectileCut?(projectile) — chém tan đạn (E7) (LCU-ENGINE),
 //                 debugEntities?() -> [hộp], draw?: { beforeNpcs?(time) (vd. rồng sau lưng NPC — TQP-L2), beforeEnemies?(time),
 //                 beforePlayer?(time), afterPlayer?(time) } }
 //   levels        { [id]: LEVEL } — mỗi màn:
@@ -157,6 +167,9 @@
 //                  `tideSpec`/`stakesRequired` ghi đè LEVEL.tide/LEVEL.stakesRequired (layout thử)
 //                  DBL-ENGINE: `gear` (makeGear — E1), `chaseSpec` ghi đè LEVEL.chase (layout thử),
 //                  makeStakeSpot(..., { requiresClear: [id] }) — đồn còn quân giữ thì chưa cắm (E7)
+//                  LCU-ENGINE: `darkZones: [{ x, w, alpha?, edge? }]`, `lights: [{ x, y, r }]` (E2),
+//                  `puzzles` (makePuzzleGate — E5), `backdropDriftSpeed` ghi đè LEVEL.backdropDrift
+//     backdropDrift? px/s nền tự trôi (E6); chương đổi `state.backdropDrift.speed` giữa trận được
 //     events?(player, dt)  sự kiện riêng mỗi frame (sau câu hỏi + gặp NPC)
 //     update?(dt)  chạy mỗi frame sau quân/đạn (trận boss)
 //     cutscene?(dt) thay update() khi state.cutscene khác null

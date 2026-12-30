@@ -14,7 +14,7 @@ import { CHAPTER, LEVEL } from './chapter.js';
 import { playSfx } from './audio.js';
 import { hurtPlayer } from './damage.js';
 import {
-  spearBox, strike, strikeEnemy, strikeHazard, playerStrike, attackDamage, plungeOnly, chargeOnly, revealCarriedItems
+  spearBox, strike, strikeEnemy, strikeHazard, playerStrike, attackDamage, plungeOnly, chargeOnly, revealCarriedItems, spinning
 } from './combat.js';
 import { throwCarried } from './carry.js';
 import { showMessage } from './ui.js';
@@ -190,7 +190,7 @@ function chargingNow(p) {
 // Đòn gồng trúng: hazard `tameable` thì thu phục; còn lại mất `damage` (nhân với
 // sát thương đòn chém của chương — phần thưởng). Mục tiêu `plungeOnly` vẫn gạt.
 function chargedHit(target, strikeFn) {
-  if (plungeOnly(target)) {
+  if (plungeOnly(target) || spinning(target)) {
     blockedByGuard(target);
     return;
   }
@@ -245,7 +245,7 @@ function updateMount(p, dt, startX) {
     mount.hits.add(target);
     strike(target, mount.spec.damage);
   };
-  state.enemies.filter(enemy => enemy.alive && !enemy.boss).forEach(ram);
+  state.enemies.filter(enemy => enemy.alive && enemy.exposed !== false && !enemy.boss).forEach(ram);
   state.hazards.filter(hazard => hazard.alive && hazard.hp > 0 && CHAPTER.sprites.hazards[hazard.sprite]?.rammable).forEach(ram);
   const front = mount.dir > 0 ? p.x + p.w + 12 : p.x - 12;
   const edgeAhead = p.grounded && !pointHasGround(front);
@@ -271,7 +271,7 @@ function pushBody(p, body, push, move, dt) {
   p.x += step;
   p.pushing = true;
   if (body.pushTimer > 0) return;
-  const enemy = state.enemies.find(item => item.alive && aabb(body, item));
+  const enemy = state.enemies.find(item => item.alive && item.exposed !== false && aabb(body, item));
   if (!enemy) return;
   body.pushTimer = .5;
   if (!CHAPTER.hooks?.onPushHit?.(body, enemy)) strike(enemy, push.damage);
@@ -379,7 +379,7 @@ function updatePlunge() {
   const feet = p.y + p.h;
   const hittable = target => !p.plungeHits.has(target) && target.hitTimer <= 0 && aabb(box, target)
     && feet <= target.y + 16;
-  const target = state.enemies.find(enemy => enemy.alive && hittable(enemy))
+  const target = state.enemies.find(enemy => enemy.alive && enemy.exposed !== false && hittable(enemy))
     || state.hazards.find(hazard => hazard.alive && hazard.hp > 0 && hazard.exposed !== false && hittable(hazard));
   if (!target) return;
   p.plungeHits.add(target);
@@ -418,7 +418,7 @@ export function updateAttack() {
   const attackBox = spearBox(p, p.facing);
   const canHit = target => !p.attackHits.has(target) && target.hitTimer <= 0 && aabb(attackBox, target);
   state.enemies.forEach(enemy => {
-    if (!enemy.alive || !canHit(enemy)) return;
+    if (!enemy.alive || enemy.exposed === false || !canHit(enemy)) return;
     p.attackHits.add(enemy);
     if (p.chargedSwing) {
       chargedHit(enemy, strikeEnemy);
@@ -452,6 +452,8 @@ export function updateAttack() {
     if (projectile.alive && aabb(attackBox, projectile)) {
       projectile.alive = false;
       state.score += 30;
+      // LCU-ENGINE E7: chương vẽ hiệu ứng / cộng điểm bảo vệ.
+      CHAPTER.hooks?.onProjectileCut?.(projectile);
     }
   });
 }
@@ -459,16 +461,18 @@ export function updateAttack() {
 // Mục tiêu `plungeOnly` (lính giáo dài — TQP-ENGINE E5) gạt đòn chém ngang:
 // không mất máu, nhắc `CHAPTER.text.plungeHint` (tối đa 1 lần mỗi 3 s).
 // Mục tiêu `chargeOnly` (PH-ENGINE E1) cũng gạt, nhắc `CHAPTER.text.chargeHint`.
+// Vật đang xoay (LCU-ENGINE E4 — `spinner`) gạt cả đòn gồng, nhắc `text.spinnerHint`.
 function blockedByGuard(target) {
   const plunge = plungeOnly(target);
-  if (!plunge && !chargeOnly(target)) return false;
+  const spin = spinning(target);
+  if (!spin && !plunge && !chargeOnly(target)) return false;
   const p = state.player;
   // Phát animation `blocked` (nếu sprite có) — enemies.js / hazards.js.
   target.blockTimer = .2;
   playSfx('hit');
-  const hint = plunge ? CHAPTER.text.plungeHint : CHAPTER.text.chargeHint;
+  const hint = spin ? CHAPTER.text.spinnerHint : plunge ? CHAPTER.text.plungeHint : CHAPTER.text.chargeHint;
   if ((p.plungeHintTimer || 0) <= 0 && hint) {
-    p.plungeHintTimer = plunge ? 3 : chargeSpec()?.hintInterval ?? CHARGE.hintInterval;
+    p.plungeHintTimer = plunge || spin ? 3 : chargeSpec()?.hintInterval ?? CHARGE.hintInterval;
     showMessage(hint);
   }
   return true;
@@ -484,7 +488,7 @@ function ambushTargets(p) {
   const center = p.x + p.w / 2;
   const targets = new Map();
   state.enemies.forEach(enemy => {
-    if (!enemy.alive || !enemy.facing) return;
+    if (!enemy.alive || enemy.exposed === false || !enemy.facing) return;
     const side = Math.sign(center - (enemy.x + enemy.w / 2));
     if (side === 0 || side !== -enemy.facing) return;
     const backstab = CHAPTER.sprites.enemies[enemyArtKey(enemy)]?.backstab;
@@ -714,6 +718,10 @@ export function updatePlayerControl(dt) {
   if (p.pull) p.vx = p.pull.dir * p.pull.speed;
 
   if (pressed.jump && p.grounded && !p.dashing) {
+    // Nhảy từ bục `ride.carryJump` (LCU-L1 — thuyền tự trôi): mang theo vận tốc bục
+    // tới khi tiếp đất hoặc lướt, nên nhảy tại chỗ vẫn đáp lại thuyền.
+    const mover = p.platform?.attached;
+    p.carryVx = mover && CHAPTER.sprites.hazards[mover.sprite]?.ride?.carryJump ? p.platform.dx / dt : 0;
     p.vy = -JUMP_FORCE * (inMudNow ? mud.jump : 1) * (p.burden ? state.burden.jump : 1);
     p.grounded = false;
     playSfx('jump');
@@ -744,7 +752,8 @@ export function updatePlayerControl(dt) {
     }
   }
   if (p.pull) limitPull(p, dt);
-  p.x += p.vx * dt;
+  if (p.dashing) p.carryVx = 0;
+  p.x += (p.vx + (p.carryVx || 0)) * dt;
   p.y += p.vy * dt;
   // Đấu trường: tường vô hình ở 0 và worldWidth, hoặc 2 đầu trận địa đang đánh
   // (`state.arenaBounds` — LH-L3 E1).
@@ -811,6 +820,7 @@ export function updatePlayerControl(dt) {
   updateMount(p, dt, startX);
   updateRideTame(p, dt);
 
+  if (p.grounded) p.carryVx = 0;
   if (!wasGrounded && p.grounded) playSfx('land');
   // Bổ chạm đất: hết đòn bổ, rung nhẹ màn hình.
   if (p.plunging && p.grounded) {

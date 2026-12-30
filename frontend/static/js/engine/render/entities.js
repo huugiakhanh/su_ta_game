@@ -357,9 +357,10 @@ export function drawHazards(time, submerged = false) {
       else if (hazard.kind === 'drift') drawDriftFallback(hazard);
       else if (hazard.kind === 'gust') drawGustFallback(hazard, time);
       else if (hazard.kind === 'whirl') drawWhirlFallback(hazard, time);
+      else if (hazard.kind === 'spinner') drawSpinnerFallback(hazard);
       else if (hazard.kind === 'lurker' && hazard.lurkState === 'warn') drawBubblesFallback(hazard, time);
       else drawPlaceholder(hazard);
-      const extra = hazard.kind === 'vent' ? ` ${hazard.ventState}` : hazard.kind === 'gust' ? ` ${hazard.gustState}` : hazard.kind === 'lurker' ? ` ${hazard.lurkState}` : '';
+      const extra = hazard.kind === 'vent' ? ` ${hazard.ventState}` : hazard.kind === 'gust' ? ` ${hazard.gustState}` : hazard.kind === 'lurker' ? ` ${hazard.lurkState}` : hazard.kind === 'spinner' ? ` ${hazard.spinnerState}` : '';
       debugLabels.set(hazard, `${hazard.sprite} (placeholder${extra})`);
       return;
     }
@@ -380,6 +381,20 @@ function drawVentFallback(hazard) {
   const alpha = hazard.ventState === 'active' ? .45 : hazard.ventState === 'warn' ? .35 + .25 * Math.sin(hazard.phase * 20) : .25;
   ctx.fillStyle = `rgba(150, 70, 190, ${alpha})`;
   ctx.fillRect(x, bottom - height, Math.round(hazard.w), height);
+}
+
+// Vật xoay thiếu asset (LCU-ENGINE E4): thân gỗ + 2 tay đòn quét ngang lúc xoay, rung
+// lúc sắp xoay, đứng yên lúc khựng.
+function drawSpinnerFallback(hazard) {
+  const spin = hazard.spinnerState === 'spin';
+  const shake = hazard.spinnerState === 'warn' ? Math.round(Math.sin(hazard.phase * 60)) : 0;
+  const cx = Math.round(hazard.x + hazard.w / 2 - state.cameraX) + shake;
+  const top = Math.round(hazard.y);
+  ctx.fillStyle = hazard.hitTimer > 0 ? '#e8c890' : spin ? '#8a4a2a' : '#a8794a';
+  ctx.fillRect(cx - 5, top, 10, Math.round(hazard.h));
+  const arm = Math.round((hazard.w / 2) * (spin ? Math.abs(Math.cos(hazard.phase * 14)) : 1));
+  ctx.fillRect(cx - arm, top + 10, arm * 2, 4);
+  ctx.fillRect(cx - arm, top + 22, arm * 2, 4);
 }
 
 // Gió ngược thiếu asset (NQ-ENGINE E3): vệt gió trắng chạy theo hướng gió; warn thưa
@@ -492,21 +507,54 @@ export function drawProjectiles() {
 
 // Lính canh / boss đứng yên (sprite, pivot = tâm ngang + chân hitbox).
 // Boss không có animation `hurt` nên trúng đòn thì nháy mờ như bản cũ.
+// Độ mờ riêng (LCU-ENGINE): quân chịu phục sắp hết `yieldTime` (E1), thích khách
+// đang hiện/đang biến mất mà thiếu animation riêng (E3).
+const YIELD_FADE = .8;
+function fadeOf(enemy, art) {
+  if (enemy.yielded) return art.yieldTime === undefined ? 1 : Math.max(0, Math.min(1, (art.yieldTime - (enemy.yieldAge || 0)) / YIELD_FADE));
+  if (enemy.blinkState === 'warn' && !art.anims.appear) return .4;
+  if (enemy.blinkState === 'vanish' && !art.anims.vanish) return Math.max(0, enemy.blinkTimer / (art.rules.vanishTime ?? .3));
+  return 1;
+}
+
+// Dấu báo chỗ thích khách sắp hiện (E3): bóng dưới chân + "!" — vẽ TRÊN lớp đêm tối.
+export function drawBlinkMarks(time) {
+  state.enemies.forEach(enemy => {
+    if (!enemy.alive || enemy.blinkState !== 'warn') return;
+    const x = Math.round(enemy.x + enemy.w / 2 - state.cameraX);
+    const y = Math.round(enemy.y);
+    ctx.fillStyle = 'rgba(190, 40, 60, .45)';
+    ctx.beginPath();
+    ctx.ellipse(x, y + enemy.h, enemy.w * .8, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    const bob = Math.round(Math.sin(time * 16));
+    ctx.fillStyle = '#2b110d';
+    ctx.fillRect(x - 3, y - 17 + bob, 6, 14);
+    ctx.fillStyle = '#ffd24a';
+    ctx.fillRect(x - 1, y - 15 + bob, 2, 6);
+    ctx.fillRect(x - 1, y - 7 + bob, 2, 2);
+  });
+}
+
 export function drawEnemies() {
   state.enemies.forEach(enemy => {
-    if (!enemy.alive && !enemy.dying) return;
+    if (!enemy.alive && !enemy.dying && !enemy.yielded) return;
     const art = CHAPTER.sprites.enemies[enemyArtKey(enemy)];
+    // Thích khách đang ẩn (LCU-ENGINE E3).
+    if (art.behavior === 'blink' && enemy.alive && (enemy.blinkState ?? 'hidden') === 'hidden') return;
     const kind = CHAPTER.enemyKinds?.[enemy.kind];
     const centerX = enemy.x + enemy.w / 2;
     const pivotX = Math.round(centerX - state.cameraX);
     if (pivotX < -80 || pivotX > VIEW_W + 80) return;
     const footY = Math.round(enemy.y + enemy.h);
-    const alpha = enemy.hitTimer > 0 && !art.anims.hurt && enemy.alive ? .45 : 1;
+    const alpha = (enemy.hitTimer > 0 && !art.anims.hurt && enemy.alive ? .45 : 1) * fadeOf(enemy, art);
+    // Chịu phục (E1) thiếu animation `yield`: giữ ô cuối của `death`.
+    const anims = enemy.yielded && !art.anims.yield ? { ...art.anims, yield: art.anims.death } : art.anims;
     // Rung ngang do chương quyết định (vd. chiến xa đứng báo trước khi lao).
     const shake = kind?.shake?.(enemy) || 0;
     // Lính thường có hướng riêng (`facing`, theo hướng đi/về phía người chơi);
     // boss không có -> luôn quay về phía người chơi.
-    const drawn = drawAnimated(art.id, art.anims, null, enemy, pivotX + shake, footY, facingDirection(centerX, enemy.facing || 0, true), alpha);
+    const drawn = drawAnimated(art.id, anims, null, enemy, pivotX + shake, footY, facingDirection(centerX, enemy.facing || 0, true), alpha);
     if (!drawn) {
       // Bao cát (layout thử) không có asset: hộp tạm + thanh máu + số máu.
       drawPlaceholder(enemy, alpha);
@@ -515,7 +563,7 @@ export function drawEnemies() {
       return;
     }
     debugLabels.set(enemy, kind?.debugLabel ? kind.debugLabel(enemy, drawn.label) : drawn.label);
-    if (enemy.alive && !enemy.noBar) {
+    if (enemy.alive && !enemy.noBar && enemy.exposed !== false) {
       const barW = enemy.w + 8;
       drawHealthBar(pivotX - barW / 2, drawn.top - 5, barW, enemy.hp / enemy.maxHp, enemy.boss ? '#e34c36' : '#e2ad45');
     }
@@ -528,15 +576,17 @@ export function drawEnemies() {
 // đồng hồ riêng tick trong mô phỏng). Gặp xong thì mờ dần theo npc.fade.
 const MEMORIAL_ALPHA = .7;
 export function drawNpcs(time) {
-  // + NPC dẫn đầu màn (state.guide — TT-HERO-01), vẽ như NPC.
-  [...state.npcs, state.guide].filter(Boolean).forEach(npc => {
+  // + NPC dẫn đầu màn (state.guide — TT-HERO-01), người đố chữ (state.puzzles —
+  // LCU-ENGINE E5: giải xong thì cúi chào `bow`), vẽ như NPC.
+  [...state.npcs, ...state.puzzles, state.guide].filter(Boolean).forEach(npc => {
     if (npc.fade <= 0) return;
     // Chưa nhặt đủ vật phẩm để gặp (TQP-ENGINE E6): vẽ mờ.
     const alpha = npc.fade * (npcLocked(npc) ? .45 : 1);
     const sprite = CHAPTER.sprites.npcs[npc.id];
     const pivotX = Math.round(npc.centerX - state.cameraX);
     if (pivotX < -60 || pivotX > VIEW_W + 60) return;
-    const pose = { anim: { name: npc.talking ? 'talk' : 'idle', time } };
+    const bowing = npc.met && npc.bowTime !== undefined && sprite?.anims.bow;
+    const pose = { anim: bowing ? { name: 'bow', time: npc.bowTime } : { name: npc.talking ? 'talk' : 'idle', time } };
     // NPC hồi tưởng (NQ-L2 L2-E2, `memorial`): vẽ xám + mờ.
     ctx.save();
     if (sprite?.memorial) ctx.filter = 'grayscale(1)';

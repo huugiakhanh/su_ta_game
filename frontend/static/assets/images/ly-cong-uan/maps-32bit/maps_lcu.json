@@ -1,0 +1,71 @@
+{
+  "chapter": "ly-cong-uan",
+  "version": "32.LCU_ART_01.A2",
+  "stage": {
+    "canvas_w": 480,
+    "canvas_h": 270,
+    "stage_length": 9216,
+    "ground_y": 248,
+    "tile_size": 16
+  },
+  "assets": [
+    {
+      "id": "BG_LCU_MID_HOA_LU_NIGHT",
+      "category": "parallax",
+      "file": "bg/BG_LCU_MID_HOA_LU_NIGHT/bg_lcu_mid_hoa_lu_night.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_LCU_32.md: LCU_ART_01 â€” Gate A1; awaiting review",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192,
+      "prompt": "raw/bg_base.prompt.txt",
+      "pipeline_scope": "background-only A1 plate, no stage integration"
+    },
+    {
+      "id": "BG_LCU_MID_CO_PHAP_TEMPLE",
+      "category": "parallax",
+      "file": "bg/BG_LCU_MID_CO_PHAP_TEMPLE/bg_lcu_mid_co_phap_temple.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_LCU_32.md — Gate A2-R",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192,
+      "prompt": "raw/a2_temple_left.prompt.txt"
+    },
+    {
+      "id": "BG_LCU_MID_TRANG_AN",
+      "category": "parallax",
+      "file": "bg/BG_LCU_MID_TRANG_AN/bg_lcu_mid_trang_an.png",
+      "w": 768,
+      "h": 160,
+      "density": 4,
+      "transparent": true,
+      "anchor": "bottom-at-GROUND_Y",
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "qa_notes": "MAP_REPORT_LCU_32.md — Gate A2-R",
+      "tileable_x": true,
+      "parallax_hint": 0.5,
+      "transition_width": 192,
+      "prompt": "raw/a2_trang_left_fix.prompt.txt"
+    }
+  ]
+}
