@@ -9,7 +9,7 @@ import { pressed } from './input.js';
 import { showMessage, tickMessage, updateHud } from './ui.js';
 import { aabb, groundYAt } from './geometry.js';
 import { setAnim, tickAnim, getAnimMeta, animLength } from './animation.js';
-import { VIEW_W, VIEW_H, NPC_RULES, NPC_RESCUE, INTRO, ITEM_HITBOX, GRAVITY, HEAL_PICKUP } from './config.js';
+import { VIEW_W, VIEW_H, VIEW_BOTTOM, NPC_RULES, NPC_RESCUE, INTRO, ITEM_HITBOX, GRAVITY, HEAL_PICKUP } from './config.js';
 import { CHAPTER, LEVEL } from './chapter.js';
 import { openNpcDialogue, openStory, openQuiz, openWordPuzzle } from './dialogue.js';
 import { playSfx } from './audio.js';
@@ -302,7 +302,7 @@ function updatePickups(p, dt) {
       pickup.y = Math.min(floor - pickup.h, pickup.y + pickup.vy * dt);
       if (pickup.y + pickup.h >= floor) pickup.vy = 0;
     }
-    if (pickup.y > VIEW_H) pickup.life = 0;
+    if (pickup.y > VIEW_BOTTOM) pickup.life = 0;
     // Vật để ném (MHD-ENGINE E1): tay trống thì tự nhặt, đang cầm thì để nguyên.
     if (pickup.carry) {
       if (pickup.life > 0 && !p.carrying && aabb(p, pickup)) {

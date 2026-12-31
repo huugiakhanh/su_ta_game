@@ -37,7 +37,7 @@ export const BORROWED_MAPS = [{
 // tô màu hàng đáy của ảnh.
 export const TILES = {
   ground: 'TILESET_TT_GROUND', groundRegion: 'Z1', terrain: 'TILESET_TT_TERRAIN', water: 'PROP_LND_RIVER_WATER',
-  waterLift: 6, waterDeep: '#56341f'
+  waterLift: 6
 };
 export const FAR_HILLS = { id: 'BG_LND_FAR_MIDLANDS', parallax: 0.2, bottomY: 230, hiddenUnderSky: [] };
 

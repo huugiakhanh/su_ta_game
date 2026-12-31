@@ -4,7 +4,7 @@
 
 import { state } from '../state.js';
 import { debug } from '../input.js';
-import { VIEW_W, VIEW_H } from '../config.js';
+import { VIEW_W, VIEW_H, VIEW_TOP } from '../config.js';
 import { CHAPTER } from '../chapter.js';
 import { images } from '../assets.js';
 import { ctx, debugLabels } from './canvas.js';
@@ -40,13 +40,16 @@ export function draw(time = 0) {
   const shake = state.cameraShake;
   const shakeX = shake ? Math.round((Math.random() * 2 - 1) * shake.amp * shake.time / shake.total) : 0;
   state.cameraX += shakeX;
+  // Mọi lớp thế giới (kể cả lớp chương) vẽ theo toạ độ thế giới, dời lên VIEW_TOP px.
+  ctx.save();
+  ctx.translate(0, -VIEW_TOP);
   drawBackdrops();
   drawGround();
   drawFinishGate(time);
   drawQuizSteles(time);
   drawWaterBanks();
   drawHazards(time, true);
-  drawHoles();
+  drawHoles(time);
   drawMud();
   drawFlats(time);
   drawItems(time);
@@ -74,6 +77,7 @@ export function draw(time = 0) {
   drawDarkness();
   drawBlinkMarks(time);
   layers.afterPlayer?.(time);
+  ctx.restore();
   state.cameraX -= shakeX;
   // Cutscene: tối dần/sáng lại (fade 0..1).
   if (state.cutscene?.fade > 0) {
@@ -81,7 +85,10 @@ export function draw(time = 0) {
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   }
   if (debug.enabled) {
+    ctx.save();
+    ctx.translate(0, -VIEW_TOP);
     drawTerrainDebug();
     drawDebugOverlay();
+    ctx.restore();
   }
 }

@@ -4,7 +4,7 @@
 // Màn không có vùng tối trong khung nhìn thì không làm gì.
 
 import { state } from '../state.js';
-import { VIEW_W, VIEW_H } from '../config.js';
+import { VIEW_W, VIEW_H, VIEW_TOP } from '../config.js';
 import { CHAPTER } from '../chapter.js';
 import { lightSources } from '../light.js';
 import { ctx } from './canvas.js';
@@ -20,8 +20,10 @@ function layerContext() {
     layer.height = VIEW_H;
   }
   const target = layer.getContext('2d');
+  // Vẽ theo toạ độ thế giới, cùng độ dời với canvas chính.
+  target.setTransform(1, 0, 0, 1, 0, -VIEW_TOP);
   target.globalCompositeOperation = 'source-over';
-  target.clearRect(0, 0, VIEW_W, VIEW_H);
+  target.clearRect(0, VIEW_TOP, VIEW_W, VIEW_H);
   return target;
 }
 
@@ -37,7 +39,7 @@ function fillZone(target, zone, spec) {
   shade.addColorStop(1 - t, `rgba(${spec.color}, ${alpha})`);
   shade.addColorStop(1, `rgba(${spec.color}, 0)`);
   target.fillStyle = shade;
-  target.fillRect(x0, 0, zone.w, VIEW_H);
+  target.fillRect(x0, VIEW_TOP, zone.w, VIEW_H);
 }
 
 function cutLight(target, light) {
@@ -75,6 +77,6 @@ export function drawDarkness() {
   glowPoints(spec.itemRadius).forEach(light => cutLight(target, light));
   ctx.save();
   ctx.imageSmoothingEnabled = true;
-  ctx.drawImage(layer, 0, 0, VIEW_W, VIEW_H);
+  ctx.drawImage(layer, 0, VIEW_TOP, VIEW_W, VIEW_H);
   ctx.restore();
 }

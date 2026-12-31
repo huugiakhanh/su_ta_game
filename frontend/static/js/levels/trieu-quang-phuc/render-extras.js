@@ -11,7 +11,7 @@
 
 import { state } from '../../engine/state.js';
 import { images } from '../../engine/assets.js';
-import { VIEW_W, VIEW_H, GROUND_Y } from '../../engine/config.js';
+import { VIEW_W, VIEW_H, VIEW_TOP, GROUND_Y } from '../../engine/config.js';
 import { getAnimMeta, animLength, frameIndex } from '../../engine/animation.js';
 import { ctx, drawMapImage, mapWidth, mapHeight, drawAnimated, drawSprite, spriteImage } from '../../engine/render/canvas.js';
 import { LEVEL } from '../../engine/chapter.js';
@@ -127,7 +127,7 @@ function drawFade() {
   const fade = state.cutscene?.fade || 0;
   if (fade <= 0) return;
   ctx.fillStyle = `rgba(0, 0, 0, ${fade})`;
-  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+  ctx.fillRect(0, VIEW_TOP, VIEW_W, VIEW_H);
 }
 
 function drawLevel3(time) {

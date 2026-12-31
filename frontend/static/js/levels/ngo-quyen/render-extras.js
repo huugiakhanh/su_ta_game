@@ -9,9 +9,10 @@
 import { state } from '../../engine/state.js';
 import { images } from '../../engine/assets.js';
 import { getAnimMeta, frameIndex, animLength } from '../../engine/animation.js';
-import { VIEW_W, VIEW_H, GROUND_Y } from '../../engine/config.js';
+import { VIEW_W, VIEW_BOTTOM, GROUND_Y } from '../../engine/config.js';
 import { terrainFlats } from '../../engine/geometry.js';
 import { ctx, debugLabels, drawSprite, drawMapImage, mapWidth, mapHeight, spriteImage } from '../../engine/render/canvas.js';
+import { dressOf, drawEdges } from '../../engine/render/hole-props.js';
 import { TILES, RAMPART, SHIP, CATAPULT, RAFTS, SKILLS, WATER_SURFACE } from './config.js';
 import { DECK_Y } from './level3.js';
 
@@ -45,12 +46,9 @@ function drawRamparts() {
 // ---- Màn 3 ----
 const STAKE_FIELD = 'PROP_NQ_STAKE_FIELD';
 
-// Lòng bùn dưới bãi triều lúc nước rút: ảnh bãi triều chỉ cao 16 px (tới
-// GROUND_Y + 16), phần dưới còn lộ ảnh nước và đáy lâu thuyền mắc cọc. Lát thêm
-// nửa dưới ảnh bãi triều (hàng 8–15) từ GROUND_Y + MUD_BED_FROM tới đáy khung,
-// vẽ sau lớp thân thuyền (hazard nổi) nên che đáy thuyền.
+// Lòng bùn dưới bãi triều lúc nước rút: vẽ lại ảnh bãi triều từ hàng MUD_BED_FROM
+// xuống, sau lớp thân thuyền, để che đáy lâu thuyền mắc cọc.
 const MUD_BED_FROM = 14;
-const MUD_BED_ROW = 8;
 
 function drawMudBed() {
   const prop = images.maps.props[TILES.flat];
@@ -59,17 +57,20 @@ function drawMudBed() {
   const w = mapWidth(prop.image);
   const h = mapHeight(prop.image);
   const top = GROUND_Y + MUD_BED_FROM;
-  const imageTop = top - MUD_BED_ROW;
   terrainFlats().forEach(span => {
     const left = screenX(span.x);
     if (left + span.w < -24 || left > VIEW_W + 24) return;
     ctx.save();
     ctx.beginPath();
-    ctx.rect(left, top, Math.round(span.w), VIEW_H - top);
+    ctx.rect(left, top, Math.round(span.w), VIEW_BOTTOM - top);
     ctx.clip();
-    // GROUND_Y + 14 + (16 − 8) = 270 = VIEW_H: một hàng ảnh là đủ tới đáy khung.
-    for (let x = Math.floor(span.x / w) * w; x < span.x + span.w; x += w) drawMapImage(ctx, prop.image, 0, 0, w, h, screenX(x), imageTop);
+    for (let x = Math.floor(span.x / w) * w; x < span.x + span.w; x += w) {
+      drawMapImage(ctx, prop.image, 0, MUD_BED_FROM, w, h - MUD_BED_FROM, screenX(x), top);
+    }
     ctx.restore();
+    // Lớp bùn vừa đè lên hai bờ: vẽ lại bờ.
+    const banks = dressOf({ water: true });
+    if (banks) drawEdges(banks, span, left, Math.round(span.w));
   });
 }
 

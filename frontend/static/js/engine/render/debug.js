@@ -4,7 +4,7 @@
 
 import { state, enemyArtKey } from '../state.js';
 import { playerHidden } from '../damage.js';
-import { VIEW_W, GROUND_Y, ITEM_HITBOX } from '../config.js';
+import { VIEW_W, VIEW_TOP, GROUND_Y, ITEM_HITBOX } from '../config.js';
 import { CHAPTER, LEVEL } from '../chapter.js';
 import { lightSources } from '../light.js';
 import { ctx, debugLabels } from './canvas.js';
@@ -91,7 +91,7 @@ export function drawDebugOverlay() {
   });
   if (state.tide) {
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(`triều ${state.tide.phase} ${state.tide.time.toFixed(1)}s lv ${state.tide.level.toFixed(2)}`, 8, 100);
+    ctx.fillText(`triều ${state.tide.phase} ${state.tide.time.toFixed(1)}s lv ${state.tide.level.toFixed(2)}`, 8, VIEW_TOP + 100);
   }
   // Khói trôi (E2): vạch quãng trôi; cá sấu (E3): vạch tầm kích hoạt; gọi viện (E4): đồng hồ.
   state.hazards.forEach(hazard => {
@@ -216,9 +216,9 @@ export function drawDebugOverlay() {
   ctx.stroke();
   ctx.fillStyle = '#ffffff';
   ctx.textAlign = 'left';
-  ctx.fillText(`x ${Math.round(state.player.x)}  cam ${Math.round(state.cameraX)}  GROUND_Y ${GROUND_Y}`, 4, 10);
+  ctx.fillText(`x ${Math.round(state.player.x)}  cam ${Math.round(state.cameraX)}  GROUND_Y ${GROUND_Y}`, 4, VIEW_TOP + 10);
   const mid = sceneryAt('mid');
   const sky = sceneryAt('sky');
-  ctx.fillText(`zone ${LEVEL.zones[zoneIndexAt(state.cameraX + VIEW_W / 2)].id}  mid ${mid.to ? `${mid.from}>${mid.to} ${mid.t.toFixed(2)}` : mid.from}  sky ${sky.to ? `>${sky.to} ${sky.t.toFixed(2)}` : sky.from}`, 4, 19);
+  ctx.fillText(`zone ${LEVEL.zones[zoneIndexAt(state.cameraX + VIEW_W / 2)].id}  mid ${mid.to ? `${mid.from}>${mid.to} ${mid.t.toFixed(2)}` : mid.from}  sky ${sky.to ? `>${sky.to} ${sky.t.toFixed(2)}` : sky.from}`, 4, VIEW_TOP + 19);
   ctx.restore();
 }

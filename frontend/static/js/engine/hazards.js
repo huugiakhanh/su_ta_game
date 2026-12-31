@@ -57,7 +57,7 @@ import { showMessage } from './ui.js';
 import { aabb, groundYAt, makeHazard, makeProjectile } from './geometry.js';
 import { setAnim, tickAnim, getAnimMeta, hitTime, animLength } from './animation.js';
 import {
-  CHUNK_W, VIEW_W, VIEW_H, GRAVITY, PROJECTILE_SPEED, PROJECTILE_MAX_RANGE, HAZARD_DESPAWN_MARGIN, GROUND_SNAP_DISTANCE
+  CHUNK_W, VIEW_W, VIEW_BOTTOM, GRAVITY, PROJECTILE_SPEED, PROJECTILE_MAX_RANGE, HAZARD_DESPAWN_MARGIN, GROUND_SNAP_DISTANCE
 } from './config.js';
 import { CHAPTER } from './chapter.js';
 import { playSfx } from './audio.js';
@@ -764,7 +764,7 @@ function updateLob(projectile, dt) {
   lob.vy += lob.gravity * dt;
   projectile.age += dt;
   const centerX = projectile.x + projectile.w / 2;
-  if (projectile.y > VIEW_H) {
+  if (projectile.y > VIEW_BOTTOM) {
     projectile.alive = false;
     return;
   }
@@ -867,7 +867,7 @@ export function updateProjectiles(dt) {
     projectile.age += dt;
     if (projectile.traveled >= PROJECTILE_MAX_RANGE
       || Math.abs(projectile.x - state.cameraX) > VIEW_W + HAZARD_DESPAWN_MARGIN
-      || projectile.y + projectile.h < 0 || projectile.y > VIEW_H) {
+      || projectile.y + projectile.h < 0 || projectile.y > VIEW_BOTTOM) {
       projectile.alive = false;
       return;
     }

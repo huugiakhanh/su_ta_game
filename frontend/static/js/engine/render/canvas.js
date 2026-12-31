@@ -90,6 +90,13 @@ export function drawMapImage(target, image, sx, sy, sw, sh, dx, dy, dw = sw, dh 
   target.imageSmoothingEnabled = false;
 }
 
+// Vẽ 1 ô prop map; prop động (`strip`) thì chọn khung theo `time`.
+export function drawPropCell(prop, x, y, time = 0) {
+  const { w, h, fps } = prop.asset;
+  const frame = prop.strip ? Math.floor(time * fps) % prop.strip : 0;
+  drawMapImage(ctx, prop.image, frame * w, 0, w, h, x, y);
+}
+
 // Vẽ 1 ô strip, pivot bottom-center: chân (hàng frame_h - 2) nằm ngay
 // trên `footY`, lật ngang quanh pivot khi quay trái (ảnh gốc quay phải).
 // Luôn vẽ x1 theo pixel LOGIC. Bộ 32-bit (density > 1): ô ảnh dày gấp

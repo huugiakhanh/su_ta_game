@@ -4,7 +4,7 @@
 
 import { state } from '../../engine/state.js';
 import { images } from '../../engine/assets.js';
-import { VIEW_W, VIEW_H, GROUND_Y } from '../../engine/config.js';
+import { VIEW_W, VIEW_TOP, VIEW_BOTTOM, GROUND_Y } from '../../engine/config.js';
 import { getAnimMeta, animLength, frameIndex } from '../../engine/animation.js';
 import { ctx, drawMapImage, mapWidth, mapHeight, drawSprite, spriteImage } from '../../engine/render/canvas.js';
 import { drawPickups } from '../../engine/render/entities.js';
@@ -99,6 +99,8 @@ function drawSkillFx(time) {
 // Thanh Nỗi sợ hãi cố định đầu màn hình.
 function drawFearBar() {
   const { fear } = state.battle;
+  ctx.save();
+  ctx.translate(0, VIEW_TOP); // toạ độ màn hình, không theo thế giới
   const x = Math.round(VIEW_W / 2 - FEAR_BAR.w / 2);
   ctx.font = 'bold 8px sans-serif';
   ctx.textAlign = 'right';
@@ -112,13 +114,14 @@ function drawFearBar() {
   ctx.fillRect(x + 1, FEAR_BAR.y + 1, FEAR_BAR.w - 2, FEAR_BAR.h - 2);
   ctx.fillStyle = fear >= FEAR.panicAt ? '#e34c36' : '#e2ad45';
   ctx.fillRect(x + 1, FEAR_BAR.y + 1, Math.round((FEAR_BAR.w - 2) * fear / FEAR.max), FEAR_BAR.h - 2);
+  ctx.restore();
 }
 
 export const DRAW_LAYERS = {
   beforeNpcs: time => {
     if (!state.battle) return;
     ctx.fillStyle = NIGHT_GROUND;
-    ctx.fillRect(0, GROUND_Y, VIEW_W, VIEW_H - GROUND_Y);
+    ctx.fillRect(0, GROUND_Y, VIEW_W, VIEW_BOTTOM - GROUND_Y);
     drawGate();
     drawGateTorches(time);
     drawBoss();

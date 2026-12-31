@@ -301,7 +301,7 @@
           "hit_frame": null
         }
       ],
-      "qa_notes": "NQ_ART_01 Gate A2. See SPRITE_REPORT_NQ_32.md."
+      "qa_notes": "TERRAIN_ART_01 Gate B; MAP_REPORT_SHARED_32.md."
     },
     {
       "id": "FX_NQ_GUST",
@@ -900,7 +900,7 @@
           "hit_frame": null
         }
       ],
-      "qa_notes": "NQ_ART_02 Gate B2. SPRITE_REPORT_NQ_32.md"
+      "qa_notes": "TERRAIN_ART_01 Gate B; MAP_REPORT_SHARED_32.md."
     },
     {
       "id": "OB_NQ_HIDDEN_STAKE",
@@ -922,7 +922,7 @@
           "hit_frame": null
         }
       ],
-      "qa_notes": "NQ_ART_02 Gate B2. SPRITE_REPORT_NQ_32.md"
+      "qa_notes": "TERRAIN_ART_01 Gate B; MAP_REPORT_SHARED_32.md."
     },
     {
       "id": "ICON_BUFF_NQ_SWIFT",
@@ -1421,7 +1421,7 @@
           "hit_frame": null
         }
       ],
-      "qa_notes": "NQ_ART_03 Gate C2. See SPRITE_REPORT_NQ_32.md."
+      "qa_notes": "TERRAIN_ART_01 Gate B; MAP_REPORT_SHARED_32.md."
     }
   ]
 }

@@ -12,9 +12,10 @@
 // chỉ các vùng của màn (đồi xa bỏ khi mọi vùng dùng trời che nó).
 
 import {
-  SHARED_SPRITE_ROOT, SHARED_MANIFEST_FILE, SHARED_DOM_SPRITES, CHARGE_FX_SPRITE, TERRAIN_TILE_ROLES, GROUND_Y, VIEW_H
+  SHARED_SPRITE_ROOT, SHARED_MANIFEST_FILE, SHARED_DOM_SPRITES, CHARGE_FX_SPRITE, TERRAIN_TILE_ROLES, GROUND_Y
 } from './config.js';
 import { CHAPTER, LEVEL } from './chapter.js';
+import { SHARED_TERRAIN } from './shared-terrain.js';
 import { registerManifest, getAsset } from './animation.js';
 
 // Cache ảnh đã tải — mutate thuộc tính tại chỗ, các module khác import
@@ -26,9 +27,10 @@ export const images = {
   // maps.tileset = { image, tileW, tileH, regions: { Z1: { surface: [rect]... } } };
   // maps.terrain = { image, tileW, tileH, roles: { surface: rect... } } | null
   // (bộ tile ghép địa hình CHAPTER.tiles.terrain);
-  // maps.props[assetId] = { image, asset, states } (vật cản, vật phẩm, cổng — `asset`
+  // maps.deep = { image, roles: { 'deep-1': [rect]... } } | null (đất sâu CHAPTER.tiles.deep);
+  // maps.props[assetId] = { image, asset, states, strip? } (vật cản, vật phẩm, cổng — `asset`
   // là mục trong manifest map: w/h, frame_w/h, frames, visible_bbox, pivot).
-  maps: { layers: {}, tileset: null, terrain: null, props: {} },
+  maps: { layers: {}, tileset: null, terrain: null, deep: null, props: {} },
   // Strip sprite: sprites[assetId][animationName] = Image.
   sprites: {},
   // true khi loadAssets() xong (render chỉ cảnh báo sprite chưa nạp sau mốc này).
@@ -109,26 +111,29 @@ const densityOf = asset => (Number.isInteger(asset.density) && asset.density >= 
 // Ảnh của 1 asset môi trường, gắn `image.density`. Ảnh phải đúng cỡ
 // w×density × h×density (render đặt ảnh theo số logic để phần nhìn thấy trùng
 // hitbox/mặt đất) — sai cỡ hoặc thiếu thì cảnh báo và trả null (vẽ tạm).
-// Trả về { asset, image } hoặc null.
+// Prop động (TERRAIN-01): `frames` > 1 và không có `frame_w` = strip ngang, `w` là bề
+// rộng MỘT ô, `strip` = số ô. Trả về { asset, image, strip? } hoặc null.
 async function loadMapEntry(id, byId) {
   const asset = byId[id];
   if (!asset) return null;
   const image = await loadImage(joinAssetPath(asset.root, asset.file), true);
   if (!image) return null;
   const density = densityOf(asset);
-  if (image.naturalWidth !== asset.w * density || image.naturalHeight !== asset.h * density) {
-    console.warn(`${CHAPTER.mapManifest}: ${id} là ${image.naturalWidth}x${image.naturalHeight}, cần ${asset.w * density}x${asset.h * density}`);
+  const strip = asset.frames > 1 && !asset.frame_w ? asset.frames : 0;
+  const imageW = asset.w * (strip || 1);
+  if (image.naturalWidth !== imageW * density || image.naturalHeight !== asset.h * density) {
+    console.warn(`${CHAPTER.mapManifest}: ${id} là ${image.naturalWidth}x${image.naturalHeight}, cần ${imageW * density}x${asset.h * density}`);
     return null;
   }
   image.density = density;
-  return { asset, image };
+  return { asset, image, ...(strip && { strip }) };
 }
 
 // Tileset: ảnh + metadata (json riêng của tileset, rect logic). Trả về { entry, meta } hoặc null.
 async function loadTilesetEntry(id, byId) {
   const entry = await loadMapEntry(id, byId);
   if (!entry) return null;
-  const meta = await fetchJson(entry.asset.root, entry.asset.metadata);
+  const meta = await fetchJson(entry.asset.root, entry.asset.metadata || entry.asset.rect_file);
   return meta ? { entry, meta } : null;
 }
 
@@ -136,7 +141,7 @@ async function loadTilesetEntry(id, byId) {
 async function loadMapAssets() {
   const manifest = await loadMapManifest();
   const layers = {};
-  if (!manifest) return { layers, tileset: null, terrain: null, props: {}, missing: [CHAPTER.mapManifest] };
+  if (!manifest) return { layers, tileset: null, terrain: null, deep: null, props: {}, missing: [CHAPTER.mapManifest] };
   const stage = manifest.stage || {};
   // Manifest map mô tả màn 1 của chương; màn khác dài khác nên chỉ so GROUND_Y.
   const lengthMismatch = LEVEL.id === 1 && stage.stage_length !== LEVEL.worldWidth;
@@ -160,20 +165,17 @@ async function loadMapAssets() {
       missing.push(CHAPTER.tiles.ground);
       return null;
     }
-    const slice = ground.meta.runtime_slice;
-    if (slice && GROUND_Y + slice.surface_height + slice.fill_visible_height !== VIEW_H) {
-      console.warn('tileset: surface + fill không phủ đúng tới đáy khung', slice);
-    }
     return { image: ground.entry.image, tileW: ground.meta.tile_size.w, tileH: ground.meta.tile_size.h, regions: indexTiles(ground.meta) };
   });
   const terrainReady = loadTerrainTiles(byId);
+  const deepReady = loadDeepTiles(byId, missing);
 
   // Vật cản, vật phẩm, cổng: giữ kèm mục manifest để render đọc cỡ/bbox/pivot.
   // Asset có `state_files` (bia đá câu hỏi: active/done; cột đá) thì nạp thêm
   // ảnh từng trạng thái vào `states[tên]` cùng mật độ với ảnh chính (thiếu ảnh
   // trạng thái nào thì bỏ trạng thái đó).
   const props = {};
-  const propsReady = Promise.all(CHAPTER.mapProps.map(async id => {
+  const propsReady = Promise.all([...new Set([...CHAPTER.mapProps, ...SHARED_TERRAIN.props])].map(async id => {
     const entry = await loadMapEntry(id, byId);
     if (!entry) {
       missing.push(id);
@@ -186,17 +188,18 @@ async function loadMapAssets() {
       stateImage.density = entry.image.density;
       states[name] = stateImage;
     }));
-    props[id] = { image: entry.image, asset: entry.asset, states };
+    props[id] = { image: entry.image, asset: entry.asset, states, ...(entry.strip && { strip: entry.strip }) };
   }));
-  const [, tileset, terrain] = await Promise.all([backdropsReady, tilesetReady, terrainReady, propsReady]);
-  return { layers, tileset, terrain, props, missing };
+  const [, tileset, terrain, deep] = await Promise.all([backdropsReady, tilesetReady, terrainReady, deepReady, propsReady]);
+  return { layers, tileset, terrain, deep, props, missing };
 }
 
 // Asset map mượn của chương khác (CHAPTER.borrowedMaps = [{ root, manifest, ids }]):
 // chỉ các ID liệt kê, ID trùng với manifest chương thì chương thắng. Thiếu
-// manifest/ID thì cảnh báo (asset đó tính là thiếu khi nạp).
+// manifest/ID thì cảnh báo (asset đó tính là thiếu khi nạp). Bộ hố/bờ sông dùng chung
+// (SHARED_TERRAIN) nạp cùng cách.
 async function addBorrowedMaps(byId) {
-  await Promise.all((CHAPTER.borrowedMaps || []).map(async ({ root, manifest, ids }) => {
+  await Promise.all([...(CHAPTER.borrowedMaps || []), ...SHARED_TERRAIN.maps].map(async ({ root, manifest, ids }) => {
     const borrowed = await fetchJson(root, manifest);
     if (!borrowed) {
       console.warn(`không nạp được manifest mượn ${manifest}`);
@@ -228,6 +231,18 @@ async function loadTerrainTiles(byId) {
   const absent = TERRAIN_TILE_ROLES.filter(role => !roles[role]);
   if (absent.length) console.warn(`${id} thiếu vai trò:`, absent);
   return { image: loaded.entry.image, tileW: loaded.meta.tile_size.w, tileH: loaded.meta.tile_size.h, roles };
+}
+
+// Bộ tile đất sâu (CHAPTER.tiles.deep): nhiều biến thể mỗi vai trò.
+async function loadDeepTiles(byId, missing) {
+  const id = CHAPTER.tiles.deep;
+  if (!id) return null;
+  const loaded = await loadTilesetEntry(id, byId);
+  if (!loaded) {
+    missing.push(id);
+    return null;
+  }
+  return { image: loaded.entry.image, roles: indexTiles(loaded.meta).ALL };
 }
 
 // Tải mọi strip của 1 asset. Ảnh phải đúng cỡ (frames * frame_w * density) x
@@ -294,7 +309,7 @@ async function loadSprites(playerSprite) {
 // `images.maps` ngay khi xong (vẽ được sau bảng chọn nhân vật — TT-HERO-01).
 export async function loadAssets(playerSprite) {
   const mapsReady = loadMapAssets().then(mapSet => {
-    images.maps = { layers: mapSet.layers, tileset: mapSet.tileset, terrain: mapSet.terrain, props: mapSet.props };
+    images.maps = { layers: mapSet.layers, tileset: mapSet.tileset, terrain: mapSet.terrain, deep: mapSet.deep, props: mapSet.props };
     return mapSet;
   });
   const [mapSet, spriteSet] = await Promise.all([mapsReady, loadSprites(playerSprite)]);

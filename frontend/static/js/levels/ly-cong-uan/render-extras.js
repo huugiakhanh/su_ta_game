@@ -6,10 +6,11 @@
 // Sprite qua drawSprite, ảnh map qua drawMapImage — vẽ ×1, không co giãn.
 
 import { state } from '../../engine/state.js';
+import { CHAPTER } from '../../engine/chapter.js';
 import { images } from '../../engine/assets.js';
 import { getAnimMeta, frameIndex, animLength } from '../../engine/animation.js';
-import { VIEW_W, VIEW_H, GROUND_Y } from '../../engine/config.js';
-import { ctx, drawSprite, drawMapImage, mapWidth, mapHeight, spriteImage } from '../../engine/render/canvas.js';
+import { VIEW_W, VIEW_BOTTOM, GROUND_Y } from '../../engine/config.js';
+import { ctx, drawSprite, drawMapImage, mapWidth, mapHeight, spriteImage, drawPropCell } from '../../engine/render/canvas.js';
 import { drawPickups } from '../../engine/render/entities.js';
 import {
   DECK, DRAGON_BOAT, TILES, PIRATE, PIRATE_BOAT, SPEAR, LIGHTNING, MONSTER, SUTRA, RIVER_WAVE, WHIRL, SKILLS, KING, FINALE3
@@ -30,13 +31,13 @@ function drawFrame(id, name, pickFrame, x, footY, facing = 1, alpha = 1) {
 const drawAt = (id, name, time, ...rest) => drawFrame(id, name, meta => frameIndex(meta, time), ...rest);
 
 // 1 dải nước ngang khung, mép nước ở `top`, trôi theo nền.
-function drawWaterRow(top) {
-  const image = images.maps.props?.[TILES.water]?.image;
-  if (!image) return;
-  const w = mapWidth(image);
+function drawWaterRow(top, time) {
+  const prop = images.maps.props?.[TILES.water];
+  if (!prop) return;
+  const { w } = prop.asset;
   const shift = Math.round(state.cameraX + state.backdropDrift.x);
   for (let x = -(((shift % w) + w) % w); x < VIEW_W; x += w) {
-    drawMapImage(ctx, image, 0, 0, w, mapHeight(image), x, top - DRAGON_BOAT.waterRow);
+    drawPropCell(prop, x, top - DRAGON_BOAT.waterRow, time);
   }
 }
 
@@ -96,14 +97,14 @@ function drawCourt(time) {
 
 function drawScene(time) {
   drawGoldenDragon();
-  ctx.fillStyle = TILES.waterDeep;
-  ctx.fillRect(0, DRAGON_BOAT.backWaterY, VIEW_W, VIEW_H - DRAGON_BOAT.backWaterY);
-  drawWaterRow(DRAGON_BOAT.backWaterY);
-  drawWaterRow(DRAGON_BOAT.backWaterY + 18);
+  ctx.fillStyle = CHAPTER.tiles.waterDeep;
+  ctx.fillRect(0, DRAGON_BOAT.backWaterY, VIEW_W, VIEW_BOTTOM - DRAGON_BOAT.backWaterY);
+  drawWaterRow(DRAGON_BOAT.backWaterY, time);
+  drawWaterRow(DRAGON_BOAT.backWaterY + 18, time);
   drawPirateBoats();
   drawMonster();
   drawDragonBoat();
-  drawWaterRow(DRAGON_BOAT.frontWaterY);
+  drawWaterRow(DRAGON_BOAT.frontWaterY, time);
   drawPickups(time);
   drawCourt(time);
 }

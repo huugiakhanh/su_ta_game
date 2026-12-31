@@ -35,10 +35,12 @@ export const BORROWED_MAPS = [{
 // chương 3–4 nâng nước +6 vì thuyền ở đó không chở người.
 export const TILES = {
   ground: 'TILESET_TT_GROUND', groundRegion: 'Z1', terrain: 'TILESET_TT_TERRAIN',
-  water: 'PROP_LND_RIVER_WATER', waterLift: -2, waterDeep: '#56341f',
+  water: 'PROP_LND_RIVER_WATER', waterLift: -2,
   // Bãi triều lúc nước ròng (NQ-L2): tile 64×16, đỉnh ở GROUND_Y.
   flat: 'PROP_NQ_TIDAL_FLAT', flatLift: 0
 };
+// Màu nước ở chân các ảnh nền mặt sông Bạch Đằng (zones[].farWater).
+const FAR_WATER = '#237f94';
 // Mặt nước dưới GROUND_Y bao nhiêu px (= 6 hàng trống của ảnh nước − waterLift).
 export const WATER_SURFACE = 8;
 export const FAR_HILLS = { id: 'BG_LND_FAR_MIDLANDS', parallax: 0.2, bottomY: 230, hiddenUnderSky: [] };
@@ -143,9 +145,9 @@ export const SHELTER = { w: 40 };
 // bến thuyền ta 8–10. 3 NPC khoá 3/6/10 sách; 6 mốc cắm cọc, cần 3.
 export const LEVEL2_CHUNKS = 10;
 export const LEVEL2_ZONES = [
-  { id: 'NQ2A', x0: 0, x1: CHUNK_W * 3, sky: 'BG_TT_SKY_DAY', mid: 'BG_NQ_MID_RIVERSIDE_FOREST' },
-  { id: 'NQ2B', x0: CHUNK_W * 3, x1: CHUNK_W * 7, sky: 'BG_TT_SKY_DAY', mid: 'BG_NQ_MID_BACH_DANG_ESTUARY' },
-  { id: 'NQ2C', x0: CHUNK_W * 7, x1: CHUNK_W * LEVEL2_CHUNKS, sky: 'BG_TT_SKY_DAY', mid: 'BG_NQ_MID_OUR_DOCK' }
+  { id: 'NQ2A', x0: 0, x1: CHUNK_W * 3, sky: 'BG_TT_SKY_DAY', mid: 'BG_NQ_MID_RIVERSIDE_FOREST', farWater: FAR_WATER },
+  { id: 'NQ2B', x0: CHUNK_W * 3, x1: CHUNK_W * 7, sky: 'BG_TT_SKY_DAY', mid: 'BG_NQ_MID_BACH_DANG_ESTUARY', farWater: FAR_WATER },
+  { id: 'NQ2C', x0: CHUNK_W * 7, x1: CHUNK_W * LEVEL2_CHUNKS, sky: 'BG_TT_SKY_DAY', mid: 'BG_NQ_MID_OUR_DOCK', farWater: FAR_WATER }
 ];
 export const LEVEL2_FINISH_X = CHUNK_W * 9 + 700;
 // Địa hình (48 cột × 16 px): `,` bãi triều (lộ lúc nước ròng), `~` sông.
@@ -210,7 +212,7 @@ export const LEVEL3_TERRAIN = [{ chunk: 1, rows: ['######' + ','.repeat(42)] }];
 export const LEVEL3_TIDE = { low: 9999, warn: 1.5, high: 9999, rise: 0 };
 // Nền: trận đánh lúc nước lớn, hoà sang nước rút (`midAlt`, state.midAlt 0..1 — engine NQ-L3).
 export const LEVEL3_ZONES = [
-  { id: 'NQ3', x0: 0, x1: ARENA.width, sky: 'BG_TT_SKY_DAY', mid: 'BG_NQ_MID_BACH_DANG_BATTLE', midAlt: 'BG_NQ_MID_BACH_DANG_LOW_TIDE' }
+  { id: 'NQ3', x0: 0, x1: ARENA.width, sky: 'BG_TT_SKY_DAY', mid: 'BG_NQ_MID_BACH_DANG_BATTLE', midAlt: 'BG_NQ_MID_BACH_DANG_LOW_TIDE', farWater: FAR_WATER }
 ];
 // Lâu thuyền OB_NH_TOWER_SHIP (ô 256×128, mũi quay phải trong ảnh -> code lật quay trái).
 // Đáy ô chìm 12 dưới mặt nước (GROUND_Y + WATER_SURFACE): đáy ở GROUND_Y + 20.

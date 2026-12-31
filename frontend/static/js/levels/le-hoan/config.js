@@ -42,7 +42,7 @@ export const BORROWED_MAPS = [{
 // chép chương 7) + bãi triều `','` lúc nước ròng (PROP_NQ_TIDAL_FLAT, đỉnh ở GROUND_Y).
 export const TILES = {
   ground: 'TILESET_TT_GROUND', groundRegion: 'Z1', terrain: 'TILESET_TT_TERRAIN',
-  water: 'PROP_LND_RIVER_WATER', waterLift: -2, waterDeep: '#56341f',
+  water: 'PROP_LND_RIVER_WATER', waterLift: -2,
   flat: 'PROP_NQ_TIDAL_FLAT', flatLift: 0
 };
 // Đồi xa đá vôi Hoa Lư mượn chương 8 (ảnh 960×120, đáy y 230).

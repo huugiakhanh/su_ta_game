@@ -34,7 +34,7 @@ Thêm nội dung (vật cản/hazard/item/dữ liệu màn): sửa `levelN.js` +
 
 ## Hiển thị (TT-INT-01)
 
-- Canvas logic cao **270**, rộng **`VIEW_W`** (giãn theo tỉ lệ cửa sổ, kẹp [`LOGICAL_W` 480, `MAX_VIEW_W` 640]; `export let`, đặt qua `setViewWidth()`). Code mới **không được giả định khung nhìn rộng 480** — luôn dùng `VIEW_W`.
+- Canvas logic cao **270** (thấy thế giới y 30–300, xem `VIEW_TOP`/`VIEW_BOTTOM` ở rule engine), rộng **`VIEW_W`** (giãn theo tỉ lệ cửa sổ, kẹp [`LOGICAL_W` 480, `MAX_VIEW_W` 640]; `export let`, đặt qua `setViewWidth()`). Code mới **không được giả định khung nhìn rộng 480** — luôn dùng `VIEW_W`.
 - Mọi toạ độ/kích thước/tốc độ là **pixel logic**. `GROUND_Y` = 248 (khớp `stage.ground_y` của `maps_tt.json`). Toạ độ thế giới qua `worldX(chunk, localX)`, chunk 768px, đếm từ 1.
 - `fitCanvas()`: vẽ vào bộ đệm bội số nguyên N = ceil(scale × DPR) bằng nearest-neighbor + `setTransform(N)`, trình duyệt thu về cỡ hiển thị; cỡ hiển thị làm tròn xuống để không sinh thanh cuộn. Toạ độ vẽ làm tròn sau khi trừ camera.
 - HUD, panel, nút cảm ứng là DOM nằm trong khung đúng bằng canvas (`--stage-w/--stage-h`).
@@ -43,7 +43,7 @@ Thêm nội dung (vật cản/hazard/item/dữ liệu màn): sửa `levelN.js` +
 
 - **Map (TT-MAP-01)**: thứ tự vẽ trời (parallax 0.05) → đồi xa (0.2, tắt dần dưới trời giông — `FAR_HILLS.hiddenUnderSky`) → lớp giữa theo vùng (0.5, đáy ở `GROUND_Y`) → mặt đất → decor → cổng → vật cản/nhân vật. Màn 1 có 5 vùng (`ZONES`: làng → đồng lúa → rừng → bến sông → ngoài thành Luy Lâu); trời + lớp giữa hoà trong `ZONE_BLEND_WIDTH` trước mỗi ranh giới (lớp giữa hoà qua canvas phụ `'lighter'` để không thủng). Lặp ngang theo chiều rộng logic, offset làm tròn trước khi lấy modulo. Mặt đất dùng **chung 1 bộ tile cho mọi vùng và mọi màn** (`TILES.groundRegion` = `'Z1'`), chỉ tile đầu tiên mỗi vai trò; decor chọn tất định theo chỉ số cột. Parallax/vùng/mật độ `DESIGN_BASELINE`.
 - **Địa hình (TT-TERRAIN-01)**: soạn bằng **lưới chữ** 48 ô × 16px mỗi chunk — `'#'` đất, `'.'` trống, hàng cuối = `GROUND_Y`, `'.'` ở hàng cuối = hố. Chỉ có bậc (đất liền từ đáy lên), **không bục lơ lửng**. `null` = phẳng (màn 3, layout thử). Màn 1: địa hình đi theo nhóm vật cản (`terrain` trong `OBSTACLE_GROUPS`); màn 2: `LEVEL2_TERRAIN`. Sườn bậc chặn ngang, không mất máu; lính tuần tra trong đoạn phẳng; roller chạy theo bậc; đạn chạm sườn thì tan. Cảnh báo: vật/bia/NPC vắt qua bậc (`checkTerrainFootprints()`), bậc chênh > `TERRAIN_MAX_STEP` (3 ô ≈ tầm nhảy). Vẽ bằng bộ tile ghép `TILESET_TT_TERRAIN` (12 vai trò, `terrainTileRole()` chọn theo cột đó + 2 cột bên; thiếu vai trò lùi `TERRAIN_ROLE_FALLBACK`; không nạp được sheet thì dự phòng `drawRaisedColumn()`).
-- **Hố**: rơi → −1 máu + hồi sinh ở đầu chunk gần nhất (+72). Chỉ màn 2 có hố (sinh từ lưới địa hình). Không đặt hố trong ~130px đầu chunk. Chỉ tiếp đất khi frame trước chân chưa xuống sâu dưới mặt đất (`previousBottom`); đã rơi thì bị kẹp giữa 2 vách. Lòng hố **để trống** (thấy nền, phủ tối dần theo `HOLE_DEPTH_BANDS`) — tile lòng hố khác màu nhìn không ra hố; dự phòng khi thiếu bộ tile: `drawHoles()`.
+- **Hố**: rơi → −1 máu + hồi sinh ở đầu chunk gần nhất (+72). Chỉ màn 2 có hố (sinh từ lưới địa hình). Không đặt hố trong ~130px đầu chunk. Chỉ tiếp đất khi frame trước chân chưa xuống sâu dưới mặt đất (`previousBottom`); đã rơi thì bị kẹp giữa 2 vách. Lòng hố vẽ bằng bộ prop chung (rule `engine.md`, TERRAIN-01).
 
 ## Người chơi, vật cản, quân địch
 

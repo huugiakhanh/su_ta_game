@@ -18,8 +18,11 @@
 //                 prop mặt nước lát trong khe sông (cột '~' của lưới địa hình — LND-ENGINE
 //                 E1; có trong mapProps); waterLift = nâng ảnh nước lên bao nhiêu px (ảnh
 //                 có hàng trống ở trên); waterDeep = màu phủ khe phía dưới/sau ảnh nước
-//                 (mặc định vách bờ tối); mud = prop mặt sình lát trên dải sình (cột '='
+//                 (mặc định xanh sẫm); mud = prop mặt sình lát trên dải sình (cột '='
 //                 — TQP-ENGINE E1), mudLift = nâng ảnh bao nhiêu px trên GROUND_Y
+//                 Mặc định mọi chương lấy từ engine/shared-terrain.js (TERRAIN-01): deep = tileset đất sâu;
+//                 pit { back, floor, left, right, rocks? } = hố đất; riverBank { left, right,
+//                 back? } = hai bờ sông + vách bờ xa (cần mặt nước ở GROUND_Y + 8). Hào chông dùng mép của `pit`
 //   farHills?     { id, parallax, bottomY, hiddenUnderSky: [id trời] }
 //   mapProps      ID prop môi trường cần nạp (vật cản, vật phẩm, cổng, cờ, bia)
 //   domSprites    ID ảnh DOM riêng chương (chân dung)
@@ -145,6 +148,7 @@
 //     gate?        { closed, open, worldX, flag?, sink? } — cổng vẽ tại worldX (null = không cổng);
 //                  sink = px chìm thêm xuống đất khi đáy hình cách đáy ảnh
 //     zones[i].midAlt? lớp giữa thay thế, hoà sang theo `state.midAlt` (0..1, chương đặt — NQ-L3)
+//     zones[i].farWater? màu nước ở chân ảnh nền khi nền là mặt sông (thay vách bờ xa — TERRAIN-01)
 //     zones[i].skyAlt? trời thay thế, hoà theo cùng `state.midAlt` (LCU-L3)
 //     content(options): options = { layout, score, rewards, stakes (số cọc tiến trình — NQ-L3) }
 //     (khe kỹ năng) CHAPTER.skills.moveFactor?() -> hệ số tốc độ chạy + chèo thuyền (NQ-L3)
@@ -189,6 +193,8 @@
 //     summary(state)  câu tổng kết panel qua màn
 //     blockedMessage?(state)  thông báo khi chạm đích mà boss còn sống
 
+import { SHARED_TERRAIN } from './shared-terrain.js';
+
 export let CHAPTER = null;
 export let LEVEL = null;
 
@@ -204,7 +210,7 @@ let chapterTiles = null;
 export function setLevel(id) {
   LEVEL = CHAPTER.levels[id] || CHAPTER.levels[1];
   chapterTiles ??= CHAPTER.tiles;
-  CHAPTER.tiles = LEVEL.tiles ? { ...chapterTiles, ...LEVEL.tiles } : chapterTiles;
+  CHAPTER.tiles = { ...SHARED_TERRAIN.tiles, ...chapterTiles, ...LEVEL.tiles };
   return LEVEL;
 }
 

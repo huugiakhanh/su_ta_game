@@ -5,7 +5,7 @@
 
 import { state } from './state.js';
 import { aabb, groundYAt } from './geometry.js';
-import { ATTACK_COOLDOWN, VIEW_H } from './config.js';
+import { ATTACK_COOLDOWN, VIEW_BOTTOM } from './config.js';
 import { CHAPTER, LEVEL } from './chapter.js';
 import { playSfx } from './audio.js';
 import { strike } from './combat.js';
@@ -72,7 +72,7 @@ export function updateThrown(dt) {
       endThrown(item, target.y + target.h);
       return;
     }
-    if (item.y > VIEW_H || item.x < 0 || item.x > LEVEL.worldWidth) {
+    if (item.y > VIEW_BOTTOM || item.x < 0 || item.x > LEVEL.worldWidth) {
       item.alive = false;
       return;
     }

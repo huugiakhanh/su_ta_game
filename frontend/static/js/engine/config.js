@@ -17,12 +17,18 @@ export const LOGICAL_H = 270;
 export const MAX_VIEW_W = 640; // DESIGN_BASELINE (~2.37:1, màn siêu rộng thì có viền 2 bên)
 export let VIEW_W = LOGICAL_W;
 export const VIEW_H = LOGICAL_H;
+// Khung nhìn dời xuống (TERRAIN-01): màn hình thấy dải y [VIEW_TOP, VIEW_BOTTOM) của
+// thế giới, nên dưới GROUND_Y còn 52 px cho lòng hố, lòng sông. Chỉ dời lúc VẼ
+// (render/index.js); vật lý và toạ độ thế giới không đổi. Vẽ tới đáy khung thì dùng
+// VIEW_BOTTOM; VIEW_H chỉ là chiều cao canvas.
+export const VIEW_TOP = 30; // DESIGN_BASELINE
+export const VIEW_BOTTOM = VIEW_TOP + VIEW_H;
 export function setViewWidth(width) {
   VIEW_W = width;
 }
 export const CHUNK_W = 768;
 // Mặt sàn vật lý = mép trên hàng tile `surface` của tileset mặt đất (TT-MAP-01):
-// tile surface 16px (248–264) + 6px tile fill (264–270, bị cắt ở đáy khung).
+// tile surface 16px (248–264), dưới đó lặp tile fill tới đáy khung (VIEW_BOTTOM).
 // Manifest map của chương phải có `stage.ground_y` bằng số này (assets.js cảnh báo nếu lệch).
 export const GROUND_Y = 248;
 export const FOOT_MARGIN = 5;

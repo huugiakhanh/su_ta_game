@@ -38,7 +38,7 @@ export const BORROWED_MAPS = [{
 // Mặt nước khe sông `'~'` (số chép chương 9).
 export const TILES = {
   ground: 'TILESET_TT_GROUND', groundRegion: 'Z1', terrain: 'TILESET_TT_TERRAIN',
-  water: 'PROP_LND_RIVER_WATER', waterLift: -2, waterDeep: '#56341f'
+  water: 'PROP_LND_RIVER_WATER', waterLift: -2
 };
 // Đồi xa đá vôi Hoa Lư của chương 8 (ảnh 960×120, đáy y 230), tắt dưới trời đêm.
 export const FAR_HILLS = { id: 'BG_DBL_FAR_HOA_LU', parallax: 0.2, bottomY: 230, hiddenUnderSky: ['BG_TQP_SKY_NIGHT'] };

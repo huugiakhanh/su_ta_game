@@ -40,7 +40,7 @@ export const BORROWED_MAPS = [{
 // nâng 3 px trên GROUND_Y để mặt bùn ngang mặt đất.
 export const TILES = {
   ground: 'TILESET_TT_GROUND', groundRegion: 'Z1', terrain: 'TILESET_TT_TERRAIN', water: 'PROP_LND_RIVER_WATER',
-  waterLift: 6, waterDeep: '#56341f', mud: 'PROP_TQP_MUD', mudLift: 3
+  waterLift: 6, mud: 'PROP_TQP_MUD', mudLift: 3
 };
 export const FAR_HILLS = { id: 'BG_BT_FAR_PLAIN', parallax: 0.2, bottomY: 230, hiddenUnderSky: [] };
 

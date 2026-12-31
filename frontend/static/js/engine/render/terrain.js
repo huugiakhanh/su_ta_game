@@ -4,9 +4,10 @@
 import { images } from '../assets.js';
 import { state } from '../state.js';
 import { groundYAt, terrainLevelAt, terrainFlats } from '../geometry.js';
-import { VIEW_W, VIEW_H, GROUND_Y, TERRAIN_CELL, GROUND_FALLBACK_COLOR, GROUND_DECOR_DENSITY } from '../config.js';
+import { VIEW_W, VIEW_BOTTOM, GROUND_Y, TERRAIN_CELL, GROUND_FALLBACK_COLOR, GROUND_DECOR_DENSITY } from '../config.js';
 import { CHAPTER } from '../chapter.js';
-import { ctx, drawMapImage, mapWidth, mapHeight } from './canvas.js';
+import { ctx, drawMapImage, mapWidth, mapHeight, drawPropCell } from './canvas.js';
+import { dressOf, drawPit, drawFarBank, drawEdges } from './hole-props.js';
 
 // Hash số nguyên tất định theo chỉ số cột tile (không random, không đổi khi
 // chơi lại) — chọn biến thể surface/fill và vị trí decor.
@@ -82,6 +83,16 @@ function columnTop(column) {
   return groundYAt(column * TERRAIN_CELL);
 }
 
+// Đỉnh cột bên cạnh khi chọn vai trò tile. Mép hố đã có prop vách riêng (TERRAIN-01)
+// thì coi như đất liền ngang `top`: tile không tự vẽ vách, prop mép phủ lên.
+function sideTop(column, top) {
+  const side = columnTop(column);
+  if (side !== Infinity || top !== GROUND_Y) return side;
+  const center = column * TERRAIN_CELL + TERRAIN_CELL / 2;
+  const hole = state.holes.find(item => center > item.x && center < item.x + item.w);
+  return dressOf(hole) ? top : side;
+}
+
 // Vai trò tile của ô (cột `column`, hàng có mép trên `y`) — chỉ theo đỉnh cột
 // này và 2 cột bên cạnh:
 //   hàng đỉnh: surface | corner-left/right (bên đó thấp hơn) | corner-single (cả 2 bên thấp hơn)
@@ -93,8 +104,8 @@ function columnTop(column) {
 export function terrainTileRole(column, y) {
   const top = columnTop(column);
   if (top === Infinity || y < top) return null;
-  const leftTop = columnTop(column - 1);
-  const rightTop = columnTop(column + 1);
+  const leftTop = sideTop(column - 1, top);
+  const rightTop = sideTop(column + 1, top);
   const openLeft = y < leftTop;
   const openRight = y < rightTop;
   if (y === top) {
@@ -124,6 +135,16 @@ function terrainRect(sheet, role) {
   return current ? sheet.roles[current] : null;
 }
 
+// Đất sâu (CHAPTER.tiles.deep, TERRAIN-01): từ DEEP_TOP trở xuống thay ô `fill` bằng
+// 1 trong các biến thể `deep-1` (hàng đầu) / `deep-2`, chọn tất định theo cột.
+const DEEP_TOP = GROUND_Y + 2 * TERRAIN_CELL;
+
+function deepRect(column, y) {
+  const deep = images.maps.deep;
+  if (!deep || y < DEEP_TOP) return null;
+  return pick(deep.roles[y < DEEP_TOP + TERRAIN_CELL ? 'deep-1' : 'deep-2'], tileHash(column) >>> 8);
+}
+
 // Vẽ mặt đất bằng bộ tile ghép địa hình: mỗi cột từ đỉnh xuống đáy khung,
 // vai trò từng ô theo terrainTileRole. Decor (cỏ, lau) lấy từ tileset cũ, chỉ
 // rải trên ô `surface`.
@@ -133,9 +154,11 @@ function drawGroundAutotile(sheet, first, last, camera) {
     const top = columnTop(column);
     if (top === Infinity) continue;
     const x = column * TERRAIN_CELL - camera;
-    for (let y = top; y < VIEW_H; y += TERRAIN_CELL) {
-      const rect = terrainRect(sheet, terrainTileRole(column, y));
-      if (rect) drawMapImage(ctx, sheet.image, rect.x, rect.y, rect.w, rect.h, x, y);
+    for (let y = top; y < VIEW_BOTTOM; y += TERRAIN_CELL) {
+      const role = terrainTileRole(column, y);
+      const deep = role === 'fill' ? deepRect(column, y) : null;
+      const rect = deep || terrainRect(sheet, role);
+      if (rect) drawMapImage(ctx, deep ? images.maps.deep.image : sheet.image, rect.x, rect.y, rect.w, rect.h, x, y);
     }
     if (decorRegion && terrainTileRole(column, top) === 'surface') {
       drawGroundDecor(images.maps.tileset.image, decorRegion, tileHash(column), column * TERRAIN_CELL, top, camera);
@@ -160,7 +183,7 @@ export function drawTerrainDebug() {
   const last = Math.floor((camera + VIEW_W - 1) / TERRAIN_CELL);
   for (let column = first; column <= last; column++) {
     const top = columnTop(column);
-    for (let y = Math.min(top, GROUND_Y); y < VIEW_H; y += TERRAIN_CELL) {
+    for (let y = Math.min(top, GROUND_Y); y < VIEW_BOTTOM; y += TERRAIN_CELL) {
       const label = TERRAIN_ROLE_LABELS[terrainTileRole(column, y)];
       if (label) ctx.fillText(label, column * TERRAIN_CELL - camera + TERRAIN_CELL / 2, y + 9);
     }
@@ -180,7 +203,7 @@ function drawRaisedColumn(image, region, column, level, camera) {
   const openRight = neighborTop.right > top;
   const x = columnX - camera;
   if (surface) drawMapImage(ctx, image, surface.x, surface.y, surface.w, surface.h, x, top);
-  for (let y = top + TERRAIN_CELL; y < VIEW_H; y += TERRAIN_CELL) {
+  for (let y = top + TERRAIN_CELL; y < VIEW_BOTTOM; y += TERRAIN_CELL) {
     if (fill) drawMapImage(ctx, image, fill.x, fill.y, fill.w, fill.h, x, y);
   }
   // Dải bóng dọc phần sườn lộ ra (sáng từ trên-trái như lòng hố).
@@ -215,7 +238,7 @@ export function drawGround() {
     ctx.fillStyle = GROUND_FALLBACK_COLOR;
     for (let column = first; column <= last; column++) {
       const top = groundYAt(column * TERRAIN_CELL);
-      ctx.fillRect(column * TERRAIN_CELL - camera, top, TERRAIN_CELL, VIEW_H - top);
+      ctx.fillRect(column * TERRAIN_CELL - camera, top, TERRAIN_CELL, VIEW_BOTTOM - top);
     }
     return;
   }
@@ -242,7 +265,8 @@ export function drawGround() {
     const { hash, surface, fill } = columnTiles(region, column);
     const surfaceSegments = subtractIntervals(columnX, columnX + tileW, surfaceGaps);
     if (surface) drawTileSegments(image, surface, columnX, GROUND_Y, surfaceSegments, camera);
-    if (fill) drawTileSegments(image, fill, columnX, GROUND_Y + tileH, subtractIntervals(columnX, columnX + tileW, fillGaps), camera);
+    const fillSegments = subtractIntervals(columnX, columnX + tileW, fillGaps);
+    for (let y = GROUND_Y + tileH; fill && y < VIEW_BOTTOM; y += tileH) drawTileSegments(image, fill, columnX, y, fillSegments, camera);
     // Decor chỉ trên cột đất nguyên vẹn, đáy decor = GROUND_Y, không va chạm.
     const intact = surfaceSegments.length === 1 && surfaceSegments[0][1] - surfaceSegments[0][0] === tileW;
     if (intact) drawGroundDecor(image, region, hash, columnX, GROUND_Y, camera);
@@ -268,9 +292,9 @@ export function drawGround() {
 // (cầu đè lên hố).
 const PIT_SHADE_BANDS = [[0, 4, .35], [4, 10, .55], [10, 16, .72], [16, 22, .88]];
 const PIT_WALL = 3;
-// Hố trống (bộ tile ghép địa hình): [y0, y1, alpha] tính từ GROUND_Y — trên
-// còn thấy nền, xuống đáy tối dần (DESIGN_BASELINE).
-const HOLE_DEPTH_BANDS = [[0, 6, .15], [6, 12, .35], [12, 17, .55], [17, 22, .75]];
+// Lòng hố khi chương chưa khai báo `tiles.pit` (TERRAIN-01): [y0, màu]
+// tính từ GROUND_Y, đục, tối dần theo bậc tới đáy khung (DESIGN_BASELINE).
+const HOLE_DEPTH_BANDS = [[0, '#3a2616'], [10, '#2a1a0f'], [22, '#1b100a'], [36, '#100906']];
 
 // Khe sông (hố `water` — LND-ENGINE E1): mặt nước vẽ đè lên thân hazard nổi
 // (thuyền vẽ trước, lớp chìm). Ảnh nước = prop `CHAPTER.tiles.water` (map
@@ -285,22 +309,26 @@ export function tideDrop() {
   return Math.round((1 - state.tide.level) * (state.tide.spec.rise || 0));
 }
 
-function drawWater(hole, left, width) {
+function drawWater(hole, left, width, time) {
   const prop = images.maps.props?.[CHAPTER.tiles?.water];
-  const depth = VIEW_H - GROUND_Y;
+  const depth = VIEW_BOTTOM - GROUND_Y;
   const drop = tideDrop();
   ctx.save();
   ctx.beginPath();
   ctx.rect(left, GROUND_Y, width, depth);
   ctx.clip();
   if (prop?.image) {
-    const w = mapWidth(prop.image);
-    const h = mapHeight(prop.image);
+    const { w, h } = prop.asset;
     const camera = Math.round(state.cameraX);
     // Lát theo toạ độ thế giới để các khe sông nối liền một mặt nước.
     const top = GROUND_Y - (CHAPTER.tiles.waterLift || 0) + drop;
     for (let x = Math.floor(hole.x / w) * w; x < hole.x + hole.w; x += w) {
-      drawMapImage(ctx, prop.image, 0, 0, w, h, x - camera, top);
+      drawPropCell(prop, x - camera, top, time);
+    }
+    // Ảnh nước chưa cao tới đáy khung (TERRAIN-01): phủ nốt màu nước sâu, che đáy thuyền.
+    if (top + h < VIEW_BOTTOM) {
+      ctx.fillStyle = CHAPTER.tiles.waterDeep || WATER_BANK;
+      ctx.fillRect(left, top + h, width, VIEW_BOTTOM - top - h);
     }
   } else {
     ctx.fillStyle = WATER_FALLBACK.body;
@@ -322,7 +350,8 @@ export function drawWaterBanks() {
     const left = Math.round(hole.x) - camera;
     const width = Math.round(hole.w);
     if (left + width < -24 || left > VIEW_W + 24) return;
-    ctx.fillRect(left, GROUND_Y, width, VIEW_H - GROUND_Y);
+    ctx.fillRect(left, GROUND_Y, width, VIEW_BOTTOM - GROUND_Y);
+    drawFarBank(hole, left, width);
   });
 }
 
@@ -391,6 +420,8 @@ export function drawFlats(time = 0) {
       ctx.fillStyle = FLAT_FALLBACK.crest;
       ctx.fillRect(left, GROUND_Y - FLAT_FALLBACK.lift, width, 2);
     }
+    const banks = dressOf({ water: true });
+    if (banks) drawEdges(banks, span, left, width);
     if (phase === 'rising' && Math.floor(time * 4) % 2 === 0) {
       ctx.fillStyle = FLAT_FALLBACK.film;
       ctx.fillRect(left, GROUND_Y - FLAT_FALLBACK.lift, width, 4);
@@ -402,7 +433,7 @@ export function drawFlats(time = 0) {
 // lát ngang, đỉnh ảnh ở GROUND_Y + `spikesTop`; chưa có asset thì răng chông dự phòng.
 function drawSpikes(hole, left, width) {
   const prop = images.maps.props?.[CHAPTER.tiles?.spikes];
-  const depth = VIEW_H - GROUND_Y;
+  const depth = VIEW_BOTTOM - GROUND_Y;
   ctx.save();
   ctx.beginPath();
   ctx.rect(left, GROUND_Y, width, depth);
@@ -426,7 +457,7 @@ function drawSpikes(hole, left, width) {
   ctx.restore();
 }
 
-export function drawHoles() {
+export function drawHoles(time = 0) {
   const tileset = images.maps.tileset;
   const camera = Math.round(state.cameraX);
   state.holes.forEach(hole => {
@@ -434,26 +465,38 @@ export function drawHoles() {
     const width = Math.round(hole.w);
     if (left + width < -24 || left > VIEW_W + 24) return;
     if (hole.water) {
-      drawWater(hole, left, width);
+      drawWater(hole, left, width, time);
+      const banks = dressOf(hole);
+      if (banks) drawEdges(banks, hole, left, width);
       return;
     }
     if (hole.spikes) {
       drawSpikes(hole, left, width);
+      const edges = dressOf(hole);
+      if (edges) drawEdges(edges, hole, left, width);
       return;
     }
-    const depth = VIEW_H - GROUND_Y;
+    const pit = dressOf(hole);
+    if (pit) {
+      drawPit(pit, hole, left, width);
+      return;
+    }
+    const depth = VIEW_BOTTOM - GROUND_Y;
     if (!tileset) {
       ctx.fillStyle = '#120a06';
       ctx.fillRect(left, GROUND_Y, width, depth);
       return;
     }
-    // Có bộ tile ghép địa hình: hố để TRỐNG (thấy nền phía sau) — 2 mép hố đã
-    // là vách đất (corner/wall), không lát tile lòng hố (người dùng 30/09:
-    // tile lòng hố khác màu nhìn không ra hố). pit-top/pit-deep không dùng.
-    // Chỉ phủ lớp tối mờ tăng dần xuống đáy (theo bậc, không gradient mịn)
-    // cho có chiều sâu.
+    // Có bộ tile ghép địa hình: 2 mép hố đã là vách đất (corner/wall), lòng hố
+    // tối dần. pit-top/pit-deep không dùng (người dùng 30/09: nhìn không ra hố).
     const sheet = images.maps.terrain;
-    if (sheet) return;
+    if (sheet) {
+      HOLE_DEPTH_BANDS.forEach(([y0, color]) => {
+        ctx.fillStyle = color;
+        ctx.fillRect(left, GROUND_Y + y0, width, depth - y0);
+      });
+      return;
+    }
     const { tileW, tileH } = tileset;
     const image = sheet ? sheet.image : tileset.image;
     const region = sheet ? sheet.roles : groundRegion(tileset);

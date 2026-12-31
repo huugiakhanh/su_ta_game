@@ -3,7 +3,7 @@
 
 import { images } from '../assets.js';
 import { state } from '../state.js';
-import { VIEW_W, VIEW_H, GROUND_Y, SKY_PARALLAX, MID_PARALLAX, SKY_FALLBACK_COLOR, ZONE_BLEND_WIDTH } from '../config.js';
+import { VIEW_W, VIEW_BOTTOM, GROUND_Y, SKY_PARALLAX, MID_PARALLAX, SKY_FALLBACK_COLOR, ZONE_BLEND_WIDTH } from '../config.js';
 import { CHAPTER, LEVEL } from '../chapter.js';
 import { ctx, backingScale, drawMapImage, mapWidth, mapHeight } from './canvas.js';
 
@@ -50,7 +50,7 @@ function drawSky() {
     drawTiledLayer(ctx, base, SKY_PARALLAX, 0);
   } else {
     ctx.fillStyle = SKY_FALLBACK_COLOR;
-    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    ctx.fillRect(0, 0, VIEW_W, VIEW_BOTTOM);
   }
   // Trời là ảnh ĐỤC nên vẽ đè ảnh mới với alpha t là đủ để hoà.
   const next = to && images.maps.layers[to];

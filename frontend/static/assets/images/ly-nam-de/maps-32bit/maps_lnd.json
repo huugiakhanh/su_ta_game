@@ -38,7 +38,7 @@
       "category": "prop",
       "file": "props/PROP_LND_RIVER_WATER/prop_lnd_river_water.png",
       "w": 64,
-      "h": 24,
+      "h": 64,
       "density": 4,
       "transparent": true,
       "anchor": "top-left",
@@ -46,12 +46,13 @@
         "x": 0,
         "y": 0
       },
-      "frames": 1,
-      "fps": null,
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
       "priority": "P0",
       "status": "IN_GAME",
       "tileable_x": true,
-      "qa_notes": "Rows0-5 transparent; opaque brown water from row6."
+      "qa_notes": "TERRAIN_ART_01 Gate A; rows 0-5 transparent; turquoise water from row 6; 4-frame loop."
     },
     {
       "id": "PROP_LND_ROCK_LEDGE",

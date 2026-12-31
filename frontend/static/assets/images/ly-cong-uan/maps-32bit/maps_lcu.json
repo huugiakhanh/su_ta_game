@@ -190,7 +190,7 @@
       "parallax_hint": 0.5,
       "transition_width": 192,
       "prompt": "raw/lcu3_c1_storm.prompt.txt",
-      "qa_notes": "LCU_ART_03 Gate C1, MAP_REPORT_LCU_32.md. Nguồn nối: raw/lcu3_c1_storm_ext.prompt.txt"
+      "qa_notes": "TERRAIN_ART_01 Gate C; MAP_REPORT_SHARED_32.md."
     },
     {
       "id": "BG_LCU_MID_DAI_LA_WHARF",
@@ -209,7 +209,7 @@
       "parallax_hint": 0.5,
       "transition_width": 192,
       "prompt": "raw/lcu3_c2_wharf_w.prompt.txt",
-      "qa_notes": "LCU_ART_03 Gate C2, MAP_REPORT_LCU_32.md"
+      "qa_notes": "TERRAIN_ART_01 Gate C; MAP_REPORT_SHARED_32.md."
     }
   ]
 }
