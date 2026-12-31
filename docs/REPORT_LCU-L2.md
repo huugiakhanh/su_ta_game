@@ -23,7 +23,7 @@ Không sửa engine, backend, file chương 1–9.
 
 ## Kết quả test
 
-Đo trên trình duyệt bằng phím giả lập, gọi `update(1/60)` từng khung. **Chưa có người chơi thử bằng tay.**
+Đo trên trình duyệt bằng phím giả lập, gọi `update(1/60)` từng khung. Người dùng chơi tay cả chương ngày 31/12/2026, báo ổn.
 
 | # | Kết quả |
 |---|---|
@@ -38,7 +38,7 @@ Không sửa engine, backend, file chương 1–9.
 | M9 | PASS. Bot chơi hết màn cả nam và nữ: 52 s, 10 sách, 6 trang kinh, còn 4 máu. "Sang Màn 3" mở đúng khi đã qua màn 1 |
 | M10 | PASS. Cùng chuỗi phím trên bản `c38f0a9` và bản mới: màn 1, màn 3 trùng vị trí, máu, điểm, hình lấy mẫu. `?layout=engine`: trùng ở 3 mốc đầu (chunk 1–4), khác từ mốc sau chunk 6, nơi có sứ giả (nay có hình thật, `holdGap` 22 nên dừng xa hơn); không lỗi |
 | M11 | `pytest`: 206 passed, 1 skipped (`test_app.py` thiếu DB test). 1920×1080, 1366×768, 1280×720, 844×390 không tràn ngang; đố chữ vừa khung ở điện thoại ngang, câu hỏi Lý Khánh Văn phải cuộn 69 px. 390×844 hiện "Hãy xoay ngang" |
-| M12 | **Chờ người dùng** chơi tay |
+| M12 | **PASS** — người dùng chơi cả chương, báo "đã ổn" (31/12/2026); không ghi thời gian, thiết bị |
 
 Chưa đo tốc độ khung hình thật: khung trình duyệt thử chỉ chạy khoảng 2 khung/giây khi ở nền.
 
@@ -50,7 +50,7 @@ Trang phục, áo long bào và cung điện là thiết kế của game, chưa 
 
 ## Còn lại
 
-- `TODO`: chơi tay, điện thoại thật, lưu kỷ lục bằng tài khoản.
+- `TODO`: điện thoại thật, lưu kỷ lục bằng tài khoản.
 - `TODO_MISSING`: nhạc riêng. Tác dụng của 3 phần thưởng và trang kinh làm ở LCU-L3.
 - `DESIGN_BASELINE`: mọi số đo màn 2 trong `config.js`.
 - Tiếp theo: `LCU_ART_03` + LCU-L3.

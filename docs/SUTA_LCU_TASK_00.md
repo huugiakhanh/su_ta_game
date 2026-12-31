@@ -64,9 +64,9 @@ Mẫu tham chiếu: chương Lê Hoàn ([SUTA_LH_TASK_00.md](SUTA_LH_TASK_00.md)
 | **LCU-00** | **Xong 29/12/2026**: task card này + RESEARCH, đã duyệt hết | — |
 | LCU-SKELETON ([task card](SUTA_LCU_TASK_SKELETON_01.md)) | **Xong 29/12/2026** ([report](REPORT_LCU-SKELETON.md)): thư mục chương, template, route, migration `016` (skill `/add-migration`), `VALID_*` trong `api.py`, `game_service.py`, thẻ chọn tướng, BXH, JSON câu hỏi + script, `QUIZ_BANKS`, rule `.claude/rules/ly-cong-uan-gameplay.md`, test | LCU-00 duyệt |
 | LCU-ENGINE ([task card](SUTA_LCU_TASK_ENGINE_01.md)) | **Xong 29/12** ([report](REPORT_LCU-ENGINE.md)): E1–E7 (mục 3.5) + `?layout=engine` màn 1 | SKELETON |
-| LCU-L1 ([task card](SUTA_LCU_TASK_L1_01.md), [report](REPORT_LCU-L1.md), xong 30/12/2026, chờ chơi tay) + `LCU_ART_01` | Màn 1; mở thẻ trang chủ | ENGINE |
-| LCU-L2 ([task card](SUTA_LCU_TASK_L2_01.md), [report](REPORT_LCU-L2.md), xong 30/12/2026, chờ chơi tay) + `LCU_ART_02` | Màn 2 | L1, mục 4 đã duyệt |
-| LCU-L3 ([task card](SUTA_LCU_TASK_L3_01.md), [report](REPORT_LCU-L3.md)) + `LCU_ART_03` — xong 30/12/2026, chờ chơi tay | Màn 3 | L2 |
+| LCU-L1 ([task card](SUTA_LCU_TASK_L1_01.md), [report](REPORT_LCU-L1.md), xong 30/12/2026, đã chơi tay 31/12/2026) + `LCU_ART_01` | Màn 1; mở thẻ trang chủ | ENGINE |
+| LCU-L2 ([task card](SUTA_LCU_TASK_L2_01.md), [report](REPORT_LCU-L2.md), xong 30/12/2026, đã chơi tay 31/12/2026) + `LCU_ART_02` | Màn 2 | L1, mục 4 đã duyệt |
+| LCU-L3 ([task card](SUTA_LCU_TASK_L3_01.md), [report](REPORT_LCU-L3.md)) + `LCU_ART_03` — xong 30/12/2026, đã chơi tay 31/12/2026 | Màn 3 | L2 |
 | Nhạc ([prompt + kết quả kiểm](archive/GEMINI_PROMPT_LCU_MUSIC.md)) — xong 30/12/2026 | Prompt Gemini cho `audio/ly-cong-uan/level1–3.mp3` | — |
 
 Mỗi giai đoạn: kế hoạch → duyệt → code → `pytest tests` + `/verify-ui` → `/task-report`. Đổi engine thì chơi lại các màn chương trước và các layout thử (rule `engine.md`).

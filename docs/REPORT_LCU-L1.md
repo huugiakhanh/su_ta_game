@@ -31,7 +31,7 @@ Không sửa file chương 1–9, backend.
 
 ## Kết quả test
 
-Đo trên trình duyệt bằng phím giả lập, gọi `update(1/60)` từng khung. **Chưa có người chơi thử bằng tay.**
+Đo trên trình duyệt bằng phím giả lập, gọi `update(1/60)` từng khung. Người dùng chơi tay cả chương ngày 31/12/2026, báo ổn.
 
 | # | Kết quả |
 |---|---|
@@ -50,7 +50,7 @@ Không sửa file chương 1–9, backend.
 | L13 | PASS. Bot chơi hết màn cả nam và nữ: 70 s, đủ sách, cứu 3 người, còn 2 máu (3 máu mất đều do gác ngục). `?layout=engine`, `?viewer=1`, màn 2–3 chạy |
 | L14 | PASS. Cùng chuỗi phím trên bản trước và sau: 43 màn/layout của chương 1–9 trùng vị trí, máu, điểm, hình lấy mẫu; gồm `log` chương 8, `boat` chương 7 và 9, mọi chương có `ride` |
 | L15 | `pytest`: 206 passed, 1 skipped (`test_app.py` thiếu DB test). 1920×1080, 1366×768, 1280×720, 812×375 không tràn ngang; 375×812 hiện "Hãy xoay ngang". Vẽ 1 khung: ngày 0,23 ms, đêm 0,22 ms (máy tính, thời gian phía JS) |
-| L16 | **Chờ người dùng** chơi tay |
+| L16 | **PASS** — người dùng chơi cả chương, báo "đã ổn" (31/12/2026); không ghi thời gian, thiết bị |
 
 ## Kết quả soát asset `LCU_ART_01`
 
@@ -60,7 +60,7 @@ Trang phục và dáng chùa quanh năm 1000 là thiết kế của game, chưa 
 
 ## Còn lại
 
-- `TODO`: chơi tay, thử điện thoại thật, lưu kỷ lục bằng tài khoản.
+- `TODO`: thử điện thoại thật, lưu kỷ lục bằng tài khoản.
 - `TODO_MISSING`: nhạc riêng (đang dùng nhạc chương 9).
 - `DESIGN_BASELINE`: mọi số đo trong `config.js`, nhất là độ khó của 3 gác ngục.
 - Tiếp theo: `LCU_ART_02` + LCU-L2.

@@ -1,7 +1,7 @@
 # SỬ TA — CHƯƠNG 10: LÝ CÔNG UẨN
 # TASK CARD: LCU-L2 — MÀN 2 "THUẬN LÒNG NGƯỜI" (BỐ CỤC THẬT)
 
-TASK_ID: LCU-L2 • Version 1.0 • 30/12/2026 • **XONG 30/12/2026** ([report](REPORT_LCU-L2.md)), chờ chơi tay
+TASK_ID: LCU-L2 • Version 1.0 • 30/12/2026 • **XONG 30/12/2026** ([report](REPORT_LCU-L2.md)), đã chơi tay 31/12/2026
 Task card tổng: [SUTA_LCU_TASK_00.md](SUTA_LCU_TASK_00.md) (§3.2, §3.3, §4, §5.1) • Asset: `LCU_ART_02` (đã vào game) • Cơ chế: LCU-ENGINE ([report](REPORT_LCU-ENGINE.md))
 Mẫu: màn 2 Lê Hoàn (`js/levels/le-hoan/level2.js`). Chỉ đọc, không import.
 Rule: `ly-cong-uan-gameplay.md`, `engine.md`, `assets-32bit.md`, `history-content.md`

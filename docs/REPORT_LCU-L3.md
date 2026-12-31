@@ -28,7 +28,7 @@ Không sửa backend, migration, file chương 1–9.
 
 ## Kết quả test
 
-Đo trên trình duyệt bằng phím giả lập, gọi `update(1/60)` từng khung. **Chưa có người chơi thử bằng tay.**
+Đo trên trình duyệt bằng phím giả lập, gọi `update(1/60)` từng khung. Người dùng chơi tay cả chương ngày 31/12/2026, báo ổn.
 
 | # | Kết quả |
 |---|---|
@@ -47,7 +47,7 @@ Không sửa backend, migration, file chương 1–9.
 | N13 | PASS. "Đánh lại" đặt lại máu, bình an, trời, thủy quái; "Chơi lại chương" về màn 1; "Về trang chủ" về `/` |
 | N14 | PASS. Bản `974b0a5` và bản mới trùng khớp 14/14 (vị trí, máu, điểm, hình lấy mẫu): 3 màn Trưng Trắc, màn 3 chương 2–9, màn 1–2 chương 10 và `?layout=engine` |
 | N15 | `pytest`: 206 passed, 1 skipped (`test_app.py` thiếu DB test). 1920×1080, 1366×768, 1280×720, 844×390 không tràn ngang, HUD không đè hàng máu; 390×844 hiện "Hãy xoay ngang". Lệnh vẽ 0,15 ms mỗi khung (chỉ phần CPU, chưa đo FPS thật) |
-| N16 | **Chờ người dùng** chơi tay |
+| N16 | **PASS** — người dùng chơi cả chương, báo "đã ổn" (31/12/2026); không ghi thời gian, thiết bị |
 
 | Bot chơi trọn trận | Thời gian | Máu còn | Bình an còn |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Không sửa backend, migration, file chương 1–9.
 
 ## Cần để ý
 
-- **Thời lượng dưới mục tiêu**: bot xong trong 1,5–1,9 phút, mục tiêu là 2,5–4 phút. Bot phản xạ tốt và bỏ qua thoại ngay nên người chơi sẽ lâu hơn; chưa biết lâu hơn bao nhiêu. Chưa tăng số, chờ chơi tay.
+- **Thời lượng dưới mục tiêu**: bot xong trong 1,5–1,9 phút, mục tiêu là 2,5–4 phút. Bot phản xạ tốt và bỏ qua thoại ngay nên người chơi sẽ lâu hơn; chưa biết lâu hơn bao nhiêu. Giữ nguyên số: người dùng chơi tay 31/12/2026, báo ổn.
 - **Điện thoại ngang**: dòng thông báo giữa khung che một phần thanh bình an / giận trong lúc nó hiện.
 
 ## Kết quả soát asset `LCU_ART_03`
@@ -69,6 +69,6 @@ Không sửa backend, migration, file chương 1–9.
 
 ## Còn lại
 
-- `TODO`: chơi tay cả 3 màn, điện thoại thật, lưu kỷ lục bằng tài khoản, `test_app.py` với DB test.
+- `TODO`: điện thoại thật, lưu kỷ lục bằng tài khoản, `test_app.py` với DB test.
 - Nhạc riêng chương 10: xong 30/12/2026 ([prompt + kết quả kiểm](archive/GEMINI_PROMPT_LCU_MUSIC.md)).
 - `DESIGN_BASELINE`: mọi số đo màn 3 trong `config.js`.
