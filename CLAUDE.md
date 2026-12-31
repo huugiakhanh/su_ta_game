@@ -22,6 +22,8 @@ Hướng dẫn cho Claude Code khi làm việc trong repo này. File này nạp 
 
 Quy trình lặp lại đóng gói thành **skill** trong `.claude/skills/` — gõ `/tên`: `/task-report`, `/commit-master`, `/verify-ui`, `/codex-prompt`, `/asset-review`, `/add-migration`, `/home-window`, `/research` (tìm thông tin có trích nguồn).
 
+**Làm chương mới**: gọi `/new-chapter <số sheet>` — skill này xem chương đang ở bước nào rồi giao cho `/chapter-content` → `/chapter-skeleton` → `/chapter-engine` → `/chapter-level` (từng màn) → `/chapter-music`, dừng ở mỗi điểm cần duyệt. Sửa `js/engine/` bất cứ lúc nào thì chạy hồi quy theo `/chapter-engine` mục 4.
+
 Lý do của các quyết định cũ nằm trong report ở `docs/archive/` (tra theo mã task, vd. `TT-TERRAIN-01` → `REPORT_TT-TERRAIN-01.md`) và lịch sử git.
 
 ## Giới thiệu game
@@ -76,7 +78,7 @@ su_ta_game/
 
 ## Quy ước mở rộng
 
-- **Thêm chương mới**: đặt tên file/level theo nhân vật-giai đoạn (nhất quán với `trung-trac`), giữ cấu trúc 3 màn. Engine `js/engine/` (rule `engine.md`) đã lo mọi cơ chế chung — chương chỉ cần:
+- **Thêm chương mới** (quy trình: skill `/new-chapter`): đặt tên file/level theo nhân vật-giai đoạn (nhất quán với `trung-trac`), giữ cấu trúc 3 màn. Engine `js/engine/` (rule `engine.md`) đã lo mọi cơ chế chung — chương chỉ cần:
   - thư mục `js/levels/<chương>/` theo mẫu `trung-trac/`: `chapter.js` (object định nghĩa chương — hợp đồng ở `engine/chapter.js`), `config.js`, `levelN.js`, dữ liệu thoại/câu hỏi/âm thanh, `main.js` gọi `boot(chapter)`;
   - template `templates/gameplay/levels/<chương>.html` kế thừa `gameplay/base.html`; CSS riêng (`css/levels/`) chỉ khi cần;
   - asset riêng ở `images/<chương>/` (manifest sprite + map của chương; nhân vật nam/nữ đã có ở `images/shared/`);

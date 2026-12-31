@@ -12,7 +12,7 @@ argument-hint: "[tên đợt, vd. NPC_BA_TRIEU]"
 ## Trước khi viết
 
 1. Đọc [SUTA_TT_ART_BRIEF_32.md](../../../SUTA_TT_ART_BRIEF_32.md) — luật kỹ thuật chung (mật độ ×4, strip, pivot bottom-center, quay phải, baseline `frame_h − 2`, alpha, bảng màu, QA, mẫu báo cáo). Prompt **không chép lại** luật đó, chỉ dẫn chiếu và nêu phần khác.
-2. Xem prompt mẫu đang có trong `docs/CODEX_PROMPT_*.md` (vd. `CODEX_PROMPT_SAMPLE_BT_DBL.md`) để giữ cùng cấu trúc.
+2. Xem prompt mẫu để giữ cùng cấu trúc: `docs/CODEX_PROMPT_*.md` nếu đang có; prompt cũ đã xoá thì lấy từ git, vd. `git show 974b0a5^:docs/CODEX_PROMPT_LCU_ART_02.md` (bản đã chạy thật, có cả mục soát và sửa).
 3. Asset có sẵn cần vẽ lại/thêm animation → lấy mục của nó trong `manifest_tt.json` / `maps_tt.json` bản game: **giữ nguyên ID, tên animation**; animation không lặp đổi số frame/fps thì phải giữ thời lượng `frames/fps` và tỉ lệ `(hit_frame−1)/frames`.
 4. Thông tin nhân vật lịch sử (trang phục, vũ khí, thời kỳ): lấy từ **team/nguồn team đưa**; chỗ không chắc ghi rõ "độ chắc chắn thấp" và hỏi team trước khi giao — không tự bịa chi tiết lịch sử.
 
@@ -39,7 +39,17 @@ Ngày giao • Người giao • Skill ($generate2dsprite / $generate2dmap)
 - Đợt lớn hoặc nhận diện nhân vật mới → chia Gate (đợt mẫu idle/run + concept trước, đủ bộ animation sau).
 - Không làm việc trong thư mục Codex đang làm cùng lúc.
 
+## Lỗi Codex hay gặp — nêu sẵn trong prompt
+
+- Thân, đầu phình to hoặc vũ khí đổi độ dài giữa các ô và giữa các động tác → bắt đo từng ô; tầm vươn phải **vừa ô vẽ**.
+- Áo, khăn, râu đổi màu hoặc đổi kiểu giữa các động tác → cùng một bảng nhận diện cho mọi strip.
+- Nền: vết ghép dọc, bậc mặt đất ở chỗ nối, viền đỏ của màu key, mảng của nền trước dính sang → soát từng chỗ nối, không chỉ cột đầu và cuối.
+- Bảng màu thiếu màu cần dùng (hoa đỏ, xanh ngọc) → cho mượn đích danh vài màu, không để Codex tự thay.
+- Nền đêm vẽ như đêm trăng sáng vì game còn phủ lớp tối.
+- Trẻ nhỏ chơi: không máu, xác, cờ tang; lính thua thì ngồi chịu phục; tả động tác nhẹ nhàng để không bị bộ lọc chặn.
+- Kiến trúc, trang phục không có nguồn: ghi là thiết kế của game; cấm chi tiết lạc nước (đèn đá, nóc nhà kiểu Nhật).
+
 ## Sau khi viết
 
-- Lưu `docs/CODEX_PROMPT_<ĐỢT>.md`, báo người dùng đường dẫn + tóm tắt danh sách asset để người dùng giao cho Codex.
+- Lưu `docs/CODEX_PROMPT_<ĐỢT>.md`, báo người dùng đường dẫn + tóm tắt danh sách asset để người dùng giao cho Codex. Kèm **câu lệnh dán sẵn**: đọc file nào, làm Gate nào, không làm gì, dừng ở đâu.
 - Khi Codex nộp → skill `/asset-review`. Prompt **xoá khi việc xong** (asset đã duyệt, không còn chờ Gate).

@@ -16,6 +16,10 @@ argument-hint: "[asset ID hoặc thư mục đợt, vd. assets/sprites-32bit/sam
 
 ## 2. Đo bằng script (chỉ đọc)
 
+Asset của chương: `python -X utf8 .claude/skills/asset-review/scripts/measure_assets.py <slug> <key> <thư mục scratchpad> [ID…]` đo cỡ, alpha, bảng màu, khung hình từng ô, chỗ lặp của nền và dựng bảng ảnh. **Phải mở bảng ảnh ra xem**: report của Codex thường bỏ sót lỗi nhìn thấy được (áo đổi màu, hình cụt, vết ghép, chi tiết thừa). Kiểm thêm file đã khoá ở đợt trước không đổi (so byte với bản chạy).
+
+Asset khác, hoặc cần đo sâu hơn:
+
 Dùng Python + Pillow, chạy từ scratchpad, không ghi vào thư mục asset:
 
 - Cỡ ảnh = (`frame_w` × `frames`) × `density` theo chiều ngang, `frame_h` × `density` chiều dọc (map: `w`/`h` × `density`).
@@ -41,7 +45,8 @@ Bảng cho người dùng (và ghi vào report của task):
 
 ## 5. Sau khi người dùng duyệt
 
-- Chép PNG + manifest (`manifest_tt.json` / `maps_tt.json` / `tileset_tt_*.json`) sang `frontend/static/assets/images/<chương>/{sprites,maps}-32bit/`, **giữ cấu trúc thư mục**; đổi `status` (vd. → `IN_GAME`) ở bản nguồn rồi chép lại bản chạy.
+- Asset của chương: `scripts/import_assets.py <slug> <key>` (chạy thử, đọc danh sách "GHI ĐÈ"), đúng thì thêm `--apply`.
+- Asset khác: chép PNG + manifest (`manifest_tt.json` / `maps_tt.json` / `tileset_tt_*.json`) sang `frontend/static/assets/images/<chương>/{sprites,maps}-32bit/`, **giữ cấu trúc thư mục**; đổi `status` (vd. → `IN_GAME`) ở bản nguồn rồi chép lại bản chạy.
 - Khai báo trong `config.js` của chương: thêm ID vào `LEVEL_SPRITES[màn]` (sprite canvas) hoặc `PORTRAITS` (chân dung DOM) hoặc `MAP_PROPS_IN_GAME` (prop map); ánh xạ trạng thái → animation + **hitbox tự khai báo** (`HAZARD_SPRITES`/`ENEMY_SPRITES`/`PROJECTILE_SPRITES`/`OBSTACLE_TYPES`). Asset dùng chung mọi chương (nhân vật nam/nữ, icon HUD) vào `images/shared/sprites-32bit/` + `manifest_shared.json`; ánh xạ nhân vật ở `PLAYER_ANIMATIONS`, icon chung ở `SHARED_DOM_SPRITES` (`engine/config.js`).
 - Lệch vị trí → sửa neo/offset trong code, không co giãn ảnh, không hệ số bù tỉ lệ.
 - Asset dùng chung toàn web (avatar, icon tiền tệ) → thư mục chung `images/avatar/`, `images/icon/`…, không vào manifest chương.
