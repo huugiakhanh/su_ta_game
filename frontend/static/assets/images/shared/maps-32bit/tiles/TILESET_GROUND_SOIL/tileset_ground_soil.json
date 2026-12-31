@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "id": "TILESET_GROUND_SOIL",
+  "file": "tileset_ground_soil.png",
+  "tile_size": {
+    "w": 16,
+    "h": 16
+  },
+  "sheet_size": {
+    "w": 128,
+    "h": 64
+  },
+  "grid": {
+    "columns": 8,
+    "rows": 4,
+    "gutter": 0,
+    "margin": 0
+  },
+  "tiles": [
+    {
+      "id": "GROUND_SOIL_SOIL_0_0",
+      "column": 0,
+      "row": 0,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_0_1",
+      "column": 1,
+      "row": 0,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_0_2",
+      "column": 2,
+      "row": 0,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_0_3",
+      "column": 3,
+      "row": 0,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_0_4",
+      "column": 4,
+      "row": 0,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_0_5",
+      "column": 5,
+      "row": 0,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 80,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_0_6",
+      "column": 6,
+      "row": 0,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_0_7",
+      "column": 7,
+      "row": 0,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 112,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_1_0",
+      "column": 0,
+      "row": 1,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_1_1",
+      "column": 1,
+      "row": 1,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 16,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_1_2",
+      "column": 2,
+      "row": 1,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 32,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_1_3",
+      "column": 3,
+      "row": 1,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 48,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_1_4",
+      "column": 4,
+      "row": 1,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 64,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_1_5",
+      "column": 5,
+      "row": 1,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 80,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_1_6",
+      "column": 6,
+      "row": 1,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 96,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_1_7",
+      "column": 7,
+      "row": 1,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 112,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_2_0",
+      "column": 0,
+      "row": 2,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_2_1",
+      "column": 1,
+      "row": 2,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 16,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_2_2",
+      "column": 2,
+      "row": 2,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_2_3",
+      "column": 3,
+      "row": 2,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 48,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_2_4",
+      "column": 4,
+      "row": 2,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_2_5",
+      "column": 5,
+      "row": 2,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 80,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_2_6",
+      "column": 6,
+      "row": 2,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_2_7",
+      "column": 7,
+      "row": 2,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 112,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_3_0",
+      "column": 0,
+      "row": 3,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_3_1",
+      "column": 1,
+      "row": 3,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 16,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_3_2",
+      "column": 2,
+      "row": 3,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 32,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_3_3",
+      "column": 3,
+      "row": 3,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 48,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_3_4",
+      "column": 4,
+      "row": 3,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 64,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_3_5",
+      "column": 5,
+      "row": 3,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 80,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_3_6",
+      "column": 6,
+      "row": 3,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 96,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": "GROUND_SOIL_SOIL_3_7",
+      "column": 7,
+      "row": 3,
+      "region": "ALL",
+      "role": "soil",
+      "rect": {
+        "x": 112,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    }
+  ]
+}

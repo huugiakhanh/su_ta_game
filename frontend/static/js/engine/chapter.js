@@ -20,7 +20,8 @@
 //                 có hàng trống ở trên); waterDeep = màu phủ khe phía dưới/sau ảnh nước
 //                 (mặc định xanh sẫm); mud = prop mặt sình lát trên dải sình (cột '='
 //                 — TQP-ENGINE E1), mudLift = nâng ảnh bao nhiêu px trên GROUND_Y
-//                 Mặc định mọi chương lấy từ engine/shared-terrain.js (TERRAIN-01): deep = tileset đất sâu;
+//                 Mặc định mọi chương lấy từ engine/shared-terrain.js (TERRAIN-01/02): soil = tileset thân đất
+//                 (một bức liền 8×4 ô), top = tileset cỏ/góc/sườn trong suốt vẽ đè lên soil;
 //                 pit { back, floor, left, right, rocks? } = hố đất; riverBank { left, right,
 //                 back? } = hai bờ sông + vách bờ xa (cần mặt nước ở GROUND_Y + 8). Hào chông dùng mép của `pit`
 //   farHills?     { id, parallax, bottomY, hiddenUnderSky: [id trời] }

@@ -27,10 +27,11 @@ export const images = {
   // maps.tileset = { image, tileW, tileH, regions: { Z1: { surface: [rect]... } } };
   // maps.terrain = { image, tileW, tileH, roles: { surface: rect... } } | null
   // (bộ tile ghép địa hình CHAPTER.tiles.terrain);
-  // maps.deep = { image, roles: { 'deep-1': [rect]... } } | null (đất sâu CHAPTER.tiles.deep);
+  // maps.soil / maps.top = { image, roles: { role: [rect]... } } | null (thân đất và lớp cỏ
+  // vẽ đè, CHAPTER.tiles.soil/top — TERRAIN-02);
   // maps.props[assetId] = { image, asset, states, strip? } (vật cản, vật phẩm, cổng — `asset`
   // là mục trong manifest map: w/h, frame_w/h, frames, visible_bbox, pivot).
-  maps: { layers: {}, tileset: null, terrain: null, deep: null, props: {} },
+  maps: { layers: {}, tileset: null, terrain: null, soil: null, top: null, props: {} },
   // Strip sprite: sprites[assetId][animationName] = Image.
   sprites: {},
   // true khi loadAssets() xong (render chỉ cảnh báo sprite chưa nạp sau mốc này).
@@ -141,7 +142,7 @@ async function loadTilesetEntry(id, byId) {
 async function loadMapAssets() {
   const manifest = await loadMapManifest();
   const layers = {};
-  if (!manifest) return { layers, tileset: null, terrain: null, deep: null, props: {}, missing: [CHAPTER.mapManifest] };
+  if (!manifest) return { layers, tileset: null, terrain: null, soil: null, top: null, props: {}, missing: [CHAPTER.mapManifest] };
   const stage = manifest.stage || {};
   // Manifest map mô tả màn 1 của chương; màn khác dài khác nên chỉ so GROUND_Y.
   const lengthMismatch = LEVEL.id === 1 && stage.stage_length !== LEVEL.worldWidth;
@@ -168,7 +169,8 @@ async function loadMapAssets() {
     return { image: ground.entry.image, tileW: ground.meta.tile_size.w, tileH: ground.meta.tile_size.h, regions: indexTiles(ground.meta) };
   });
   const terrainReady = loadTerrainTiles(byId);
-  const deepReady = loadDeepTiles(byId, missing);
+  const soilReady = loadSharedTiles('soil', byId, missing);
+  const topReady = loadSharedTiles('top', byId, missing);
 
   // Vật cản, vật phẩm, cổng: giữ kèm mục manifest để render đọc cỡ/bbox/pivot.
   // Asset có `state_files` (bia đá câu hỏi: active/done; cột đá) thì nạp thêm
@@ -190,8 +192,8 @@ async function loadMapAssets() {
     }));
     props[id] = { image: entry.image, asset: entry.asset, states, ...(entry.strip && { strip: entry.strip }) };
   }));
-  const [, tileset, terrain, deep] = await Promise.all([backdropsReady, tilesetReady, terrainReady, deepReady, propsReady]);
-  return { layers, tileset, terrain, deep, props, missing };
+  const [, tileset, terrain, soil, top] = await Promise.all([backdropsReady, tilesetReady, terrainReady, soilReady, topReady, propsReady]);
+  return { layers, tileset, terrain, soil, top, props, missing };
 }
 
 // Asset map mượn của chương khác (CHAPTER.borrowedMaps = [{ root, manifest, ids }]):
@@ -233,9 +235,9 @@ async function loadTerrainTiles(byId) {
   return { image: loaded.entry.image, tileW: loaded.meta.tile_size.w, tileH: loaded.meta.tile_size.h, roles };
 }
 
-// Bộ tile đất sâu (CHAPTER.tiles.deep): nhiều biến thể mỗi vai trò.
-async function loadDeepTiles(byId, missing) {
-  const id = CHAPTER.tiles.deep;
+// Bộ tile nền đất chung (`key` = soil | top của CHAPTER.tiles): nhiều ô mỗi vai trò.
+async function loadSharedTiles(key, byId, missing) {
+  const id = CHAPTER.tiles[key];
   if (!id) return null;
   const loaded = await loadTilesetEntry(id, byId);
   if (!loaded) {
@@ -309,7 +311,7 @@ async function loadSprites(playerSprite) {
 // `images.maps` ngay khi xong (vẽ được sau bảng chọn nhân vật — TT-HERO-01).
 export async function loadAssets(playerSprite) {
   const mapsReady = loadMapAssets().then(mapSet => {
-    images.maps = { layers: mapSet.layers, tileset: mapSet.tileset, terrain: mapSet.terrain, deep: mapSet.deep, props: mapSet.props };
+    images.maps = { layers: mapSet.layers, tileset: mapSet.tileset, terrain: mapSet.terrain, soil: mapSet.soil, top: mapSet.top, props: mapSet.props };
     return mapSet;
   });
   const [mapSet, spriteSet] = await Promise.all([mapsReady, loadSprites(playerSprite)]);

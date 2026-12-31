@@ -135,20 +135,30 @@ function terrainRect(sheet, role) {
   return current ? sheet.roles[current] : null;
 }
 
-// Đất sâu (CHAPTER.tiles.deep, TERRAIN-01): từ DEEP_TOP trở xuống thay ô `fill` bằng
-// 1 trong các biến thể `deep-1` (hàng đầu) / `deep-2`, chọn tất định theo cột.
-const DEEP_TOP = GROUND_Y + 2 * TERRAIN_CELL;
+// Nền đất chung (TERRAIN-02): thân đất `soil` là MỘT bức liền SOIL_COLUMNS × SOIL_ROWS ô,
+// lát theo toạ độ thế giới (hàng 0 ở GROUND_Y); lớp `top` (cỏ, góc, sườn) nền trong suốt
+// vẽ đè theo vai trò ô. `surface` có SOIL_COLUMNS ô nối thành một dải nên cũng chọn theo cột.
+const SOIL_COLUMNS = 8;
+const SOIL_ROWS = 4;
+const modulo = (value, size) => ((value % size) + size) % size;
 
-function deepRect(column, y) {
-  const deep = images.maps.deep;
-  if (!deep || y < DEEP_TOP) return null;
-  return pick(deep.roles[y < DEEP_TOP + TERRAIN_CELL ? 'deep-1' : 'deep-2'], tileHash(column) >>> 8);
+function drawTileRect(image, rect, x, y) {
+  if (rect) drawMapImage(ctx, image, rect.x, rect.y, rect.w, rect.h, x, y);
+}
+
+function drawSoilCell(soil, cover, role, column, x, y) {
+  const tileColumn = modulo(column, SOIL_COLUMNS);
+  const tileRow = modulo((y - GROUND_Y) / TERRAIN_CELL, SOIL_ROWS);
+  drawTileRect(soil.image, soil.roles.soil[tileRow * SOIL_COLUMNS + tileColumn], x, y);
+  // Ô `inner-*` nằm trong thân bậc cao: không phủ, vì ảnh vẽ trọn dải cỏ 16 px sẽ lẹm vào đất.
+  if (!role.startsWith('inner-')) drawTileRect(cover.image, pick(cover.roles[role], tileColumn), x, y);
 }
 
 // Vẽ mặt đất bằng bộ tile ghép địa hình: mỗi cột từ đỉnh xuống đáy khung,
-// vai trò từng ô theo terrainTileRole. Decor (cỏ, lau) lấy từ tileset cũ, chỉ
-// rải trên ô `surface`.
+// vai trò từng ô theo terrainTileRole. Thiếu ảnh nền đất chung thì dùng bộ
+// TILESET_TT_TERRAIN. Decor (cỏ, lau) lấy từ tileset cũ, chỉ rải trên ô `surface`.
 function drawGroundAutotile(sheet, first, last, camera) {
+  const { soil, top: cover } = images.maps;
   const decorRegion = images.maps.tileset ? groundRegion(images.maps.tileset) : null;
   for (let column = first; column <= last; column++) {
     const top = columnTop(column);
@@ -156,9 +166,8 @@ function drawGroundAutotile(sheet, first, last, camera) {
     const x = column * TERRAIN_CELL - camera;
     for (let y = top; y < VIEW_BOTTOM; y += TERRAIN_CELL) {
       const role = terrainTileRole(column, y);
-      const deep = role === 'fill' ? deepRect(column, y) : null;
-      const rect = deep || terrainRect(sheet, role);
-      if (rect) drawMapImage(ctx, deep ? images.maps.deep.image : sheet.image, rect.x, rect.y, rect.w, rect.h, x, y);
+      if (soil && cover) drawSoilCell(soil, cover, role, column, x, y);
+      else drawTileRect(sheet.image, terrainRect(sheet, role), x, y);
     }
     if (decorRegion && terrainTileRole(column, top) === 'surface') {
       drawGroundDecor(images.maps.tileset.image, decorRegion, tileHash(column), column * TERRAIN_CELL, top, camera);

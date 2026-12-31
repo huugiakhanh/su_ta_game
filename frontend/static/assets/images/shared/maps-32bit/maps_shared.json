@@ -116,28 +116,6 @@
       "qa_notes": "TERRAIN_ART_01 Gate A"
     },
     {
-      "id": "TILESET_GROUND_DEEP",
-      "category": "tileset",
-      "file": "tiles/TILESET_GROUND_DEEP/tileset_ground_deep.png",
-      "w": 64,
-      "h": 32,
-      "density": 4,
-      "transparent": false,
-      "anchor": "top-left",
-      "pivot": {
-        "x": 0,
-        "y": 0
-      },
-      "frames": 1,
-      "fps": null,
-      "priority": "P0",
-      "status": "IN_GAME",
-      "tileable_x": false,
-      "prompt": "raw/pit.prompt.txt",
-      "qa_notes": "TERRAIN_ART_01 Gate A",
-      "rect_file": "tiles/TILESET_GROUND_DEEP/tileset_ground_deep.json"
-    },
-    {
       "id": "PROP_RIVER_BANK_LEFT",
       "category": "prop",
       "file": "props/PROP_RIVER_BANK_LEFT/prop_river_bank_left.png",
@@ -180,6 +158,52 @@
       "prompt": "raw/bank.prompt.txt",
       "qa_notes": "TERRAIN_ART_01 Gate A",
       "edge_x": 16
+    },
+    {
+      "id": "TILESET_GROUND_SOIL",
+      "category": "tileset",
+      "file": "tiles/TILESET_GROUND_SOIL/tileset_ground_soil.png",
+      "w": 128,
+      "h": 64,
+      "density": 4,
+      "transparent": false,
+      "anchor": "top-left",
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "tileable_x": true,
+      "tileable_y": true,
+      "prompt": "raw/art_02/soil.prompt.txt",
+      "qa_notes": "TERRAIN_ART_02; MAP_REPORT_SHARED_32.md.",
+      "rect_file": "tiles/TILESET_GROUND_SOIL/tileset_ground_soil.json"
+    },
+    {
+      "id": "TILESET_GROUND_TOP",
+      "category": "tileset",
+      "file": "tiles/TILESET_GROUND_TOP/tileset_ground_top.png",
+      "w": 128,
+      "h": 32,
+      "density": 4,
+      "transparent": true,
+      "anchor": "top-left",
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "frames": 1,
+      "fps": null,
+      "priority": "P0",
+      "status": "IN_GAME",
+      "tileable_x": true,
+      "tileable_y": false,
+      "prompt": "raw/art_02/top.prompt.txt",
+      "qa_notes": "TERRAIN_ART_02; MAP_REPORT_SHARED_32.md.",
+      "rect_file": "tiles/TILESET_GROUND_TOP/tileset_ground_top.json"
     }
   ]
 }
